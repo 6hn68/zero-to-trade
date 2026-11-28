@@ -23,12 +23,12 @@ Tidak perlu membaca dokumentasi dulu. Tujuh langkah, masing-masing satu baris da
 | Langkah | Dalam satu baris | Perintah (salin-tempel) |
 |---|---|---|
 | 1 Siapkan daftar | Salin contoh ke file Anda sendiri; prospek asli Anda hanya masuk ke salinan ini | `cp examples/leads_example.csv my_leads.csv` |
-| 2 Kelompokkan | 10 prospek diurutkan ke T0–T3; hubungi 2 di antaranya hari ini | `python scripts/lead_score.py my_leads.csv` |
-| 3 Periksa T0 | Pastikan T0 bukan perusahaan cangkang sebelum Anda menulis; apa pun yang tidak Anda berikan kembali dengan tanda "perlu diverifikasi" | `python scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
-| 4 Tulis sentuhan pertama | Draf penjangkauan untuk tingkat T0, bahasa Inggris untuk dikirim, bahasa Mandarin untuk Anda periksa sendiri | `python scripts/outreach_gen.py my_leads.csv --tier T0` |
-| 5 Rencanakan tindak lanjut | Ritme D0/D2/D5: 3 sentuhan dalam 6 hari, berhenti setelah diam yang ketiga | `python scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
-| 6 Beri penawaran saat mereka membalas | Biaya + ongkos kirim + margin → kisaran FOB/CIF + tangga konsesi tiga langkah | `python scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
-| 7 Ingatkan saat mereka diam | 7 hari setelah penawaran tanpa balasan, tanyakan perkembangannya — tegas, bukan putus asa | `python scripts/nudge.py --day D7 --scenario quoted` |
+| 2 Kelompokkan | 10 prospek diurutkan ke T0–T3; hubungi 2 di antaranya hari ini | `python3 scripts/lead_score.py my_leads.csv` |
+| 3 Periksa T0 | Pastikan T0 bukan perusahaan cangkang sebelum Anda menulis; apa pun yang tidak Anda berikan kembali dengan tanda "perlu diverifikasi" | `python3 scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
+| 4 Tulis sentuhan pertama | Draf penjangkauan untuk tingkat T0, bahasa Inggris untuk dikirim, bahasa Mandarin untuk Anda periksa sendiri | `python3 scripts/outreach_gen.py my_leads.csv --tier T0` |
+| 5 Rencanakan tindak lanjut | Ritme D0/D2/D5: 3 sentuhan dalam 6 hari, berhenti setelah diam yang ketiga | `python3 scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
+| 6 Beri penawaran saat mereka membalas | Biaya + ongkos kirim + margin → kisaran FOB/CIF + tangga konsesi tiga langkah | `python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
+| 7 Ingatkan saat mereka diam | 7 hari setelah penawaran tanpa balasan, tanyakan perkembangannya — tegas, bukan putus asa | `python3 scripts/nudge.py --day D7 --scenario quoted` |
 
 Setelah langkah 4, Anda memegang email sentuhan pertama yang benar-benar bisa dikirim; setelah langkah 5, Anda tahu apa yang harus dilakukan setiap hari selama 6 hari ke depan.
 
@@ -51,7 +51,7 @@ Repo ini melakukan kebalikannya: **ambil satu tugas dan terus pecah sampai menja
 | "Lakukan riset latar belakang" | Saringan L1, tiga cek: apakah situsnya ada, sudah berapa lama perusahaan terdaftar, apakah akun media sosialnya aktif. Gagal satu saja, prospek itu gugur. |
 | "Kualitas lebih penting daripada kuantitas" | 10 prospek dikelompokkan ke T0/T1/T2/T3, setiap tingkat punya langkah berikutnya dan anggaran waktunya sendiri. |
 | "Tindak lanjuti mereka" | Hari 1, 3, 5, 7. Sudut pandang berbeda setiap kali, dan hari ke-7 diakhiri dengan keputusan: lanjut atau lepas. |
-| "AI sedang mengubah perdagangan" | Lima belas skrip Python yang hanya memakai pustaka standar (empat belas skrip bisnis, salah satunya mesin penawaran, ditambah satu penjaga privasi). Jalankan `python scripts/lead_score.py examples/leads_example.csv` dan Anda mendapat pengelompokan lengkap dalam sekitar tiga puluh detik. |
+| "AI sedang mengubah perdagangan" | Lima belas skrip Python yang hanya memakai pustaka standar (empat belas skrip bisnis, salah satunya mesin penawaran, ditambah satu penjaga privasi). Jalankan `python3 scripts/lead_score.py examples/leads_example.csv` dan Anda mendapat pengelompokan lengkap dalam sekitar tiga puluh detik. |
 
 Informasinya sama. **Tingkat kerinciannya** yang berbeda. Hanya itu bedanya. Setiap klaim di sini harus lolos satu pertanyaan: apa yang saya buka sore ini, dan apa yang saya ketik?
 
@@ -87,16 +87,16 @@ Lima belas file skrip: empat belas skrip bisnis, salah satunya mesin penawaran, 
 
 ```bash
 # 1. Kelompokkan prospek Anda. CSV masuk, T0-T3 keluar, setiap tingkat dengan langkah berikutnya.
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 
 # 2. Buat draf teks penjangkauan untuk satu tingkat, bahasa Inggris dan 中文 berdampingan.
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
 
 # 3. Susun rencana tindak lanjut. Tiga sentuhan, tanggal nyata.
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
 
 # 4. Penawaran: biaya + ongkos kirim + margin -> kisaran FOB/CIF + tangga konsesi 3 langkah.
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 Inilah yang benar-benar dicetak oleh perintah pertama, untuk 10 prospek contoh. Skripnya mengeluarkan hasil dalam bahasa Mandarin; 【示例】 hanyalah penanda yang berarti "contoh", dan kolom terakhir diterjemahkan di sini:
@@ -251,7 +251,7 @@ Keempat belas skrip bisnis (`lead_score` / `outreach_gen` / `followup_plan` / `q
 - Ingin memakainya di dalam alat Anda sendiri? Setiap skrip bisa diimpor dengan bersih. `score_lead()`, `render()`, `plan_followups()`, `build_quote()` adalah fungsi murni yang mengembalikan dict dan list. Tanpa jaringan, tanpa menulis file.
 - CI menjalankan `py_compile` ditambah rangkaian tes (Python 3.10–3.13) ditambah gerbang privasi pada setiap PR, sehingga suntingan yang buruk tidak lolos diam-diam.
 
-> Prinsipnya di sini: **bisa diverifikasi lebih penting daripada cerdik.** Jangan percaya begitu saja pada kata-kata saya: jalankan `python scripts/lead_score.py examples/leads_example.csv` dan baca hasilnya.
+> Prinsipnya di sini: **bisa diverifikasi lebih penting daripada cerdik.** Jangan percaya begitu saja pada kata-kata saya: jalankan `python3 scripts/lead_score.py examples/leads_example.csv` dan baca hasilnya.
 
 ---
 

@@ -173,8 +173,8 @@ L3 产出：一份 5 行档案，直接决定开发信怎么写。第 5 行「�
 回写后跑一遍，看分级有没有变化：
 
 ```bash
-python scripts/lead_score.py my_leads.csv
-python scripts/outreach_gen.py my_leads.csv --tier T0
+python3 scripts/lead_score.py my_leads.csv
+python3 scripts/outreach_gen.py my_leads.csv --tier T0
 ```
 
 A/B/C 与 T0-T3 的映射口径见 [04·建联客户](./04-outreach.md)（C 一律不进主动建联序列）。
@@ -454,8 +454,8 @@ company,country,product,source,email,phone,years,contact,note
 回写后验证：
 
 ```bash
-python scripts/lead_score.py my_leads.csv
-python scripts/outreach_gen.py my_leads.csv --tier T0
+python3 scripts/lead_score.py my_leads.csv
+python3 scripts/outreach_gen.py my_leads.csv --tier T0
 ```
 
 ## 十二、下一环节

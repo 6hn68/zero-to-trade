@@ -10,7 +10,7 @@
     .gitignore 一声不吭。这个脚本就是补那个洞。
 
 用法（在你打算提交之前）：
-    python scripts/check_private_data.py
+    python3 scripts/check_private_data.py
 
 有真数据就打印文件名和第几行，并退出码1（挡住提交）。
 干净就打印一行「没查到真实客户数据」，退出码 0。
@@ -977,7 +977,7 @@ def main():
     argparse.ArgumentParser(
         prog="check_private_data.py",
         description="扫一遍仓库，查有没有真实客户数据（真实公司名/电话/邮箱）混进示例和文档（只用标准库）",
-        epilog="可直接复制的例子:\n  python scripts/check_private_data.py\n\n"
+        epilog="可直接复制的例子:\n  python3 scripts/check_private_data.py\n\n"
                "没参数就直接扫：通过会说扫了多少文件，没通过会逐条列出可疑位置。",
     ).parse_args()
     root = _repo_root()

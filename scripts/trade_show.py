@@ -62,7 +62,7 @@ from lead_score import _ZhArgumentParser, _clean, _is_filled  # noqa: E402
 
 # ================================================================ 口径总表
 # 想改跟进口径，只改这一块，改完务必跑一次：
-#   python scripts/trade_show.py --csv examples/leads_example.csv
+#   python3 scripts/trade_show.py --csv examples/leads_example.csv
 
 # 兴趣度：高在前、低在后；同级按录入顺序（Python 的 sort 本来就是稳定的，
 # 不用再拼公司名——展会现场谁先聊的就是谁先记的，顺序本身就是信息）。
@@ -712,7 +712,7 @@ def render_backcheck_table(rows: List[Dict[str, Any]], summary: Dict[str, Any],
               "  下一步：拿这张表一家一家背调——先补官网和联系方式，再核决策人"
               "和进口记录；核实一项改一项，别把「没核实」当成核实过。",
               "  有联系方式的 %d 家可以直接排跟进表："
-              "python scripts/trade_show.py --csv <名录>（只排留了联系方式的行）。"
+              "python3 scripts/trade_show.py --csv <名录>（只排留了联系方式的行）。"
               % summary["ready"],
               "=" * 76, ""]
     return "\n".join(lines)
@@ -799,7 +799,7 @@ def draft_first_touch(ex: Dict[str, Any], csv_path: Optional[str] = None) -> Dic
         "en": bodies_en[tier],
         "zh": bodies_zh[tier],
         "draft_from": "outreach_gen.py --tier %s 的首触模板（高→T0 / 中→T1 / 低→T2）" % tier,
-        "outreach_command": ("python scripts/outreach_gen.py %s --tier %s"
+        "outreach_command": ("python3 scripts/outreach_gen.py %s --tier %s"
                              % (source, tier)),
     }
 
@@ -913,10 +913,10 @@ def build_parser() -> _ZhArgumentParser:
         description="展会实战：把展会上收到的展商按兴趣度排成会后 24 小时跟进计划（只用标准库，不联网）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""可直接复制的例子:
-  python scripts/trade_show.py --add "【示例】海湾轮胎贸易" --country "Saudi Arabia" --product "TBR 12.00R20" --interest 高 --email demo01@sample.example
-  python scripts/trade_show.py --csv examples/trade_show_example.csv
-  python scripts/trade_show.py --csv examples/leads_example.csv
-  python scripts/trade_show.py --csv examples/trade_show_example.csv --format json --out plan.json
+  python3 scripts/trade_show.py --add "【示例】海湾轮胎贸易" --country "Saudi Arabia" --product "TBR 12.00R20" --interest 高 --email demo01@sample.example
+  python3 scripts/trade_show.py --csv examples/trade_show_example.csv
+  python3 scripts/trade_show.py --csv examples/leads_example.csv
+  python3 scripts/trade_show.py --csv examples/trade_show_example.csv --format json --out plan.json
 
 一次命令只加一家（--add 逐条加）；多家走 --csv 批量读。--csv 和 --add
 可以混着用（先读 CSV 再加 --add 补一家）。兴趣度填 高/中/低（或
@@ -924,9 +924,9 @@ high/medium/low），不填按「低」处理。联系方式邮箱/电话/WhatsA
 一个，没留的排不进表。
 
 官方名录批量背调（整份名录几百上千家都这么跑）：
-  python scripts/trade_show.py --backcheck my_directory.csv --format csv --out backcheck_worksheet.csv
-  python scripts/trade_show.py --backcheck my_directory.csv --format json
-  python scripts/trade_show.py --backcheck my_directory.csv --format csv --pending-only --out pending_queue.csv
+  python3 scripts/trade_show.py --backcheck my_directory.csv --format csv --out backcheck_worksheet.csv
+  python3 scripts/trade_show.py --backcheck my_directory.csv --format json
+  python3 scripts/trade_show.py --backcheck my_directory.csv --format csv --pending-only --out pending_queue.csv
 名录里没留联系方式的留成「待核实」占位行，不扔；只跳过公司名为空或重名
 的行，每行都写清原因。背调字段（决策人/进口记录）没核实就标「没核实」；
 名录里给了官网就直接用。--pending-only 只导出「待核实」队列（没留联系
@@ -972,7 +972,7 @@ def main() -> None:
     args = build_parser().parse_args()
     if args.pending_only and not args.backcheck:
         raise SystemExit("错误：--pending-only 只在 --backcheck 下用（待核实队列）。\n"
-                         "  用法：python scripts/trade_show.py --backcheck "
+                         "  用法：python3 scripts/trade_show.py --backcheck "
                          "my_directory.csv --format csv --pending-only "
                          "--out pending_queue.csv")
     if args.backcheck:
@@ -984,9 +984,9 @@ def main() -> None:
         # 名单，跟进表是按已有联系方式排的，一次命令混着跑就分不清行从哪来。
         if args.csv or args.add:
             raise SystemExit("错误：--backcheck 不跟 --csv / --add 混用。\n"
-                             "  名录批量背调只用：python scripts/trade_show.py "
+                             "  名录批量背调只用：python3 scripts/trade_show.py "
                              "--backcheck my_directory.csv\n"
-                             "  排跟进表只用：python scripts/trade_show.py --csv my_leads.csv")
+                             "  排跟进表只用：python3 scripts/trade_show.py --csv my_leads.csv")
         try:
             directory = read_directory(args.backcheck)
         except TradeShowError as e:
@@ -1015,11 +1015,11 @@ def main() -> None:
         return
     if not args.csv and not args.add:
         raise SystemExit("错误：名单是空的。\n"
-                         "  逐条加一家：python scripts/trade_show.py --add \"【示例】海湾轮胎贸易\" "
+                         "  逐条加一家：python3 scripts/trade_show.py --add \"【示例】海湾轮胎贸易\" "
                          "--country \"Saudi Arabia\" --product \"TBR 12.00R20\" --interest 高 "
                          "--email demo01@sample.example\n"
-                         "  或批量读 CSV：python scripts/trade_show.py --csv my_exhibitors.csv\n"
-                         "  或名录批量背调：python scripts/trade_show.py --backcheck my_directory.csv\n"
+                         "  或批量读 CSV：python3 scripts/trade_show.py --csv my_exhibitors.csv\n"
+                         "  或名录批量背调：python3 scripts/trade_show.py --backcheck my_directory.csv\n"
                          "  例子都在 --help 里，能直接复制。")
     exhibitors: List[Dict[str, Any]] = []
     csv_path = args.csv
@@ -1031,7 +1031,7 @@ def main() -> None:
         # 这里明确报错，比静默印一张没人要的表强。
         raise SystemExit("错误：--format csv 只在 --backcheck 下用（背调工作表）。\n"
                          "  排跟进表用 --format table 或 --format json；\n"
-                         "  背调工作表用：python scripts/trade_show.py --backcheck "
+                         "  背调工作表用：python3 scripts/trade_show.py --backcheck "
                          "my_directory.csv --format csv --out backcheck_worksheet.csv")
     try:
         if csv_path:

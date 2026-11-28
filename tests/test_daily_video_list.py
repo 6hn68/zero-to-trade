@@ -53,7 +53,7 @@ class TestBuildDailyList(unittest.TestCase):
             self.assertEqual(len(it["checklist"]), 3)
             self.assertEqual(len(it["checklist_zh"]), 3)
             self.assertTrue(it["pack_hint"].startswith(
-                "python scripts/tire_pack.py --size "))
+                "python3 scripts/tire_pack.py --size "))
 
     def test_deterministic_same_day_same_list(self):
         day = date(2026, 11, 22)

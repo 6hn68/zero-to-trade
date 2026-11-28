@@ -20,7 +20,7 @@
 | CIF | 目的港 | "我包到港"——运费+保险你付，货到港交接 |
 | DAP | 客户门口 | "送货上门"——全程你负责，价格最高 |
 
-新手默认报 **FOB**，客户要 CIF/DAP 就把运费保险加上去再报——**别白送运费**。算 FOB/CIF 直接跑 `python scripts/quote_engine.py --cost 28 --freight 6 --margin 15`（详见 [06·报价谈判](../06-quote.md)），别手算。
+新手默认报 **FOB**，客户要 CIF/DAP 就把运费保险加上去再报——**别白送运费**。算 FOB/CIF 直接跑 `python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15`（详见 [06·报价谈判](../06-quote.md)），别手算。
 
 ### 2. T/T vs L/C：新手只做 T/T
 

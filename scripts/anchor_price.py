@@ -21,10 +21,10 @@
     含税价（给了 --tax-rate 才算）：含税 CIF = CIF x (1 + 税率)，与 quote_engine 的含税拆分同口径
 
 用法:
-    python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
-    python scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6
-    python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --audience client
-    python scripts/anchor_price.py --comp-low 44 --comp-high 56 --cost 30 --freight 5 --format json
+    python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
+    python3 scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6
+    python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --audience client
+    python3 scripts/anchor_price.py --comp-low 44 --comp-high 56 --cost 30 --freight 5 --format json
 
 参数:
     --comp-low      竞品价最低价（海关数据），必填
@@ -440,17 +440,17 @@ def build_parser():
                     "再过一遍成本/运费/汇率/付款条件/有效期 5 项复核清单（只用标准库，不联网）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=f"""可直接复制的例子（【示例】价格全部虚构，亲手跑过，输出见 docs/anchor-price.md）:
-  python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
+  python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
     → 三档 CIF 40.74 / 42.00 / 43.26，保本 CIF 34.90，中位价毛利率 16.91%
-  python scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6
+  python3 scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6
     → 中位价 33.00 低于保本 CIF 34.90：低于成本，别接单或先谈量换价
-  python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --audience client
+  python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --audience client
     → 同样三档报价，成本/毛利/复核清单全砍掉，这版才能发客户
-  python scripts/anchor_price.py --comp-low 44 --comp-high 56 --cost 30 --freight 5
+  python3 scripts/anchor_price.py --comp-low 44 --comp-high 56 --cost 30 --freight 5
     → 中位价未给，按（44 + 56）/ 2 估算为 50.00，三档 CIF 48.50 / 50.00 / 51.50
-  python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --format json
+  python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --format json
     → JSON 版，三档锚价 + 毛利 + 复核清单一次给全，方便贴进表格
-  python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --local 5 --tax-rate {EXAMPLE_TAX_RATE_PCT:g}
+  python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --local 5 --tax-rate {EXAMPLE_TAX_RATE_PCT:g}
     → 本地费 5 进成本基数 33.84，保本 CIF 39.91；三档含税 CIF 46.04 / 47.46 / 48.88（【示例】13% 只是算例：它等于中国增值税标准税率，适用税率以税务规定为准；报含税价前按核实的税率算）
   发客户永远加 --audience client：内部视图的成本和毛利一旦寄出去就收不回来。""")
     p.add_argument("--comp-low", type=float, required=True,
@@ -499,7 +499,7 @@ def main():
     parser = build_parser()
     if len(sys.argv) == 1:
         parser.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/anchor_price.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/anchor_price.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = parser.parse_args()

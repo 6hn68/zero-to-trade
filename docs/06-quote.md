@@ -69,7 +69,7 @@ duties and inland delivery are for Buyer's account.
 在项目根目录执行。脚本只用 Python 标准库，装了 Python 3.10+ 就能跑，无任何第三方依赖：
 
 ```bash
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --local 1.2 --moq 300 --lead-time "25天" --validity 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --local 1.2 --moq 300 --lead-time "25天" --validity 15
 ```
 
 > 上面数字均为**【示例】**输入（单位成本 28、海运费 6、成本加成 15%、本地费用 1.2，USD/件），请替换成你自己的成本。
@@ -112,7 +112,7 @@ python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --local 1.2 --m
 ==================================================================
 ```
 
-参数速查（真实参数名与默认值，以 `python scripts/quote_engine.py --help` 为准）：
+参数速查（真实参数名与默认值，以 `python3 scripts/quote_engine.py --help` 为准）：
 
 | 参数 | 默认值 | 含义 |
 |---|---|---|
@@ -143,25 +143,25 @@ python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --local 1.2 --m
 
 ```bash
 # 成本是人民币、报价用美元（【示例】汇率 0.14）——汇率只换算一次，不存在重复乘加成的问题
-python scripts/quote_engine.py --cost 200 --currency CNY --fx 0.14 --freight 6
+python3 scripts/quote_engine.py --cost 200 --currency CNY --fx 0.14 --freight 6
 
 # 带竞品锚价，看自己贵了还是便宜了（【示例】锚价 36）
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --anchor 36
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --anchor 36
 
 # 客户视图：不含成本与底价，可放心用于对外（但仍需自己排版成正式报价单）
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --audience client
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --audience client
 
 # 输出 JSON，方便贴进表格或交给 AI 复核
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --format json
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --format json
 
 # 结果直接存文件
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --out quote_internal.txt
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --out quote_internal.txt
 
 # 到岸全成本：先用 quote_engine 报 FOB/CIF，再用 landed_cost 算 CIF→DDP（关税 + 目的港杂费）+ 利润空间
-python scripts/landed_cost.py --fob 33.17 --freight 6 --duty 10 --port-charges 2
+python3 scripts/landed_cost.py --fob 33.17 --freight 6 --duty 10 --port-charges 2
 
 # 报价前先锚价：海关数据竞品价区间 + 自家成本 → 进取/中位/保守三档（先用 anchor_price 定价，再用 quote_engine 出正式报价单）
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
 ```
 
 > **注意**：`--audience client` 只去掉成本与底价，**让步阶梯和"换回条件"仍在输出里**。所以脚本输出永远只是**内部草稿**，不要原样截图或转发给客户——照着它填你自己的报价单（见第七节模板 A）。
@@ -596,7 +596,7 @@ Quote No.: QT-2026-____   对应客户版本编号
 有效期   --validity      : ____ 天     【示例】15
 
 跑（内部视图，含底价）：
-python scripts/quote_engine.py --cost __ --freight __ --margin __ --local __ \
+python3 scripts/quote_engine.py --cost __ --freight __ --margin __ --local __ \
     --moq __ --lead-time "__" --validity __
 
 脚本输出 → 抄进下面三行：

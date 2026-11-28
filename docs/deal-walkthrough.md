@@ -45,7 +45,7 @@
 
 跑：
 ```bash
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 ```
 
 真实输出（节选：表头 + 前 3 行 + 汇总）：
@@ -65,7 +65,7 @@ T1   【示例】阿曼蓝海                   Oman              77  排进本�
 先回谁: 【示例】海湾轮胎贸易、【示例】三角洲轮胎
 ```
 
-`【示例】海湾轮胎贸易` 95 分排第一，T0 共 2 个（另一条是 `【示例】三角洲轮胎` 92 分）。再跑 `python scripts/outreach_gen.py examples/leads_example.csv --tier T0` 生成中英对照文案（英文发、中文审）。
+`【示例】海湾轮胎贸易` 95 分排第一，T0 共 2 个（另一条是 `【示例】三角洲轮胎` 92 分）。再跑 `python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0` 生成中英对照文案（英文发、中文审）。
 
 首触我走 **LinkedIn**（不先走邮箱，躲垃圾箱），文案带个钩子：
 
@@ -100,7 +100,7 @@ T1   【示例】阿曼蓝海                   Oman              77  排进本�
 跑报价引擎（成本 28 USD/条、到 Dammam 海运费 6 USD/条、目标毛利 15%、竞品锚价 42）：
 
 ```bash
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --anchor 42
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --anchor 42
 ```
 
 **真实输出（完整，未改一字）**：
@@ -191,7 +191,7 @@ python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --anchor 42
 `followup_plan.py` 实跑：
 
 ```bash
-python scripts/followup_plan.py --tier T0 --start 2026-10-08
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08
 ```
 
 真实输出（节选，只留三个触点）：

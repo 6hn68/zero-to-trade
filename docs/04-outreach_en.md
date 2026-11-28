@@ -193,9 +193,9 @@ Key point: the first sentence must say clearly **which department / person** you
 English can be sent, but that does not mean the other side likes reading it. Latin American customers read Spanish, Brazilians read Portuguese, Gulf customers read Arabic — the same email in the local language gets replies at a higher rate. The script's `--lang es/pt/ar` produces the body in that language, **with the English original after every item** — you approve against the English, and the customer only receives the local-language version.
 
 ```bash
-python scripts/outreach_gen.py my_leads.csv --tier T0 --lang es # Spanish + English对照
-python scripts/outreach_gen.py my_leads.csv --tier T1 --lang pt --out drafts_pt.md # Portuguese, saved to a file
-python scripts/outreach_gen.py my_leads.csv --tier T2 --lang ar # Arabic + English对照
+python3 scripts/outreach_gen.py my_leads.csv --tier T0 --lang es # Spanish + English对照
+python3 scripts/outreach_gen.py my_leads.csv --tier T1 --lang pt --out drafts_pt.md # Portuguese, saved to a file
+python3 scripts/outreach_gen.py my_leads.csv --tier T2 --lang ar # Arabic + English对照
 ```
 
 The rules are exactly the same as the English version, only the language changes:
@@ -383,14 +383,14 @@ Generate the plan with these commands (`--start` is required — fill in the **a
 
 ```bash
 # Table version (default GCC market rules; warns about weekends / holidays)
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
 
 # Automatically move touches that land on a weekend to the next working day
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --avoid-weekend
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --avoid-weekend
 
 # Export into a table / CRM
-python scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv my_leads.csv --format csv --out plan.csv
-python scripts/followup_plan.py --tier T2 --start 2026-10-08 --market gcc --avoid-weekend --format json --out plan.json
+python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv my_leads.csv --format csv --out plan.csv
+python3 scripts/followup_plan.py --tier T2 --start 2026-10-08 --market gcc --avoid-weekend --format json --out plan.json
 ```
 
 Three more built-in constraints in the script — better to follow them directly than to write them in the docs:
@@ -663,8 +663,8 @@ Best regards,
 Generate drafts:
 
 ```bash
-python scripts/outreach_gen.py my_leads.csv --tier T0                 # Chinese–English对照
-python scripts/outreach_gen.py my_leads.csv --tier T1 --lang en --out drafts.md   # English only
+python3 scripts/outreach_gen.py my_leads.csv --tier T0                 # Chinese–English对照
+python3 scripts/outreach_gen.py my_leads.csv --tier T1 --lang en --out drafts.md   # English only
 ```
 
 **Template B: LinkedIn connection request / first message**

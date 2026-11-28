@@ -175,8 +175,8 @@ Two rules for writing `note`:
 After writing back, run it once and see whether the grades changed:
 
 ```bash
-python scripts/lead_score.py my_leads.csv
-python scripts/outreach_gen.py my_leads.csv --tier T0
+python3 scripts/lead_score.py my_leads.csv
+python3 scripts/outreach_gen.py my_leads.csv --tier T0
 ```
 
 The A/B/C to T0–T3 mapping is in [04 · Outreach](04-outreach_en.md) (C never enters the active outreach sequence).
@@ -456,8 +456,8 @@ company,country,product,source,email,phone,years,contact,note
 Verify after writing back:
 
 ```bash
-python scripts/lead_score.py my_leads.csv
-python scripts/outreach_gen.py my_leads.csv --tier T0
+python3 scripts/lead_score.py my_leads.csv
+python3 scripts/outreach_gen.py my_leads.csv --tier T0
 ```
 
 ## 12. Next stage

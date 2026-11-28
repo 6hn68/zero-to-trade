@@ -13,25 +13,25 @@
 
 ```bash
 # 看当天任务：任务名 + 要产出什么 + 用哪个脚本/哪篇文档
-python scripts/fast_path.py --day 1
+python3 scripts/fast_path.py --day 1
 
 # 列 7 天总览：每天标题 + 状态（已打卡 / 逾期 / 待完成）
-python scripts/fast_path.py --list
+python3 scripts/fast_path.py --list
 
 # 设第 1 天日期，再给第 1 天打卡（日期是【示例】，换成你自己的开始日期）
-python scripts/fast_path.py --start 2026-11-09 --done 1
+python3 scripts/fast_path.py --start 2026-11-09 --done 1
 
 # 只打卡（第 1 天日期已设过就不用再给 --start）
-python scripts/fast_path.py --done 3
+python3 scripts/fast_path.py --done 3
 
 # 看进度：已完成几天 / 待完成几天 / 逾期几天
-python scripts/fast_path.py --progress
+python3 scripts/fast_path.py --progress
 
 # 进度 + 设第 1 天（没设过开始日期时，先给 --start 再看进度才有逾期数）
-python scripts/fast_path.py --progress --start 2026-11-02
+python3 scripts/fast_path.py --progress --start 2026-11-02
 
 # 打卡状态换个文件存（默认 fast_path_state.json，当前目录）
-python scripts/fast_path.py --done 3 --state /tmp/fast_path_state.json
+python3 scripts/fast_path.py --done 3 --state /tmp/fast_path_state.json
 ```
 
 `--help` 里有上面这些真实例子。所有命令都在仓库根目录跑（能同时看到 `scripts/` 和 `examples/` 的那一层）。
@@ -61,7 +61,7 @@ python scripts/fast_path.py --done 3 --state /tmp/fast_path_state.json
 
 第 N 天的计划日期 = 第 1 天日期 + (N-1) 天。计划日期早于今天且未打卡，就是逾期。
 没给 `--start` 时不算逾期，`--progress` 会明确提示「未设开始日期」——先跑
-`python scripts/fast_path.py --start 2026-11-09`（换成你自己的第 1 天）再看进度。
+`python3 scripts/fast_path.py --start 2026-11-09`（换成你自己的第 1 天）再看进度。
 
 逾期不是失败，是提醒：先把逾期那天的任务补上，再往下走，别跳过。
 
@@ -82,7 +82,7 @@ Day 4 只探渠道不发正式消息，D2 是 Day 5；Day 7 发完第 3 次就�
 
 ## 真实输出样例 1：【示例】`--day 1`（还没打卡）
 
-命令：`python scripts/fast_path.py --day 1 --state /tmp/fast_path_state.json`
+命令：`python3 scripts/fast_path.py --day 1 --state /tmp/fast_path_state.json`
 
 ```
 Day 1 · 定 1 个市场 + 找 10-15 条线索（≤2 小时）
@@ -102,7 +102,7 @@ Day 1 · 定 1 个市场 + 找 10-15 条线索（≤2 小时）
 
 ## 真实输出样例 2：【示例】`--progress`（第 1 天 2026-11-02，已打卡 Day 1–3，今天 2026-11-07）
 
-命令：`python scripts/fast_path.py --progress --state /tmp/fast_path_state.json`
+命令：`python3 scripts/fast_path.py --progress --state /tmp/fast_path_state.json`
 （打卡前先跑了 `--start 2026-11-02 --done 1`、`--done 2`、`--done 3`）
 
 ```

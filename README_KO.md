@@ -23,12 +23,12 @@
 | 단계 | 한 줄 설명 | 명령 (복사해서 붙여 넣기) |
 |---|---|---|
 | 1 리스트 준비 | 샘플을 내 파일로 복사합니다. 실제 리드는 이 복사본에만 넣으세요 | `cp examples/leads_example.csv my_leads.csv` |
-| 2 등급 나누기 | 리드 10곳을 T0–T3로 분류합니다. 그중 2곳에는 오늘 연락하세요 | `python scripts/lead_score.py my_leads.csv` |
-| 3 T0 검증 | 메일을 쓰기 전에 T0가 유령 회사가 아닌지 확인합니다. 직접 넣지 않은 정보는 모두 "확인 필요"로 돌아옵니다 | `python scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
-| 4 첫 연락 작성 | T0 등급용 영업 메일 초안. 영문은 발송용, 중문은 본인 검토용 | `python scripts/outreach_gen.py my_leads.csv --tier T0` |
-| 5 후속 연락 계획 | D0/D2/D5 리듬: 6일간 3회 연락, 세 번째에도 답이 없으면 멈춥니다 | `python scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
-| 6 답이 오면 견적 | 원가 + 운임 + 마진 → FOB/CIF 가격대 + 3단계 양보안 | `python scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
-| 7 연락이 끊기면 재촉 | 견적 후 7일간 답이 없으면 진행 상황을 묻습니다. 단호하게, 절박하지 않게 | `python scripts/nudge.py --day D7 --scenario quoted` |
+| 2 등급 나누기 | 리드 10곳을 T0–T3로 분류합니다. 그중 2곳에는 오늘 연락하세요 | `python3 scripts/lead_score.py my_leads.csv` |
+| 3 T0 검증 | 메일을 쓰기 전에 T0가 유령 회사가 아닌지 확인합니다. 직접 넣지 않은 정보는 모두 "확인 필요"로 돌아옵니다 | `python3 scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
+| 4 첫 연락 작성 | T0 등급용 영업 메일 초안. 영문은 발송용, 중문은 본인 검토용 | `python3 scripts/outreach_gen.py my_leads.csv --tier T0` |
+| 5 후속 연락 계획 | D0/D2/D5 리듬: 6일간 3회 연락, 세 번째에도 답이 없으면 멈춥니다 | `python3 scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
+| 6 답이 오면 견적 | 원가 + 운임 + 마진 → FOB/CIF 가격대 + 3단계 양보안 | `python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
+| 7 연락이 끊기면 재촉 | 견적 후 7일간 답이 없으면 진행 상황을 묻습니다. 단호하게, 절박하지 않게 | `python3 scripts/nudge.py --day D7 --scenario quoted` |
 
 4단계를 마치면 실제로 보낼 수 있는 첫 연락 메일이 손에 쥐어지고, 5단계를 마치면 앞으로 6일 동안 매일 무엇을 해야 할지 알게 됩니다.
 
@@ -51,7 +51,7 @@ Python이 없으신가요? 웹사이트 [6hn68.github.io/zero-to-trade](https://
 | "배경 조사를 하세요" | L1 선별, 세 가지 확인: 웹사이트가 존재하는가, 회사 등록 후 얼마나 됐는가, SNS 계정이 살아 있는가. 하나라도 탈락하면 그 리드는 끝입니다. |
 | "양보다 질이 중요합니다" | 리드 10곳을 T0/T1/T2/T3로 나누고, 등급마다 다음 행동과 시간 예산이 따로 정해져 있습니다. |
 | "후속 연락을 하세요" | 1일, 3일, 5일, 7일째. 매번 다른 각도로 접근하고, 7일째에는 결정으로 끝냅니다. 밀어붙일지, 접을지. |
-| "AI가 무역을 바꾸고 있습니다" | 표준 라이브러리만 쓰는 Python 스크립트 열다섯 개(업무 스크립트 열네 개, 그중 하나는 견적 엔진, 그리고 개인정보 보호용 하나). `python scripts/lead_score.py examples/leads_example.csv` 한 줄이면 30초 만에 전체 등급 분류가 나옵니다. |
+| "AI가 무역을 바꾸고 있습니다" | 표준 라이브러리만 쓰는 Python 스크립트 열다섯 개(업무 스크립트 열네 개, 그중 하나는 견적 엔진, 그리고 개인정보 보호용 하나). `python3 scripts/lead_score.py examples/leads_example.csv` 한 줄이면 30초 만에 전체 등급 분류가 나옵니다. |
 
 같은 정보, 다른 **입자 크기**. 차이는 그게 전부입니다. 여기 적힌 모든 주장은 한 가지 질문을 통과해야 합니다. 오늘 오후 무엇을 열고, 무엇을 입력하는가?
 
@@ -87,16 +87,16 @@ Python이 없으신가요? 웹사이트 [6hn68.github.io/zero-to-trade](https://
 
 ```bash
 # 1. 리드 등급 나누기. CSV를 넣으면 T0-T3가 나오고, 등급마다 다음 행동이 붙습니다.
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 
 # 2. 한 등급용 영업 메일 초안 작성. 영문과 中文을 나란히.
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
 
 # 3. 후속 연락 계획 세우기. 세 번의 연락, 실제 날짜로.
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
 
 # 4. 견적: 원가 + 운임 + 마진 -> FOB/CIF 가격대 + 3단계 양보안.
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 첫 번째 명령을 샘플 리드 10곳에 실행하면 실제로 이렇게 출력됩니다. 스크립트는 중국어로 출력하며, 【示例】는 "샘플"이라는 표시일 뿐이고, 마지막 열은 여기서 번역해 두었습니다.
@@ -251,7 +251,7 @@ V20은 다음 버전을 기다리지 않습니다. 10차례의 안정화 작업�
 - 당신의 도구 안에 넣고 싶으신가요? 모든 스크립트는 깔끔하게 import됩니다. `score_lead()`, `render()`, `plan_followups()`, `build_quote()`는 dict와 list를 돌려주는 순수 함수입니다. 네트워크도, 파일 쓰기도 없습니다.
 - CI는 PR마다 `py_compile`, 테스트 스위트(Python 3.10–3.13), 개인정보 검사 게이트를 돌리므로, 잘못된 수정이 슬쩍 들어올 수 없습니다.
 
-> 여기서 지향하는 것은 **영리함보다 검증 가능성**입니다. 제 말을 믿지 마세요. `python scripts/lead_score.py examples/leads_example.csv`를 실행하고 나오는 결과를 직접 읽어 보세요.
+> 여기서 지향하는 것은 **영리함보다 검증 가능성**입니다. 제 말을 믿지 마세요. `python3 scripts/lead_score.py examples/leads_example.csv`를 실행하고 나오는 결과를 직접 읽어 보세요.
 
 ---
 

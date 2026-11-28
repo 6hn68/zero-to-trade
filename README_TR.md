@@ -23,12 +23,12 @@ Satın alınacak kurs yok. Ücretli paket yok. E-posta duvarı yok. MIT lisansl�
 | Adım | Tek satırda | Komut (kopyala-yapıştır) |
 |---|---|---|
 | 1 Liste edinin | Örneği kendi dosyanıza kopyalayın; gerçek potansiyel müşterileriniz yalnızca bu kopyaya girer | `cp examples/leads_example.csv my_leads.csv` |
-| 2 Seviyelendirin | 10 potansiyel müşteri T0–T3 arasında sıralanır; bugün 2'sini arayın | `python scripts/lead_score.py my_leads.csv` |
-| 3 T0'ları inceleyin | Yazmadan önce T0'ın paravan şirket olmadığını kontrol edin; sağlamadığınız her bilgi "doğrulanacak" olarak döner | `python scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
-| 4 İlk mesajı yazın | T0 seviyesi için ilk temas taslağı; İngilizcesi gönderilir, Çincesi sizin kontrolünüz içindir | `python scripts/outreach_gen.py my_leads.csv --tier T0` |
-| 5 Takibi planlayın | D0/D2/D5 ritmi: 6 günde 3 temas, üçüncü sessizlikten sonra durun | `python scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
-| 6 Yanıt gelince teklif verin | Maliyet + navlun + kâr marjı → FOB/CIF aralığı + üç basamaklı indirim merdiveni | `python scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
-| 7 Sessizleşince hatırlatın | Tekliften 7 gün sonra yanıt yoksa gelişmeyi sorun — kararlı olun, çaresiz değil | `python scripts/nudge.py --day D7 --scenario quoted` |
+| 2 Seviyelendirin | 10 potansiyel müşteri T0–T3 arasında sıralanır; bugün 2'sini arayın | `python3 scripts/lead_score.py my_leads.csv` |
+| 3 T0'ları inceleyin | Yazmadan önce T0'ın paravan şirket olmadığını kontrol edin; sağlamadığınız her bilgi "doğrulanacak" olarak döner | `python3 scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
+| 4 İlk mesajı yazın | T0 seviyesi için ilk temas taslağı; İngilizcesi gönderilir, Çincesi sizin kontrolünüz içindir | `python3 scripts/outreach_gen.py my_leads.csv --tier T0` |
+| 5 Takibi planlayın | D0/D2/D5 ritmi: 6 günde 3 temas, üçüncü sessizlikten sonra durun | `python3 scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
+| 6 Yanıt gelince teklif verin | Maliyet + navlun + kâr marjı → FOB/CIF aralığı + üç basamaklı indirim merdiveni | `python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
+| 7 Sessizleşince hatırlatın | Tekliften 7 gün sonra yanıt yoksa gelişmeyi sorun — kararlı olun, çaresiz değil | `python3 scripts/nudge.py --day D7 --scenario quoted` |
 
 4. adımdan sonra elinizde gerçekten gönderebileceğiniz bir ilk temas e-postası olur; 5. adımdan sonra önümüzdeki 6 gün boyunca her gün ne yapacağınızı bilirsiniz.
 
@@ -51,7 +51,7 @@ Bu depo tam tersini yapar: **bir görevi alır ve bir eyleme dönüşene kadar p
 | "Arka plan araştırması yapın" | L1 eleme, üç kontrol: site var mı, şirket ne kadar süredir kayıtlı, sosyal medya hesapları canlı mı. Birinden kalırsa o potansiyel müşteri ölüdür. |
 | "Kalite nicelikten önemlidir" | 10 potansiyel müşteri T0/T1/T2/T3 olarak sıralanır; her seviyenin kendi sonraki adımı ve kendi zaman bütçesi vardır. |
 | "Onları takip edin" | 1., 3., 5., 7. gün. Her seferinde farklı bir açı; 7. gün bir kararla biter: üstüne gitmek ya da bırakmak. |
-| "Yapay zekâ ticareti değiştiriyor" | Yalnızca standart kütüphane kullanan on beş Python scripti (biri teklif motoru olan on dört iş scripti ve bir gizlilik koruyucu). `python scripts/lead_score.py examples/leads_example.csv` yazın, yaklaşık otuz saniyede tam seviyelendirme elinizde. |
+| "Yapay zekâ ticareti değiştiriyor" | Yalnızca standart kütüphane kullanan on beş Python scripti (biri teklif motoru olan on dört iş scripti ve bir gizlilik koruyucu). `python3 scripts/lead_score.py examples/leads_example.csv` yazın, yaklaşık otuz saniyede tam seviyelendirme elinizde. |
 
 Aynı bilgi. Farklı **ayrıntı düzeyi**. Bütün fark bu. Buradaki her iddia tek bir sorudan sağ çıkmak zorunda: Bu öğleden sonra neyi açacağım ve ne yazacağım?
 
@@ -87,16 +87,16 @@ On beş script dosyası: biri teklif motoru olan on dört iş scripti ve bir giz
 
 ```bash
 # 1. Tier your leads. CSV in, T0-T3 out, each tier with its next move.
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 
 # 2. Draft outreach copy for one tier, English and 中文 side by side.
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
 
 # 3. Build the follow-up plan. Three touches, real dates.
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
 
 # 4. Quote: cost + freight + margin -> FOB/CIF range + a 3-step concession ladder.
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 İlk komutun 10 örnek potansiyel müşteri üzerinde gerçekte ne yazdırdığı aşağıda. Script çıktısı Çincedir; 【示例】 yalnızca "örnek" anlamına gelen bir işarettir ve son sütun burada çevrilmiştir:
@@ -251,7 +251,7 @@ On dört iş scriptinin tamamı (`lead_score` / `outreach_gen` / `followup_plan`
 - Kendi aracınızın içinde mi kullanmak istiyorsunuz? Her script temiz şekilde import edilir. `score_lead()`, `render()`, `plan_followups()`, `build_quote()` sözlük ve liste döndüren saf fonksiyonlardır. Ağ yok, dosya yazma yok.
 - CI her PR'da `py_compile` artı test paketini (Python 3.10–3.13) artı bir gizlilik kapısını çalıştırır; böylece hatalı bir düzenleme gizlice içeri sızamaz.
 
-> Buradaki tercih: **zekice olandan çok doğrulanabilir olan.** Sözüme güvenmeyin: `python scripts/lead_score.py examples/leads_example.csv` komutunu çalıştırın ve çıkanı okuyun.
+> Buradaki tercih: **zekice olandan çok doğrulanabilir olan.** Sözüme güvenmeyin: `python3 scripts/lead_score.py examples/leads_example.csv` komutunu çalıştırın ve çıkanı okuyun.
 
 ---
 

@@ -193,7 +193,7 @@ git push -u origin fix/typo-in-step-03
 - **注释和 docstring 用中文**，函数名、变量名、文件名、CLI 参数名用英文。现有脚本都是这个路子，照抄它们就行。
 - **新脚本尽量压在 400 行以内。** 说实话：`lead_score.py` 526 行、`outreach_gen.py` 568 行，现存脚本自己就超标了——那是历史包袱，别拿它们当范例。新东西超过 400 行，先在 issue 里说清楚为什么拆不开。
 - **只用 `argparse`** 处理命令行参数，`click` / `typer` 免谈。
-- **每个脚本必须能独立跑**，`python scripts/xxx.py --help` 得有可读性正常的帮助文本。
+- **每个脚本必须能独立跑**，`python3 scripts/xxx.py --help` 得有可读性正常的帮助文本。
 - **必须有一个 `examples/` 里的示例输入**，让用户零准备就能跑通。
 - **4 个脚本共用同一份示例输入** `examples/leads_example.csv`。别给每个脚本单独造一个 example，一份数据要能跑通全部命令（`lead_score` / `outreach_gen` / `followup_plan` / `quote_engine`）。
 - **输出 UTF-8。** Windows 终端默认是 GBK，中文输出不显式处理就是一屏乱码。用 `sys.stdout.reconfigure(encoding='utf-8')`，或者在 `print` 那一层兜住。
@@ -205,11 +205,11 @@ git push -u origin fix/typo-in-step-03
 下面这一串命令，Windows / macOS / Linux 都能直接粘贴（`python` 换成 `python3` 的事上面说过一次了，不重复了）：
 
 ```bash
-python -m py_compile scripts/lead_score.py scripts/outreach_gen.py scripts/followup_plan.py scripts/quote_engine.py
-python scripts/lead_score.py examples/leads_example.csv
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0 --lang en
-python scripts/followup_plan.py --start 2026-10-08 --tier T0 --csv examples/leads_example.csv --format table
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --format json
+python3 -m py_compile scripts/lead_score.py scripts/outreach_gen.py scripts/followup_plan.py scripts/quote_engine.py
+python3 scripts/lead_score.py examples/leads_example.csv
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0 --lang en
+python3 scripts/followup_plan.py --start 2026-10-08 --tier T0 --csv examples/leads_example.csv --format table
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --format json
 ```
 
 这五个命令跟 CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）跑的是同一份。本地能过，CI 就不会给你惊喜。文件名特意写死四个，没用 `*.py`——Windows 的 cmd 和 PowerShell 不认这种通配符。

@@ -927,10 +927,10 @@ def build_parser():
                     "邮件长版，中英对照（只用标准库，不联网）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""可直接复制的例子:
-  python scripts/nudge.py --day D3 --scenario quoted
-  python scripts/nudge.py --day D7 --scenario sampled --channel whatsapp
-  python scripts/nudge.py --day D14 --scenario negotiating --company "【示例】海湾轮胎贸易" --contact Alex --product "TBR 12.00R20"
-  python scripts/nudge.py --day D30 --scenario quoted --format json --out nudge.json
+  python3 scripts/nudge.py --day D3 --scenario quoted
+  python3 scripts/nudge.py --day D7 --scenario sampled --channel whatsapp
+  python3 scripts/nudge.py --day D14 --scenario negotiating --company "【示例】海湾轮胎贸易" --contact Alex --product "TBR 12.00R20"
+  python3 scripts/nudge.py --day D30 --scenario quoted --format json --out nudge.json
 
 只知道报价/发样/谈价那天、懒得手算过去了几天、该用哪档，就用 --since
 （和 --day 二选一，仍要 --scenario；不到 3 天会明说还没到、不用发）：
@@ -938,8 +938,8 @@ def build_parser():
 
 每天一张清单（--list）：给它一个 JSON 文件，里面是每个客户的 Day 0 和已发过哪几档，
 它吐出「今天该跟谁、为什么、说什么」，逾期的排最前面、标 ⚠ OVERDUE：
-  python scripts/nudge.py --list followups.json
-  python scripts/nudge.py --list followups.json --today 2026-11-22 --format json
+  python3 scripts/nudge.py --list followups.json
+  python3 scripts/nudge.py --list followups.json --today 2026-11-22 --format json
 JSON 文件格式（公司名、联系人、产品全是虚构示例，真用之前换成自己的）:
   {"followups": [
     {"company": "【示例】海湾轮胎贸易", "contact": "Alex",
@@ -993,7 +993,7 @@ def main():
     parser = build_parser()
     if len(sys.argv) == 1:
         parser.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/nudge.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/nudge.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = parser.parse_args()
@@ -1014,7 +1014,7 @@ def main():
             if "followups" not in data:
                 raise SystemExit("错误：「%s」里没找到 followups 列表——文件该是 "
                                  "{\"followups\": [...]} 这种格式，例子见 "
-                                 "python scripts/nudge.py --help" % args.list)
+                                 "python3 scripts/nudge.py --help" % args.list)
             followups = data["followups"]
         elif isinstance(data, list):
             followups = data
@@ -1027,7 +1027,7 @@ def main():
         try:
             daily = build_daily_list(followups, today=args.today)
         except ValueError as e:
-            raise SystemExit("错误：%s\n  不知道怎么填就跑：python scripts/nudge.py --help"
+            raise SystemExit("错误：%s\n  不知道怎么填就跑：python3 scripts/nudge.py --help"
                              % e)
         channels = ("whatsapp",) if args.channel in ("both", "whatsapp") \
             else ("email",)
@@ -1056,14 +1056,14 @@ def main():
         print("\n单条话术要 --day 或 --since 再加 --scenario（如 --day D3 --scenario quoted，"
               "\n或 --since 2026-11-20 --scenario quoted）；"
               "\n要每天一张清单就跑 --list followups.json。不知道怎么填就跑 "
-              "python scripts/nudge.py --help，里面有能直接复制的例子。",
+              "python3 scripts/nudge.py --help，里面有能直接复制的例子。",
               file=sys.stderr)
         raise SystemExit(2)
     if not args.scenario:
         parser.print_usage(sys.stderr)
         print("\n单条话术还要 --scenario（quoted 已报价未回 / sampled 已发样未回 / "
               "negotiating 已谈价未定）。不知道怎么填就跑 "
-              "python scripts/nudge.py --help，里面有能直接复制的例子。",
+              "python3 scripts/nudge.py --help，里面有能直接复制的例子。",
               file=sys.stderr)
         raise SystemExit(2)
     try:
@@ -1090,7 +1090,7 @@ def main():
             nudge = get_nudge(args.day, args.scenario, args.company,
                               args.contact, args.product)
     except ValueError as e:
-        raise SystemExit("错误：%s\n  不知道怎么填就跑：python scripts/nudge.py --help"
+        raise SystemExit("错误：%s\n  不知道怎么填就跑：python3 scripts/nudge.py --help"
                          % e)
     channels = ("whatsapp", "email") if args.channel == "both" else (args.channel,)
     text = render_json(nudge, channels) if args.format == "json" \

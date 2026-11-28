@@ -193,9 +193,9 @@ HS 编码定错，后面全白做。取数路径按这个顺序查，不要凭�
 存成 `my_leads.csv`，跑：
 
 ```
-python scripts/lead_score.py my_leads.csv
-python scripts/lead_score.py my_leads.csv --country Saudi
-python scripts/lead_score.py my_leads.csv --format detail
+python3 scripts/lead_score.py my_leads.csv
+python3 scripts/lead_score.py my_leads.csv --country Saudi
+python3 scripts/lead_score.py my_leads.csv --format detail
 ```
 
 **关于分级的口径，别搞混**：
@@ -432,7 +432,7 @@ company,website,channel_role,priority(A/B/C),status,next_followup,language,owner
 跑一遍看结果：
 
 ```
-python scripts/lead_score.py my_leads.csv --format detail
+python3 scripts/lead_score.py my_leads.csv --format detail
 ```
 
 ## 八、下一环节

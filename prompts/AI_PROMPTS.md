@@ -183,9 +183,9 @@ STOP: Table only after those three lines. No summaries of what you did.
 **存成 CSV 之后直接接着跑**——两个脚本读同一份文件，同一个九列表头：
 
 ```bash
-python scripts/lead_score.py my_leads.csv --format detail   # 算 T0-T3，顺便告诉你分是怎么来的
-python scripts/outreach_gen.py my_leads.csv --tier T0       # 给今天该打的那几家出文案
-python scripts/followup_plan.py --tier T1 --start 2026-03-02 --market gcc   # 排带日期的跟进
+python3 scripts/lead_score.py my_leads.csv --format detail   # 算 T0-T3，顺便告诉你分是怎么来的
+python3 scripts/outreach_gen.py my_leads.csv --tier T0       # 给今天该打的那几家出文案
+python3 scripts/followup_plan.py --tier T1 --start 2026-03-02 --market gcc   # 排带日期的跟进
 ```
 
 > 脚本只读这 9 列。**官网地址别塞进 `product` 或 `note` 以外的列**——塞进去也不会加分，`lead_score.py` 压根不读 `website`。
@@ -485,7 +485,7 @@ STOP: Touches #2 and #3 only. Do not propose a #4.
 
 到第 3 封还没回，答案是收尾，不是再发一封。这条给你一句不卑不亢的收尾，外加一个具体到能写进日历的重新联系条件——不接受"等市场好转"这种回答。
 
-> 排期别自己造：`python scripts/followup_plan.py --tier T1 --start 2026-03-02 --market gcc --avoid-weekend` 会按对方的工作日帮你算，周五主麻日它也会避开（`--avoid-weekend` 不加，触达可能落在周末）。
+> 排期别自己造：`python3 scripts/followup_plan.py --tier T1 --start 2026-03-02 --market gcc --avoid-weekend` 会按对方的工作日帮你算，周五主麻日它也会避开（`--avoid-weekend` 不加，触达可能落在周末）。
 
 ```text
 A prospect got my three allowed touches and stayed silent for 35 days. I need to decide whether to close the file, and what would justify reopening it.
@@ -615,7 +615,7 @@ STOP: Under 800 words. Five sections.
 
 报价单最大的坑不是报错价，是把成本结构漏出去了——采购能从一行"包干理货费"反推出你的成本。这条逐行找漏。
 
-> 发给客户前顺手跑一次 `python scripts/quote_engine.py ... --audience client`：客户视图里**脚本会把底价和成本行直接拿掉**，比你在 Word 里手动删可靠。
+> 发给客户前顺手跑一次 `python3 scripts/quote_engine.py ... --audience client`：客户视图里**脚本会把底价和成本行直接拿掉**，比你在 Word 里手动删可靠。
 
 ```text
 Review my quotation before I send it. Goal: survive comparison, and leak nothing I need to keep.

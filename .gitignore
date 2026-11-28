@@ -80,7 +80,7 @@ examples/*
 #   而 .gitignore 只对还没被跟踪的文件生效。你往它里面填真客户，
 #   git 会照传不误，.gitignore 一声不吭。
 # 所以才需要那个自查脚本——提交前跑一遍，它会把你抓出来：
-#     python scripts/check_private_data.py
+#     python3 scripts/check_private_data.py
 # 也进了 CI，PR 里夹带真实数据会当场挂掉。
 #
 # 真名单写在 my_leads.csv（上面 *.csv 那条会挡住它），别写在 examples/ 里。
@@ -170,7 +170,7 @@ drafts.md
 trace-*.jsonl
 
 # 最省心的办法根本不是记这些文件名：把产物写进 private/ 或 internal/ 就行——
-# python scripts/lead_score.py private/my_leads.csv --out private/scored.json
+# python3 scripts/lead_score.py private/my_leads.csv --out private/scored.json
 # 那两个目录整个是黑的，随便你往里堆什么名字。
 
 # ---- 运行状态文件（打卡/进度状态，跑一遍就变，不属于源码）----

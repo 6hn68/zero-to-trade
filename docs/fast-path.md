@@ -25,7 +25,7 @@
   2. 把 [`README.md`](../README.md) 里那张「7 环节总览」扫一遍，混个眼熟就行——知道有哪 7 步，不用背。
   3. 注册个 LinkedIn，再准备一个能正常收发消息的 WhatsApp（建议用 Business 版，工作和生活好隔开）。
 - **怎么算过关（二选一，做到一条就成）**：
-  - 装了 Python 的：跑 `python scripts/lead_score.py examples/leads_example.csv`，屏幕蹦出一张分级表，最底下那行 `汇总: T0:x / T1:x / T2:x / T3:x`；
+  - 装了 Python 的：跑 `python3 scripts/lead_score.py examples/leads_example.csv`，屏幕蹦出一张分级表，最底下那行 `汇总: T0:x / T1:x / T2:x / T3:x`；
   - 走零安装路线的：双击 `index.html`，把示例 CSV 粘进去点「开始分级」，看到一样的 T0–T3 结果。
 - **两条都够不着怎么办**：这一步别磨超过 40 分钟，跳过脚本照样能跑完——T0/T1/T2/T3 啥意思，[`index.html`](../index.html) 页面底下就写着，手画表格也能分。
 - **LinkedIn 当天没搞定也别停**：新号得养几天才像真人，Day 3 首触先用 WhatsApp 或邮箱顶上，LinkedIn 留着当第二次触达的渠道。
@@ -55,13 +55,13 @@
   3. **跑分级（5 分钟）**：
 
      ```bash
-     python scripts/lead_score.py my_leads.csv
+     python3 scripts/lead_score.py my_leads.csv
      ```
 
      想看每条为什么得这个分，加 `--format detail`：
 
      ```bash
-     python scripts/lead_score.py my_leads.csv --format detail
+     python3 scripts/lead_score.py my_leads.csv --format detail
      ```
 
 - **做完的标志**：屏幕出现分级表 + 底部 `汇总: T0:x / T1:x / T2:x / T3:x`，并且你能说出「先回谁」（T0）和「先打谁」（T1）。
@@ -77,7 +77,7 @@
   1. **生成文案（10 分钟）**，把落款换成你自己的：
 
      ```bash
-     python scripts/outreach_gen.py my_leads.csv --tier T0 --sender "你的名字 | 你的公司" --lang en --out drafts_day3.md
+     python3 scripts/outreach_gen.py my_leads.csv --tier T0 --sender "你的名字 | 你的公司" --lang en --out drafts_day3.md
      ```
 
      - 不加 `--sender` 时落款是 `[Your Name] | [Company]`——**那是占位符，必须替换**。
@@ -97,8 +97,8 @@
   1. **生成跟进计划（5 分钟）**。`--start` 填你 **Day 3 实际首发那天的日期**，格式 `YYYY-MM-DD`。不知道今天是几号先查一下：
 
      ```bash
-     python -c "import datetime;print(datetime.date.today())"
-     python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
+     python3 -c "import datetime;print(datetime.date.today())"
+     python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
      ```
 
      上面 `2026-10-08` 只是示例，**请换成你自己的首发日**（macOS / Linux 也可以直接用 `date +%F`）。T0 的节奏是 **D0 / D2 / D5**——首发当天、第 2 天后、第 5 天后，共 3 次，**不是每天发一次**。
@@ -116,7 +116,7 @@
   2. **重跑分级（5 分钟）**：名单变了，分级也该重跑一次。
 
      ```bash
-     python scripts/lead_score.py my_leads.csv
+     python3 scripts/lead_score.py my_leads.csv
      ```
 
      新补进来的那 5–10 条里，大概率有几家跳进了 T0/T1。**这是这条路径最省力的一步**——比重新找客户快得多。
@@ -153,9 +153,9 @@
 把下面这 6 项当成这条路径的交付物。缺哪项回去补哪项——**别带着缺口就开第二轮**：
 
 1. **一份 ≥20 行的 `my_leads.csv`**：每行至少一种联系方式，`source` 列全部合法，淘汰掉的皮包公司已删或已标注。
-2. **一张 T0–T3 分级结果**：能说出「先回谁 / 先打谁 / 谁先养着」。想存档就跑 `python scripts/lead_score.py my_leads.csv --format json --out scored.json`。
+2. **一张 T0–T3 分级结果**：能说出「先回谁 / 先打谁 / 谁先养着」。想存档就跑 `python3 scripts/lead_score.py my_leads.csv --format json --out scored.json`。
 3. **至少 5 封已发出的首触消息**：存在 `drafts_day3.md`（或你自己的草稿文件）里，每封带一句只对这家公司成立的话。
-4. **一份跟进计划表**：`python scripts/followup_plan.py --tier T0 --start 你的首发日 --csv my_leads.csv --format csv --out followup_plan.csv`，3 次触达的日期已写进日历。
+4. **一份跟进计划表**：`python3 scripts/followup_plan.py --tier T0 --start 你的首发日 --csv my_leads.csv --format csv --out followup_plan.csv`，3 次触达的日期已写进日历。
 5. **三个数字 + 3 行复盘**：发出 / 回复 / 回复率，以及下周主攻哪一类客户。
 6. **一份能拿出手的档案**：这一周的分级结果、跟进表、草稿、三个数字，存成一个文件夹。申请学校、写简历、跟人讲你做过什么的时候，它比任何课程证书都硬——**它带日期、带数字、带你自己的操作记录**。
 

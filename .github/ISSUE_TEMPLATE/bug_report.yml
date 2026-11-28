@@ -84,8 +84,8 @@ body:
     id: command
     attributes:
       label: 你敲的完整命令（跑脚本的填）
-      description: 从 `python` 开始整行复制，参数别省 —— 你改过的那个参数往往就是线索。
-      placeholder: python scripts/lead_score.py examples/leads_example.csv
+      description: 从 `python3` 开始整行复制，参数别省 —— 你改过的那个参数往往就是线索。
+      placeholder: python3 scripts/lead_score.py examples/leads_example.csv
   - type: textarea
     id: error
     attributes:

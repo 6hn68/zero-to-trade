@@ -22,7 +22,7 @@
 
 1. **源码在这儿，四个脚本不到两千行**，你从头读完用不了一晚上。骗子一般不给你这个机会。
 2. **脚本不联网。** 在 `scripts/` 下执行 `grep -rn "requests\|urllib\|socket" .`，一行都搜不到。`index.html` 也只读同目录的本地 CSV。你的数据不出本机。
-3. **结果可复现。** 跑 `python scripts/lead_score.py examples/leads_example.csv`，汇总那一行应当和 README 里那段对得上（10 条样本、T0:2 / T1:5 / T2:1 / T3:2）。对不上就是 bug，开 issue。
+3. **结果可复现。** 跑 `python3 scripts/lead_score.py examples/leads_example.csv`，汇总那一行应当和 README 里那段对得上（10 条样本、T0:2 / T1:5 / T2:1 / T3:2）。对不上就是 bug，开 issue。
 4. **权重是我定的，不是真理。** `scripts/lead_score.py` 顶部那四个常量 `CONTACT_W / SOURCE_W / SIGNAL_W / MATURITY_W` 决定打分，满分 100。改一个数，输出立刻变。你觉得我分错了，开 issue 贴出你的输出，比争论有用。反正你也不知道我是谁，吵不到我头上。
 
 联系只走 GitHub Issues。你要讨论就开 issue，GitHub 会把通知发到我这里，**你不用向我提供真实姓名或邮箱**，我也不用向你提供我的。

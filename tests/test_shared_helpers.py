@@ -68,7 +68,7 @@ class TestSharedHelpers(unittest.TestCase):
             # 无参那条路才是显式 SystemExit(2)，两者别混。
             self.assertEqual(proc.returncode, 1, name)
             self.assertIn("参数没写对", out, name)
-            self.assertIn("python scripts/%s.py --help" % name, out, name)
+            self.assertIn("python3 scripts/%s.py --help" % name, out, name)
 
     def test_due_diligence_bad_flag_keeps_own_hint(self):
         proc = subprocess.run(

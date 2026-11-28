@@ -191,9 +191,9 @@ If you already have a supplier for this, a one-word reply is enough and I'll sto
 英语能发，但不等于对方爱看。拉美客户看西语、巴西看葡语、海湾看阿语——同一封信换成本地语言，回的概率才上去。脚本 `--lang es/pt/ar` 出的就是该语言正文，**每条后面都跟英文原文**，你按英文审批，客户只收本地语言那版。
 
 ```bash
-python scripts/outreach_gen.py my_leads.csv --tier T0 --lang es   # 西语 + 英文对照
-python scripts/outreach_gen.py my_leads.csv --tier T1 --lang pt --out drafts_pt.md  # 葡语，存文件
-python scripts/outreach_gen.py my_leads.csv --tier T2 --lang ar   # 阿语 + 英文对照
+python3 scripts/outreach_gen.py my_leads.csv --tier T0 --lang es   # 西语 + 英文对照
+python3 scripts/outreach_gen.py my_leads.csv --tier T1 --lang pt --out drafts_pt.md  # 葡语，存文件
+python3 scripts/outreach_gen.py my_leads.csv --tier T2 --lang ar   # 阿语 + 英文对照
 ```
 
 规矩跟英文版完全一样，只是换了语言：
@@ -380,14 +380,14 @@ Pre-send checklist:
 
 ```bash
 # 表格版（默认 gcc 市场规则，会提示周末/节假日）
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
 
 # 把落在周末的触达自动顺延到下一个工作日
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --avoid-weekend
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --avoid-weekend
 
 # 导出进表格 / CRM
-python scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv my_leads.csv --format csv --out plan.csv
-python scripts/followup_plan.py --tier T2 --start 2026-10-08 --market gcc --avoid-weekend --format json --out plan.json
+python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv my_leads.csv --format csv --out plan.csv
+python3 scripts/followup_plan.py --tier T2 --start 2026-10-08 --market gcc --avoid-weekend --format json --out plan.json
 ```
 
 脚本另外三条内建约束，写文档不如直接照它做：
@@ -660,8 +660,8 @@ Best regards,
 生成草稿：
 
 ```bash
-python scripts/outreach_gen.py my_leads.csv --tier T0                 # 中英对照
-python scripts/outreach_gen.py my_leads.csv --tier T1 --lang en --out drafts.md   # 只要英文
+python3 scripts/outreach_gen.py my_leads.csv --tier T0                 # 中英对照
+python3 scripts/outreach_gen.py my_leads.csv --tier T1 --lang en --out drafts.md   # 只要英文
 ```
 
 **模板 B：LinkedIn 连接请求 / 首条消息**

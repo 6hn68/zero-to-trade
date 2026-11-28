@@ -195,9 +195,9 @@ The four easiest places to get it wrong — do it as written, do not skip:
 Save it as `my_leads.csv` and run:
 
 ```
-python scripts/lead_score.py my_leads.csv
-python scripts/lead_score.py my_leads.csv --country Saudi
-python scripts/lead_score.py my_leads.csv --format detail
+python3 scripts/lead_score.py my_leads.csv
+python3 scripts/lead_score.py my_leads.csv --country Saudi
+python3 scripts/lead_score.py my_leads.csv --format detail
 ```
 
 **On the grading vocabulary — do not mix them up**:
@@ -434,7 +434,7 @@ Is the information source public and legal: yes □ (no → do not enter the tab
 Run it and check the result:
 
 ```
-python scripts/lead_score.py my_leads.csv --format detail
+python3 scripts/lead_score.py my_leads.csv --format detail
 ```
 
 ## 8. Next stage

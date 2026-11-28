@@ -38,15 +38,15 @@ Two honesty rules, same as tire_pack.py:
     itself — verify the official requirement before shipping.
 
 Usage:
-    python scripts/daily_video_list.py
-    python scripts/daily_video_list.py --date 2026-11-22
-    python scripts/daily_video_list.py --date 2026-11-22 --market nigeria
-    python scripts/daily_video_list.py --seed 7 --format json
-    python scripts/daily_video_list.py --date 2026-11-22 --out today.txt
+    python3 scripts/daily_video_list.py
+    python3 scripts/daily_video_list.py --date 2026-11-22
+    python3 scripts/daily_video_list.py --date 2026-11-22 --market nigeria
+    python3 scripts/daily_video_list.py --seed 7 --format json
+    python3 scripts/daily_video_list.py --date 2026-11-22 --out today.txt
 
     Full spec pack for any single video (certification points, documents,
     market notes):
-        python scripts/tire_pack.py --size 315/80R22.5 --market saudi
+        python3 scripts/tire_pack.py --size 315/80R22.5 --market saudi
 """
 
 import argparse
@@ -227,7 +227,7 @@ def build_daily_list(day: Optional[date] = None,
             "selling_point": _selling_point(pack, slot),
             "checklist": checks_en,
             "checklist_zh": checks_zh,
-            "pack_hint": "python scripts/tire_pack.py --size %s --market %s"
+            "pack_hint": "python3 scripts/tire_pack.py --size %s --market %s"
                          % (pack["size"], mkey),
         })
     return items

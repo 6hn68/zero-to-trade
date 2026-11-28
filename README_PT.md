@@ -35,7 +35,7 @@ Este repositório faz o oposto: **pegar uma tarefa e continuar quebrando-a até 
 | "Faça pesquisa de antecedentes" | Triagem L1, três verificações: o site existe, há quanto tempo a empresa está registrada, as contas nas redes sociais estão vivas. Falhou em uma e o lead está morto. |
 | "Qualidade importa mais que quantidade" | 10 leads são ordenados em T0/T1/T2/T3, cada nível com seu próximo passo e seu próprio orçamento de tempo. |
 | "Faça acompanhamento" | Dias 1, 3, 5, 7. Um ângulo diferente a cada vez, e o dia 7 termina com uma decisão: empurrar ou descartar. |
-| "A IA está mudando o comércio" | Quinze scripts Python só com a biblioteca padrão (quatorze scripts de negócio, um deles o motor de cotação, mais um guarda de privacidade). `python scripts/lead_score.py examples/leads_example.csv` e você tem a classificação completa em cerca de trinta segundos. |
+| "A IA está mudando o comércio" | Quinze scripts Python só com a biblioteca padrão (quatorze scripts de negócio, um deles o motor de cotação, mais um guarda de privacidade). `python3 scripts/lead_score.py examples/leads_example.csv` e você tem a classificação completa em cerca de trinta segundos. |
 
 A mesma informação. Um **tamanho de grão** diferente. Essa é toda a diferença. Cada afirmação aqui tem de sobreviver a uma pergunta: o que eu abro nesta tarde e o que eu digito?
 
@@ -70,16 +70,16 @@ São 15 arquivos de script: quatorze scripts de negócio, um deles o motor de co
 
 ```bash
 # 1. Classifique seus leads. CSV entra, T0-T3 sai, cada nível com seu próximo passo.
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 
 # 2. Escreva a mensagem de contato para um nível, inglês e 中文 lado a lado.
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
 
 # 3. Monte o plano de acompanhamento. Três toques, com datas reais.
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
 
 # 4. Cotação: custo + frete + margem -> faixa FOB/CIF + escada de concessões em 3 passos.
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 O que o primeiro comando realmente imprime, com 10 leads de exemplo. A saída do script é em chinês; 【示例】 é só um marcador que significa "exemplo", e a última coluna está traduzida aqui:
@@ -231,7 +231,7 @@ Todos os quatorze scripts de negócio (`lead_score` / `outreach_gen` / `followup
 - Quer colocar dentro da sua própria ferramenta? Cada script importa de forma limpa. `score_lead()`, `render()`, `plan_followups()`, `build_quote()` são funções puras que devolvem dicionários e listas. Sem rede, sem arquivos escritos.
 - O CI roda `py_compile` mais a suíte de testes completa (Python 3.10–3.13) mais um portão de privacidade em cada PR, então uma edição ruim não passa escondida.
 
-> O viés aqui é **verificável acima de esperto.** Não acredite na minha palavra: rode `python scripts/lead_score.py examples/leads_example.csv` e leia o que sai.
+> O viés aqui é **verificável acima de esperto.** Não acredite na minha palavra: rode `python3 scripts/lead_score.py examples/leads_example.csv` e leia o que sai.
 
 ---
 

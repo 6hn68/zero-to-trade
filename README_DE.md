@@ -23,12 +23,12 @@ Sie müssen vorher keine Doku lesen. Sieben Schritte, je eine Zeile, je ein Befe
 | Schritt | In einer Zeile | Befehl (zum Kopieren) |
 |---|---|---|
 | 1 Liste besorgen | Kopieren Sie das Beispiel in eine eigene Datei; Ihre echten Leads kommen nur in diese Kopie | `cp examples/leads_example.csv my_leads.csv` |
-| 2 Einstufen | 10 Leads in T0–T3 sortiert; 2 davon rufen Sie heute an | `python scripts/lead_score.py my_leads.csv` |
-| 3 T0 prüfen | Prüfen Sie, ob ein T0 keine Briefkastenfirma ist, bevor Sie schreiben; alles, was Sie nicht angegeben haben, kommt als „zu prüfen“ zurück | `python scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
-| 4 Erstkontakt schreiben | Entwurf für die Stufe T0, Englisch zum Versenden, Chinesisch für Ihre eigene Prüfung | `python scripts/outreach_gen.py my_leads.csv --tier T0` |
-| 5 Nachfassen planen | Rhythmus D0/D2/D5: 3 Kontakte in 6 Tagen, nach dem dritten Schweigen ist Schluss | `python scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
-| 6 Anbieten, wenn eine Antwort kommt | Kosten + Fracht + Marge → FOB/CIF-Spanne + eine dreistufige Zugeständnisleiter | `python scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
-| 7 Nachhaken, wenn es still wird | 7 Tage nach dem Angebot ohne Antwort nach dem Stand fragen – bestimmt, nicht verzweifelt | `python scripts/nudge.py --day D7 --scenario quoted` |
+| 2 Einstufen | 10 Leads in T0–T3 sortiert; 2 davon rufen Sie heute an | `python3 scripts/lead_score.py my_leads.csv` |
+| 3 T0 prüfen | Prüfen Sie, ob ein T0 keine Briefkastenfirma ist, bevor Sie schreiben; alles, was Sie nicht angegeben haben, kommt als „zu prüfen“ zurück | `python3 scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
+| 4 Erstkontakt schreiben | Entwurf für die Stufe T0, Englisch zum Versenden, Chinesisch für Ihre eigene Prüfung | `python3 scripts/outreach_gen.py my_leads.csv --tier T0` |
+| 5 Nachfassen planen | Rhythmus D0/D2/D5: 3 Kontakte in 6 Tagen, nach dem dritten Schweigen ist Schluss | `python3 scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
+| 6 Anbieten, wenn eine Antwort kommt | Kosten + Fracht + Marge → FOB/CIF-Spanne + eine dreistufige Zugeständnisleiter | `python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
+| 7 Nachhaken, wenn es still wird | 7 Tage nach dem Angebot ohne Antwort nach dem Stand fragen – bestimmt, nicht verzweifelt | `python3 scripts/nudge.py --day D7 --scenario quoted` |
 
 Nach Schritt 4 halten Sie eine Erstkontakt-E-Mail in der Hand, die Sie wirklich verschicken können; nach Schritt 5 wissen Sie, was Sie an jedem der nächsten 6 Tage tun.
 
@@ -51,7 +51,7 @@ Dieses Repo macht das Gegenteil: **eine Aufgabe nehmen und so lange zerlegen, bi
 | „Recherchieren Sie den Kunden“ | L1-Screening, drei Checks: Gibt es die Website, wie lange ist die Firma eingetragen, sind die Social-Media-Konten aktiv. Fällt einer durch, ist der Lead tot. |
 | „Qualität ist wichtiger als Quantität“ | 10 Leads werden in T0/T1/T2/T3 sortiert, jede Stufe mit eigenem nächsten Schritt und eigenem Zeitbudget. |
 | „Fassen Sie nach“ | Tag 1, 3, 5, 7. Jedes Mal ein anderer Ansatz, und Tag 7 endet mit einer Entscheidung: dranbleiben oder fallen lassen. |
-| „KI verändert den Handel“ | Fünfzehn Python-Skripte, nur Standardbibliothek (vierzehn Business-Skripte, eines davon eine Angebots-Engine, plus ein Datenschutz-Wächter). `python scripts/lead_score.py examples/leads_example.csv`, und Sie haben die vollständige Einstufung in etwa dreißig Sekunden. |
+| „KI verändert den Handel“ | Fünfzehn Python-Skripte, nur Standardbibliothek (vierzehn Business-Skripte, eines davon eine Angebots-Engine, plus ein Datenschutz-Wächter). `python3 scripts/lead_score.py examples/leads_example.csv`, und Sie haben die vollständige Einstufung in etwa dreißig Sekunden. |
 
 Dieselbe Information. Eine andere **Körnung**. Das ist der ganze Unterschied. Jede Aussage hier muss eine Frage überstehen: Was öffne ich heute Nachmittag, und was tippe ich ein?
 
@@ -87,16 +87,16 @@ Fünfzehn Skriptdateien: vierzehn Business-Skripte, eines davon die Angebots-Eng
 
 ```bash
 # 1. Leads einstufen. CSV rein, T0-T3 raus, jede Stufe mit ihrem nächsten Schritt.
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 
 # 2. Ansprache-Texte für eine Stufe entwerfen, Englisch und 中文 nebeneinander.
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
 
 # 3. Den Nachfassplan erstellen. Drei Kontakte, echte Termine.
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
 
 # 4. Angebot: Kosten + Fracht + Marge -> FOB/CIF-Spanne + eine dreistufige Zugeständnisleiter.
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 Das gibt der erste Befehl bei 10 Beispiel-Leads tatsächlich aus. Das Skript antwortet auf Chinesisch; 【示例】 ist nur eine Markierung für „Beispiel“, und die letzte Spalte ist hier übersetzt:
@@ -251,7 +251,7 @@ Alle vierzehn Business-Skripte (`lead_score` / `outreach_gen` / `followup_plan` 
 - Sie wollen es in Ihr eigenes Tool einbauen? Jedes Skript lässt sich sauber importieren. `score_lead()`, `render()`, `plan_followups()`, `build_quote()` sind reine Funktionen, die Dicts und Listen zurückgeben. Kein Netzwerk, keine geschriebenen Dateien.
 - Die CI führt bei jedem PR `py_compile` plus die Testsuite (Python 3.10–3.13) plus eine Datenschutzprüfung aus, damit sich keine fehlerhafte Änderung durchschleicht.
 
-> Die Grundhaltung hier: **überprüfbar statt clever.** Verlassen Sie sich nicht auf mein Wort: Führen Sie `python scripts/lead_score.py examples/leads_example.csv` aus und lesen Sie, was herauskommt.
+> Die Grundhaltung hier: **überprüfbar statt clever.** Verlassen Sie sich nicht auf mein Wort: Führen Sie `python3 scripts/lead_score.py examples/leads_example.csv` aus und lesen Sie, was herauskommt.
 
 ---
 

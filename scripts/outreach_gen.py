@@ -7,11 +7,11 @@ outreach_gen.py — 按线索分级生成中英对照建联消息
 英文用于实际发送，中文供你审批核对（你看得懂，客户只收英文）。
 
 用法:
-    python scripts/outreach_gen.py examples/leads_example.csv --tier T0
-    python scripts/outreach_gen.py examples/leads_example.csv --tier T1 --out drafts.md
-    python scripts/outreach_gen.py examples/leads_example.csv --tier all --lang en
-    python scripts/outreach_gen.py examples/leads_example.csv --tier T0 --lang es
-    python scripts/outreach_gen.py examples/leads_example.csv --tier T1 --lang pt --out drafts_pt.md
+    python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
+    python3 scripts/outreach_gen.py examples/leads_example.csv --tier T1 --out drafts.md
+    python3 scripts/outreach_gen.py examples/leads_example.csv --tier all --lang en
+    python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0 --lang es
+    python3 scripts/outreach_gen.py examples/leads_example.csv --tier T1 --lang pt --out drafts_pt.md
 
 设计原则:
     · T0/T1 是「拿到第二个对话」，不是「成交」
@@ -1094,19 +1094,19 @@ def main():
         prog="outreach_gen.py",
         description="按线索分级生成中英对照建联消息（只用标准库）",
         epilog="可直接复制的例子:\n"
-               "  python scripts/outreach_gen.py examples/leads_example.csv --tier T0 --lang es\n"
-               "  python scripts/outreach_gen.py examples/leads_example.csv --tier T1 --lang pt --out drafts_pt.md\n"
-               "  python scripts/outreach_gen.py examples/leads_example.csv --tier T2 --lang ar\n"
-               "  python scripts/outreach_gen.py --company 'Acme Ltd' --country Nigeria "
+               "  python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0 --lang es\n"
+               "  python3 scripts/outreach_gen.py examples/leads_example.csv --tier T1 --lang pt --out drafts_pt.md\n"
+               "  python3 scripts/outreach_gen.py examples/leads_example.csv --tier T2 --lang ar\n"
+               "  python3 scripts/outreach_gen.py --company 'Acme Ltd' --country Nigeria "
                "--contact Adaeze --product 'LED flood lights' --tier T1\n"
                "    (no CSV: one-off draft for a single lead; --tier is the tier to write for)\n"
-               "  python scripts/outreach_gen.py examples/leads_example.csv --tier T1 "
+               "  python3 scripts/outreach_gen.py examples/leads_example.csv --tier T1 "
                "--channel linkedin\n"
                "    (LinkedIn connection note only, <=200 chars; too long = skipped, not cut)\n"
-               "  python scripts/outreach_gen.py examples/leads_example.csv --tier T1 "
+               "  python3 scripts/outreach_gen.py examples/leads_example.csv --tier T1 "
                "--channel all\n"
                "    (email + LinkedIn note + web form for the same leads, same pitch)\n"
-               "  python scripts/outreach_gen.py examples/leads_example.csv --tier T0 --review\n"
+               "  python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0 --review\n"
                "    (same drafts plus a per-draft review block: subject alternatives + checks)")
     p.add_argument("csv_path", nargs="?", default=None,
                    help="线索 CSV 路径；不填时用 --company 单条生成")

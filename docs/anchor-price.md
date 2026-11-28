@@ -8,28 +8,28 @@
 
 ```bash
 # 最简：竞品价区间 + 自家成本 + 运费 + 关税（【示例】价格全部虚构）
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
 
 # 低于成本：竞品中位价比自家保本价还低，直接警告，别硬接
-python scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6
+python3 scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6
 
 # 客户视图：只给三档报价与适用场景，成本、毛利、复核清单全砍掉
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --audience client
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --audience client
 
 # 中位价没给：按（最低 + 最高）/ 2 估算，并注明是估算值
-python scripts/anchor_price.py --comp-low 44 --comp-high 56 --cost 30 --freight 5
+python3 scripts/anchor_price.py --comp-low 44 --comp-high 56 --cost 30 --freight 5
 
 # 复核清单一次勾完：5 项全打勾，警告就消失
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --verified cost,freight,fx,payment,validity
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --verified cost,freight,fx,payment,validity
 
 # JSON 输出，方便贴进表格或交给 AI 复核
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --format json
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --format json
 
 # 含税价：三档价各多一列含税 CIF（13% 只是算例，见下面 --tax-rate 一节）
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --tax-rate 13
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --tax-rate 13
 
 # 存成文件
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --out anchor_internal.txt
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --out anchor_internal.txt
 ```
 
 `--help` 里有 5 个亲手跑过的真实例子。所有金额默认 USD/条，`--currency` / `--unit` 可改。
@@ -64,7 +64,7 @@ python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --c
 
 ### 例子 1：不给 --tax-rate，三档价全是不含税价（【示例】价格全部虚构）
 
-命令：`python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10`
+命令：`python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10`
 
 这条命令和上面"真实输出样例 1"是同一条，2026-11-28 亲手重跑过，数字逐字一致（只差生成时间）。三档行和税率那行原样贴出来：
 
@@ -79,7 +79,7 @@ python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --c
 
 ### 例子 2：同一组数字加 --tax-rate 13，三档各多一列含税 CIF（【示例】价格全部虚构，13% 只是算例）
 
-命令：`python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --tax-rate 13`
+命令：`python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10 --tax-rate 13`
 
 ```
 ==================================================================
@@ -140,7 +140,7 @@ python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --c
 
 ## 真实输出样例 1：【示例】竞品 38–46 / 中位 42，成本 28 + 运费 6 + 关税 10%（表格版，内部视图）
 
-命令：`python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10`
+命令：`python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10`
 
 ```
 ==================================================================
@@ -185,7 +185,7 @@ python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --c
 
 ## 真实输出样例 2：【示例】竞品 30–36 / 中位 33，成本 28 + 运费 6（表格版，内部视图，低于成本警告）
 
-命令：`python scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6`
+命令：`python3 scripts/anchor_price.py --comp-low 30 --comp-high 36 --comp-median 33 --cost 28 --freight 6`
 
 ```
 ==================================================================

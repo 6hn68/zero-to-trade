@@ -8,19 +8,19 @@
 
 ```bash
 # 最简：规格 + 市场
-python scripts/tire_pack.py --size 11.00R20 --market nigeria
+python3 scripts/tire_pack.py --size 11.00R20 --market nigeria
 
 # 沙特：GCC 适用，JSON 输出，方便接进你自己的表格
-python scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json
+python3 scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json
 
 # 自己填载重指数 / 速度级别（不填就用该规格的常见值）
-python scripts/tire_pack.py --size 315/80R22.5 --market uae --li 156/150 --speed L
+python3 scripts/tire_pack.py --size 315/80R22.5 --market uae --li 156/150 --speed L
 
 # 存成文件
-python scripts/tire_pack.py --size 12.00R20 --market brazil --out pack.txt
+python3 scripts/tire_pack.py --size 12.00R20 --market brazil --out pack.txt
 
 # 只核对、不出包：先看缺什么（Check first: what is missing）
-python scripts/tire_pack.py --check --size 11.00R20 --market nigeria
+python3 scripts/tire_pack.py --check --size 11.00R20 --market nigeria
 # 只缺常见值兜底也能出包，但值没核实；缺必填项时不出包，退出码 2
 # (Only common-value fallbacks missing: the pack still builds, but the values are unverified; a required input missing: no pack, exit code 2)
 ```
@@ -46,7 +46,7 @@ python scripts/tire_pack.py --check --size 11.00R20 --market nigeria
 
 **The exit code is the answer. / 退出码就是答案：** `0` = 必填齐了，可以出包（先把下面列的缺项核实了再报）；`2` = 缺必填项或有报错，先补上再跑。`--format json` 能把四类缺项以 JSON 打出来，接进你自己的表格；`--out` 能存成文件。
 
-**Real output / 真实输出**——命令 / Command：`python scripts/tire_pack.py --check --size 11.00R20 --market nigeria`
+**Real output / 真实输出**——命令 / Command：`python3 scripts/tire_pack.py --check --size 11.00R20 --market nigeria`
 
 ```text
 ==================================================================
@@ -63,8 +63,8 @@ python scripts/tire_pack.py --check --size 11.00R20 --market nigeria
 
 另外两种情况 / Two more cases（都亲手跑过，退出码已核实）：
 
-- 缺必填项：`python scripts/tire_pack.py --check --market nigeria`——标题变成 `NOT READY`，`Missing` 里写着规格没给，退出码 2。规格没给时，连常见值是多少都不知道，`assumed` 里会写 `common value unknown until the tire size is fixed / 规格定下来之前不知道常见值是多少`。
-- 全给了也照样标出来：`python scripts/tire_pack.py --check --size 11.00R20 --market nigeria --li 150/147 --speed K`——退出码 0，但 `unverified` 里 2 项照列：值是你填的，仍未按厂家数据表核实。填了 ≠ 核实了。
+- 缺必填项：`python3 scripts/tire_pack.py --check --market nigeria`——标题变成 `NOT READY`，`Missing` 里写着规格没给，退出码 2。规格没给时，连常见值是多少都不知道，`assumed` 里会写 `common value unknown until the tire size is fixed / 规格定下来之前不知道常见值是多少`。
+- 全给了也照样标出来：`python3 scripts/tire_pack.py --check --size 11.00R20 --market nigeria --li 150/147 --speed K`——退出码 0，但 `unverified` 里 2 项照列：值是你填的，仍未按厂家数据表核实。填了 ≠ 核实了。
 
 **The pack itself says what is missing, too. / 包本身也写着缺什么：** 不用 `--check`、直接出包也行——每份包（表格版和 JSON 版）现在都自带缺项栏，表格版是 `To verify before you quote / 报价前先核实` 一节，JSON 版是 `gaps` 字段（见下面两个样例）。也就是说，缺项不会只藏在 `--check` 里，包本身就写清了哪些值是兜底、哪些没核实。
 
@@ -92,7 +92,7 @@ python scripts/tire_pack.py --check --size 11.00R20 --market nigeria
 
 ## 真实输出样例 1：11.00R20 → 尼日利亚（表格版）
 
-命令：`python scripts/tire_pack.py --size 11.00R20 --market nigeria`
+命令：`python3 scripts/tire_pack.py --size 11.00R20 --market nigeria`
 
 ```text
 ==================================================================
@@ -131,7 +131,7 @@ python scripts/tire_pack.py --check --size 11.00R20 --market nigeria
 
 ## 真实输出样例 2：295/80R22.5 → 沙特（JSON 版）
 
-命令：`python scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json`
+命令：`python3 scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json`
 
 ```json
 {

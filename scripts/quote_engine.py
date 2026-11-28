@@ -7,12 +7,12 @@
 只用了标准库，Python 3.10 往上都能直接跑，不联网。
 
 用法:
-    python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
-    python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --anchor 42 --format json
-    python scripts/quote_engine.py --cost 200 --currency CNY --fx 0.14 --freight 6
-    python scripts/quote_engine.py --cost 200 --currency CNY --tax-inclusive --tax-rate 13 --freight 6 --incoterm "FOB Yantian" --spec "示例型号-A" --moq 300 --lead-time "25天" --payment "T/T 30% 定金 + 70% 见提单副本" --strict
+    python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+    python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --anchor 42 --format json
+    python3 scripts/quote_engine.py --cost 200 --currency CNY --fx 0.14 --freight 6
+    python3 scripts/quote_engine.py --cost 200 --currency CNY --tax-inclusive --tax-rate 13 --freight 6 --incoterm "FOB Yantian" --spec "示例型号-A" --moq 300 --lead-time "25天" --payment "T/T 30% 定金 + 70% 见提单副本" --strict
     （人民币含税价，【示例】价格与 13% 税率均虚构/未核实，适用税率以税务规定为准：FOB 含税 236.90 / 不含税 209.65，CIF 含税 243.30 / 不含税 215.31，8 要素齐了才退出 0）
-    python scripts/quote_engine.py --cost 28 --freight 6 --audience client --out quote.txt
+    python3 scripts/quote_engine.py --cost 28 --freight 6 --audience client --out quote.txt
 
 参数:
     --cost          单位成本（工厂/EXW 价），必填，币种由 --currency/--fx 决定
@@ -440,15 +440,15 @@ def main():
         description="算 FOB/CIF 报价和底价，再给一套三档让步阶梯",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="示例（都亲手跑过，输出见下方）:\n"
-               "  python scripts/quote_engine.py --cost 28 --freight 6 --margin 15\n"
+               "  python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15\n"
                "    → FOB 报价 33.17，CIF 报价 39.23（USD/件，内部视图，含底价）\n"
-               "  python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --audience client\n"
+               "  python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --audience client\n"
                "    → 同样两个报价，成本/底价/锚价定位全砍掉，这版才能发客户\n"
-               "  python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --moq 300 --lead-time \"25天\" --format json\n"
+               "  python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --moq 300 --lead-time \"25天\" --format json\n"
                "    → JSON 版，报价单必带字段（最小起订量/交货期）一次补齐\n"
-               f"  python scripts/quote_engine.py --cost 200 --currency CNY --tax-inclusive --tax-rate {EXAMPLE_TAX_RATE_PCT:g} --freight 6 --incoterm \"FOB Yantian\" --spec \"示例型号-A\" --moq 300 --lead-time \"25天\" --payment \"T/T 30% 定金 + 70% 见提单副本\" --strict\n"
+               f"  python3 scripts/quote_engine.py --cost 200 --currency CNY --tax-inclusive --tax-rate {EXAMPLE_TAX_RATE_PCT:g} --freight 6 --incoterm \"FOB Yantian\" --spec \"示例型号-A\" --moq 300 --lead-time \"25天\" --payment \"T/T 30% 定金 + 70% 见提单副本\" --strict\n"
                "    → 人民币含税价（【示例】价格与 13% 税率均虚构/未核实，适用税率以税务规定为准）：FOB 含税 236.90，不含税 209.65；CIF 含税 243.30，不含税 215.31；8 要素齐了才退出 0\n"
-               "  python scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --strict\n"
+               "  python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --strict\n"
                "    → 8 要素缺 5 项（贸易术语/规格/起订量/交货期/付款条件），退出码 2，缺哪项明说\n"
                "  发客户永远加 --audience client：内部视图的底价数字一旦寄出去就收不回来。")
     p.add_argument("--cost", type=float, required=True, help="单位成本(EXW/工厂价)")
@@ -489,7 +489,7 @@ def main():
     p.add_argument("--format", choices=["table", "json"], default="table")
     if len(sys.argv) == 1:
         p.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/quote_engine.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/quote_engine.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = p.parse_args()

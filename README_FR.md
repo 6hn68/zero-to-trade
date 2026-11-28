@@ -23,12 +23,12 @@ Inutile de lire la documentation d'abord. Sept étapes, une ligne chacune, une c
 | Étape | En une ligne | Commande (à copier-coller) |
 |---|---|---|
 | 1 Récupérer une liste | Copiez l'exemple dans votre propre fichier ; vos vrais prospects ne vont que dans cette copie | `cp examples/leads_example.csv my_leads.csv` |
-| 2 La classer | 10 prospects répartis de T0 à T3 ; appelez-en 2 aujourd'hui | `python scripts/lead_score.py my_leads.csv` |
-| 3 Vérifier les T0 | Assurez-vous qu'un T0 n'est pas une société écran avant d'écrire ; tout ce que vous n'avez pas fourni revient marqué « à vérifier » | `python scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
-| 4 Rédiger le premier contact | Brouillon de prospection pour le niveau T0, l'anglais à envoyer, le chinois pour votre relecture | `python scripts/outreach_gen.py my_leads.csv --tier T0` |
-| 5 Planifier les relances | Rythme D0/D2/D5 : 3 contacts en 6 jours, on arrête après le troisième silence | `python scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
-| 6 Chiffrer quand ils répondent | Coût + fret + marge → fourchette FOB/CIF + une échelle de concessions en trois paliers | `python scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
-| 7 Relancer quand ils se taisent | 7 jours après le devis sans réponse, demandez où ils en sont — ferme, pas désespéré | `python scripts/nudge.py --day D7 --scenario quoted` |
+| 2 La classer | 10 prospects répartis de T0 à T3 ; appelez-en 2 aujourd'hui | `python3 scripts/lead_score.py my_leads.csv` |
+| 3 Vérifier les T0 | Assurez-vous qu'un T0 n'est pas une société écran avant d'écrire ; tout ce que vous n'avez pas fourni revient marqué « à vérifier » | `python3 scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
+| 4 Rédiger le premier contact | Brouillon de prospection pour le niveau T0, l'anglais à envoyer, le chinois pour votre relecture | `python3 scripts/outreach_gen.py my_leads.csv --tier T0` |
+| 5 Planifier les relances | Rythme D0/D2/D5 : 3 contacts en 6 jours, on arrête après le troisième silence | `python3 scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
+| 6 Chiffrer quand ils répondent | Coût + fret + marge → fourchette FOB/CIF + une échelle de concessions en trois paliers | `python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
+| 7 Relancer quand ils se taisent | 7 jours après le devis sans réponse, demandez où ils en sont — ferme, pas désespéré | `python3 scripts/nudge.py --day D7 --scenario quoted` |
 
 Après l'étape 4, vous avez en main un e-mail de premier contact réellement envoyable ; après l'étape 5, vous savez quoi faire chaque jour pendant les 6 jours suivants.
 
@@ -51,7 +51,7 @@ Ce dépôt fait l'inverse : **prendre une tâche et la découper jusqu'à ce qu'
 | « Renseignez-vous sur vos clients » | Filtre L1, trois contrôles : le site existe-t-il, depuis quand l'entreprise est-elle immatriculée, les comptes sociaux sont-ils actifs. Un seul échec, et le prospect est mort. |
 | « La qualité compte plus que la quantité » | 10 prospects répartis en T0/T1/T2/T3, chaque niveau avec son action suivante et son propre budget temps. |
 | « Relancez-les » | Jours 1, 3, 5, 7. Un angle différent à chaque fois, et le jour 7 se termine par une décision : insister ou abandonner. |
-| « L'IA transforme le commerce » | Quinze scripts Python en bibliothèque standard pure (quatorze scripts métier, dont un moteur de devis, plus un garde-fou de confidentialité). `python scripts/lead_score.py examples/leads_example.csv` et vous avez le classement complet en une trentaine de secondes. |
+| « L'IA transforme le commerce » | Quinze scripts Python en bibliothèque standard pure (quatorze scripts métier, dont un moteur de devis, plus un garde-fou de confidentialité). `python3 scripts/lead_score.py examples/leads_example.csv` et vous avez le classement complet en une trentaine de secondes. |
 
 Même information. **Granularité** différente. Toute la différence est là. Chaque affirmation ici doit survivre à une seule question : qu'est-ce que j'ouvre cet après-midi, et qu'est-ce que je tape ?
 
@@ -87,16 +87,16 @@ Quinze fichiers de scripts : quatorze scripts métier, dont le moteur de devis, 
 
 ```bash
 # 1. Classez vos prospects. Un CSV en entrée, T0-T3 en sortie, chaque niveau avec son action suivante.
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 
 # 2. Rédigez le texte de prospection pour un niveau, anglais et 中文 côte à côte.
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
 
 # 3. Construisez le plan de relance. Trois contacts, des dates réelles.
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
 
 # 4. Devis : coût + fret + marge -> fourchette FOB/CIF + une échelle de concessions en 3 paliers.
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 Voici ce qu'affiche réellement la première commande sur 10 prospects d'exemple. Le script répond en chinois ; 【示例】 est simplement une étiquette qui signifie « exemple », et la dernière colonne est traduite ici :
@@ -251,7 +251,7 @@ Les quatorze scripts métier (`lead_score` / `outreach_gen` / `followup_plan` / 
 - Vous voulez l'intégrer à votre propre outil ? Chaque script s'importe proprement. `score_lead()`, `render()`, `plan_followups()`, `build_quote()` sont des fonctions pures qui renvoient des dictionnaires et des listes. Pas de réseau, aucun fichier écrit.
 - La CI exécute `py_compile` plus la suite de tests (Python 3.10–3.13) plus un contrôle de confidentialité sur chaque PR, pour qu'une mauvaise modification ne passe pas en douce.
 
-> Le parti pris ici : **le vérifiable plutôt que l'astucieux.** Ne me croyez pas sur parole : lancez `python scripts/lead_score.py examples/leads_example.csv` et lisez ce qui sort.
+> Le parti pris ici : **le vérifiable plutôt que l'astucieux.** Ne me croyez pas sur parole : lancez `python3 scripts/lead_score.py examples/leads_example.csv` et lisez ce qui sort.
 
 ---
 

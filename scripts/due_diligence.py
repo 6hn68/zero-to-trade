@@ -47,7 +47,7 @@ from typing import Any, Dict, List, Optional, Tuple
 # ================================================================ 常量
 # 想改判定口径，只改这一块。改完务必跑一次：
 #   python3 -m unittest discover -s tests
-#   python scripts/due_diligence.py --company "【示例】海湾轮胎贸易" ...（见 --help）
+#   python3 scripts/due_diligence.py --company "【示例】海湾轮胎贸易" ...（见 --help）
 
 # 免费邮箱域名：唯一联系方式是这些，就不是「域名邮箱」，先降级。
 FREE_EMAIL_DOMAINS = {
@@ -1015,7 +1015,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     given = argv if argv is not None else sys.argv[1:]
     if not given:
         parser.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/due_diligence.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/due_diligence.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = parser.parse_args(argv)

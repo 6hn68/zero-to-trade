@@ -7,14 +7,14 @@ GCC 认证要点、目的港清关单证清单、该市场注意事项。
 只用了标准库，Python 3.10 往上都能直接跑，不联网，不写文件（除非你自己加 --out）。
 
 用法:
-    python scripts/tire_pack.py --size 11.00R20 --market nigeria
-    python scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json
-    python scripts/tire_pack.py --size 315/80R22.5 --market uae --li 156/150 --speed L
-    python scripts/tire_pack.py --size 12.00R20 --market brazil --out pack.txt
+    python3 scripts/tire_pack.py --size 11.00R20 --market nigeria
+    python3 scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json
+    python3 scripts/tire_pack.py --size 315/80R22.5 --market uae --li 156/150 --speed L
+    python3 scripts/tire_pack.py --size 12.00R20 --market brazil --out pack.txt
 
     # 只核对、不出包：先看缺什么（Check first: what is missing）
-    python scripts/tire_pack.py --check --size 11.00R20 --market nigeria
-    python scripts/tire_pack.py --check --market nigeria --li 150/147
+    python3 scripts/tire_pack.py --check --size 11.00R20 --market nigeria
+    python3 scripts/tire_pack.py --check --market nigeria --li 150/147
     # 第一行缺了规格，第二行缺了规格、速度级别用了常见值——都明说，不悄悄兜底。
     # --check 只列缺项：必填没给的叫 missing，空着用了常见值的叫 assumed，
     # 自己填了但还没按厂家数据表核实的叫 unverified。缺必填项时退出码是 2；
@@ -544,16 +544,16 @@ def main():
         description="轮胎行业包：规格 + 市场 → GCC 认证要点 + 清关单证 + 市场注意事项",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="示例（都亲手跑过，输出见 docs/tire-pack.md）：\n"
-               "  python scripts/tire_pack.py --size 11.00R20 --market nigeria\n"
+               "  python3 scripts/tire_pack.py --size 11.00R20 --market nigeria\n"
                "    → GCC 不适用；单证 5 项（含 SONCAP 符合性证书）；注意事项 3 条\n"
-               "  python scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json\n"
+               "  python3 scripts/tire_pack.py --size 295/80R22.5 --market saudi --format json\n"
                "    → GCC 适用：GSO 标志 + 检测报告 + GCC 符合性证书；SABER 平台登记\n"
-               "  python scripts/tire_pack.py --size 315/80R22.5 --market uae --li 156/150 --speed L\n"
+               "  python3 scripts/tire_pack.py --size 315/80R22.5 --market uae --li 156/150 --speed L\n"
                "    → GCC 适用；ECAS 注册；杰贝阿里转口先确认是当地卖还是转口\n"
                "  只核对、不出包：\n"
-               "  python scripts/tire_pack.py --check --size 11.00R20 --market nigeria\n"
+               "  python3 scripts/tire_pack.py --check --size 11.00R20 --market nigeria\n"
                "    → 缺 2 项：载重指数、速度级别用了常见值（未按厂家数据表核实）\n"
-               "  python scripts/tire_pack.py --check --market nigeria\n"
+               "  python3 scripts/tire_pack.py --check --market nigeria\n"
                "    → 缺 1 项必填：规格没给（退出码 2）\n"
                "  认证与单证都是一般性提示，不是法规原文：发货前按输出末尾那句\n"
                "  「须以官方最新要求为准、发货前复核」去官方渠道复核一遍。")
@@ -570,7 +570,7 @@ def main():
     p.add_argument("--out", default=None, help="把结果写入文件(UTF-8)")
     if len(sys.argv) == 1:
         p.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/tire_pack.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/tire_pack.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = p.parse_args()
@@ -587,10 +587,10 @@ def main():
 
     if not args.size or not str(args.size).strip():
         raise SystemExit("✗ 没给规格：--size 后面要跟一个规格，如 11.00R20。"
-                         "不知道怎么填就跑 python scripts/tire_pack.py --help。")
+                         "不知道怎么填就跑 python3 scripts/tire_pack.py --help。")
     if not args.market or not str(args.market).strip():
         raise SystemExit("✗ 没给市场：--market 后面要跟一个市场，如 nigeria 或 尼日利亚。"
-                         "不知道怎么填就跑 python scripts/tire_pack.py --help。")
+                         "不知道怎么填就跑 python3 scripts/tire_pack.py --help。")
 
     try:
         pack = build_tire_pack(args.size, args.market, args.li, args.speed)

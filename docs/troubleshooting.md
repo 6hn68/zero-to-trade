@@ -6,7 +6,7 @@
 
 ## 1. 线索全被打成 T3，脚本好像坏了
 
-- **问题**：`python scripts/lead_score.py my_leads.csv` 跑完，10 条里 9 条是 T3。
+- **问题**：`python3 scripts/lead_score.py my_leads.csv` 跑完，10 条里 9 条是 T3。
 - **现象**：输出正常、不报错，但"今天先打"一家都没有，得分全在 10–20 分。
 - **原因**：CSV 缺列不报错，只按最低分算。`lead_score.py` 只认 9 列：`company,country,product,source,email,phone,years,contact,note`。实测：只给 `company,country` 两列的 1 条线索，得 10 分、判 T3——脚本没坏，是数据没给够。
 - **解法**：先对表头，再跑脚本。`company` 是唯一必填列，其余空着也能跑，但空一项就少一项分；`source` 填 `referral` / `trade_show` / `customs` / `linkedin` / `search` 之一，对分数影响最大。
@@ -16,7 +16,7 @@
 - **问题**：往 `examples/leads_example.csv` 里填了真客户，`git status` 显示它要被提交。
 - **现象**：`.gitignore` 里明明写了 `*.csv`，却一点没拦。
 - **原因**：`examples/leads_example.csv` 是"已被 git 跟踪"的文件，`.gitignore` 只对还没被跟踪的文件生效，对它完全无效。
-- **解法**：真名单永远先 `cp examples/leads_example.csv my_leads.csv`，只往 `my_leads.csv` 里填（`*.csv` 那条会挡住它）；提交前跑一遍 `python scripts/check_private_data.py`，它扫真实邮箱域名和真电话，抓到就退出码 1 挡住提交，CI 里同一关也会挂掉。
+- **解法**：真名单永远先 `cp examples/leads_example.csv my_leads.csv`，只往 `my_leads.csv` 里填（`*.csv` 那条会挡住它）；提交前跑一遍 `python3 scripts/check_private_data.py`，它扫真实邮箱域名和真电话，抓到就退出码 1 挡住提交，CI 里同一关也会挂掉。
 
 ## 3. 报价单发出去了，客户看到了底价
 
@@ -30,7 +30,7 @@
 - **问题**：`followup_plan.py` 或 `outreach_gen.py` 一跑就报错。
 - **现象**：`followup_plan.py --start 2026-13-40` 报"错误：--start 日期格式应为 YYYY-MM-DD（例 2026-10-08），收到的是 '2026-13-40'"；`outreach_gen.py --tier T9` 报"invalid choice: 'T9' (choose from 'T0', 'T1', 'T2', 'T3', 'all')"。
 - **原因**：这两个都是参数错，不是脚本坏了。日期必须是真实存在的 `YYYY-MM-DD`；分级只有 T0–T3 和 all 五个值。跟进节奏是 D0/D2/D5（首发当天、第 2 天后、第 5 天后，6 天 3 次），别按"第 1/4/7 天"填。
-- **解法**：照报错里给的格式改：日期写 `2026-10-08` 这种真实日期，分级写 T0–T3。Windows 上 `python` 命令可能不存在，改用 `python3` 或 `py` 再试。先跑 `python scripts/lead_score.py --help` 看一眼参数，别凭记忆填。
+- **解法**：照报错里给的格式改：日期写 `2026-10-08` 这种真实日期，分级写 T0–T3。Windows 上 `python` 命令可能不存在，改用 `python3` 或 `py` 再试。先跑 `python3 scripts/lead_score.py --help` 看一眼参数，别凭记忆填。
 
 ## 5. /tmp 下的构建脚本中途消失
 

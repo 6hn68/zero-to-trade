@@ -116,7 +116,7 @@
 本环节不降价，但轮到你降时能让到哪一步，现在就得想明白。等进了报价环节现想，手会抖——你不慌，对方一压你就让，跟牌桌上现学规矩一个下场。项目脚本 `scripts/quote_engine.py` 已经把报价、三档让价金额和底价都算好了（参数填你自己的成本）：
 
 ```
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 > 上面这串数字是脚本自带的用法示例，不代表推荐的利润结构，换成你自己的数字。
 
@@ -151,7 +151,7 @@ python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 |---|---|---|---|
 | 已读不回 / 回完就没消息 | 你在他的待办列表里排不上号，或者他在等你主动降价 | 连发 "Did you see my message?"；第三次之后还发第四次；跟进里夹着降价 | ① 换渠道（邮件 → WhatsApp / 电话，中东尤其有效）② 每次跟进必须带**一样新东西**（一个他没看过的规格、一张装柜测算、一条行情），没有新东西就别发 ③ 次数上限照 `scripts/followup_plan.py` 的「3 触达即停」节奏（例：T0 为 D0 / D2 / D5，第 3 次后仍无回应即无条件停手归档；**被明确拒绝则立刻停手**）④ 收尾给台阶："I'll leave this with you — will keep you posted if anything changes on our side." |
 | "Let me think about it" / "I'll get back to you" | 有一个他没说出口的真实障碍：价格、配置、内部审批，或者在比货 | 立刻降价试探；追空问 "So when will you decide?" | 把模糊变成二选一："Is it the price level, or is there a spec we haven't matched yet?" 迟疑几乎总是来自某一项具体原因，问出来省三次猜测。然后把决策拆小：只报一个型号、先发规格表、约 15 分钟视频通话。 |
-| "Too expensive" / "Your price is higher than others" | 可能是真实比价，也可能是标准压价话术 | 开始辩解「我们质量更好」；立刻降；反问「那你说多少」 | ① **问范围**："May I ask what scope the other offer covers — same size, same pattern, same packaging, same payment terms?" 很多「更便宜」是拿裸价撞你的带证价 ② **拉回条款**：价格取决于量与付款方式，把对话拉回第 8 步的九问 ③ 他若给了具体竞品价，用 `python scripts/quote_engine.py ... --anchor <他的价>` 跑一次：脚本会直接告诉你该用账期 / 交期 / 认证去补差价，还是别硬降 |
+| "Too expensive" / "Your price is higher than others" | 可能是真实比价，也可能是标准压价话术 | 开始辩解「我们质量更好」；立刻降；反问「那你说多少」 | ① **问范围**："May I ask what scope the other offer covers — same size, same pattern, same packaging, same payment terms?" 很多「更便宜」是拿裸价撞你的带证价 ② **拉回条款**：价格取决于量与付款方式，把对话拉回第 8 步的九问 ③ 他若给了具体竞品价，用 `python3 scripts/quote_engine.py ... --anchor <他的价>` 跑一次：脚本会直接告诉你该用账期 / 交期 / 认证去补差价，还是别硬降 |
 
 关于「还没报价就被压价」：这是最常见的顺序错乱。没报价，就谈不上贵不贵。标准回答是：
 

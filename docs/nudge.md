@@ -8,25 +8,25 @@
 
 ```bash
 # 报价发出去 3 天没回：轻提醒（只确认收到没有，不问决定）
-python scripts/nudge.py --day D3 --scenario quoted
+python3 scripts/nudge.py --day D3 --scenario quoted
 
 # 样品寄出去 7 天没回：问进度（只出 WhatsApp 短版）
-python scripts/nudge.py --day D7 --scenario sampled --channel whatsapp
+python3 scripts/nudge.py --day D7 --scenario sampled --channel whatsapp
 
 # 价格谈了 14 天没定：给台阶（三选一），填上自己的客户和产品
-python scripts/nudge.py --day D14 --scenario negotiating --company "【示例】海湾轮胎贸易" --contact Alex --product "TBR 12.00R20"
+python3 scripts/nudge.py --day D14 --scenario negotiating --company "【示例】海湾轮胎贸易" --contact Alex --product "TBR 12.00R20"
 
 # 30 天没回：最后通牒但不撕破脸；JSON 输出，存成文件
-python scripts/nudge.py --day D30 --scenario quoted --format json --out nudge.json
+python3 scripts/nudge.py --day D30 --scenario quoted --format json --out nudge.json
 
 # 只知道报价/发样/谈价那天、懒得手算过去了几天：--since 自己算档位
 # （下面这行是 2026-11-28 那天跑的：Day 0 是 11-20，已过 8 天，该发 D7）
 python3 scripts/nudge.py --since 2026-11-20 --scenario quoted --today 2026-11-28
 
 # 每天早上：一张清单，今天该跟谁、为什么、说什么（Daily list: who, why, what to say）
-python scripts/nudge.py --list followups.json --today 2026-11-22
+python3 scripts/nudge.py --list followups.json --today 2026-11-22
 # JSON 输出，接进你自己的表格；--channel email 改出邮件长版
-python scripts/nudge.py --list followups.json --today 2026-11-22 --format json
+python3 scripts/nudge.py --list followups.json --today 2026-11-22 --format json
 ```
 
 `--help` 里有上面这些能直接复制的例子。`--day` 和 `--scenario` 只在单条模式下必填（`--list` 模式不用填），缺了给人话报错，不裸奔。只知道报价/发样/谈价那天、不想手算过去了几天时，用 `--since YYYY-MM-DD` 代替 `--day`（两个二选一，仍要 `--scenario`）：脚本自己算该发 D3/D7/D14/D30 里哪档，并在输出顶部多一行 `Day 0：……（已过 X 天）→ 该发 D7 这档`；不到 3 天会明说还没到、不用发，不给空话术。`--day` 模式的输出一个字都不变。`--channel` 默认两者都出（`whatsapp` / `email` / `both`）。示例公司/联系人/产品全是虚构的（【示例】前缀），往外发之前必须换成真的。
@@ -92,13 +92,13 @@ python scripts/nudge.py --list followups.json --today 2026-11-22 --format json
 
 **Each row says three things / 每行三句话：** 谁（公司/联系人/产品）+ 为什么（报价/发样/谈价过去 X 天，一直没回）+ 说什么（现成的 WhatsApp 短版，英文在前、中文在后，复制就能发；邮件主题行也附上）。`--channel email` 改出邮件长版；`--format json` 出整张清单的 JSON，接进你自己的表格；`--out today.txt` 存成文件；`--today 2026-11-22` 可以指定"今天是哪天"（默认就是今天，测试、补算旧账时用）。
 
-**The daily routine / 每天的用法就两步：** (1) 早上跑一次 `python scripts/nudge.py --list followups.json`（可加 `--out today.txt` 存档）；(2) 发完一档后，把该档加进那家的 `sent`（比如发完 D7 就写成 `["D3", "D7"]`），第二天清单自动推下一档。`sent` 靠手动更新——脚本不记你发没发，它只认文件里写的。
+**The daily routine / 每天的用法就两步：** (1) 早上跑一次 `python3 scripts/nudge.py --list followups.json`（可加 `--out today.txt` 存档）；(2) 发完一档后，把该档加进那家的 `sent`（比如发完 D7 就写成 `["D3", "D7"]`），第二天清单自动推下一档。`sent` 靠手动更新——脚本不记你发没发，它只认文件里写的。
 
 **Chained to the spec pack / 顺带链上规格包：** 清单里每家填了规格 + 市场，就会贴上 `tire_pack.py` 出的规格包一句话摘要（规格 → 市场；GCC 适用/不适用；单证数 + 当地程序；免责句）+ 规格包缺项（哪些值用了常见值、哪些没核实）。规格写错了只记一行 `pack_error`，不拖垮整张清单；没填规格/市场的那家不贴包、不报错。
 
 **Bad rows do not kill the list. / 坏行不炸整单：** 缺公司名、缺 `day0`、`day0` 在未来、场景写错、日期格式错的行，都进清单末尾"跳过的行"，其余家照常出——先修好那行再跑。
 
-**Real output / 真实输出**——命令 / Command：`python scripts/nudge.py --list followups.json --today 2026-11-22`（用的就是上面那个两家客户的 JSON 文件）：
+**Real output / 真实输出**——命令 / Command：`python3 scripts/nudge.py --list followups.json --today 2026-11-22`（用的就是上面那个两家客户的 JSON 文件）：
 
 ```
 ============================================================================
@@ -156,7 +156,7 @@ STOPPED — long list / 已停手，进长名单 — 【示例】大西洋轮胎
 
 ## 真实输出（逐字贴，下面两份都是脚本亲手跑出来的）
 
-第一份：`python scripts/nudge.py --day D3 --scenario quoted`
+第一份：`python3 scripts/nudge.py --day D3 --scenario quoted`
 
 ```
 ============================================================================
@@ -198,11 +198,11 @@ STOPPED — long list / 已停手，进长名单 — 【示例】大西洋轮胎
 ----------------------------------------------------------------------------
   止损线：D30 发完仍无任何回应（含已读不回）→ 停手，进长名单，季度扫一次。
   衔接：Day 0 是报价/发样/谈价那天，不是首触那天。报价前走 followup_plan.py （T0 D0/D2/D5、T1 D0/D3/D6、T2 D0/D7/D14），报价后走本脚本，同一客户同一线程只走一条线，别两边同时发。
-  复现：python scripts/nudge.py --day D3 --scenario quoted --company '【示例】海湾轮胎贸易' --contact Alex --product TBR 12.00R20
+  复现：python3 scripts/nudge.py --day D3 --scenario quoted --company '【示例】海湾轮胎贸易' --contact Alex --product TBR 12.00R20
 ============================================================================
 ```
 
-第二份：`python scripts/nudge.py --day D14 --scenario negotiating --company "【示例】海湾轮胎贸易" --contact Alex --product "TBR 12.00R20"`
+第二份：`python3 scripts/nudge.py --day D14 --scenario negotiating --company "【示例】海湾轮胎贸易" --contact Alex --product "TBR 12.00R20"`
 
 ```
 ============================================================================
@@ -252,7 +252,7 @@ STOPPED — long list / 已停手，进长名单 — 【示例】大西洋轮胎
 ----------------------------------------------------------------------------
   止损线：D30 发完仍无任何回应（含已读不回）→ 停手，进长名单，季度扫一次。
   衔接：Day 0 是报价/发样/谈价那天，不是首触那天。报价前走 followup_plan.py （T0 D0/D2/D5、T1 D0/D3/D6、T2 D0/D7/D14），报价后走本脚本，同一客户同一线程只走一条线，别两边同时发。
-  复现：python scripts/nudge.py --day D14 --scenario negotiating --company '【示例】海湾轮胎贸易' --contact Alex --product TBR 12.00R20
+  复现：python3 scripts/nudge.py --day D14 --scenario negotiating --company '【示例】海湾轮胎贸易' --contact Alex --product TBR 12.00R20
 ============================================================================
 ```
 

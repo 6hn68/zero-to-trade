@@ -8,23 +8,23 @@
 
 ```bash
 # 最简：FOB + 运费 + 关税 + 目的港杂费（【示例】价格全部虚构）
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2
 
 # 100 条 + 拟售价：一次看出 DDP 总计和每条利润空间
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48
 
 # 客户视图：只给 CIF/DDP 总价和分项大类，FOB 底价、保险费率、利润全砍掉
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --audience client
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --audience client
 
 # JSON 输出，方便贴进表格或交给 AI 复核
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --format json
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --format json
 
 # 换保险费率（百分比，默认 0.15）或走比率入口
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --insurance 0.3
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --insurance-rate 0.003
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --insurance 0.3
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --insurance-rate 0.003
 
 # 存成文件
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --out landed_internal.txt
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --out landed_internal.txt
 ```
 
 `--help` 里有 4 个亲手跑过的真实例子。所有金额默认 USD/条，`--currency` / `--unit` 可改。
@@ -42,7 +42,7 @@ python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --
 
 ## 真实输出样例 1：【示例】FOB 30 + 运费 5 + 关税 10% + 港杂 2（表格版，内部视图）
 
-命令：`python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2`
+命令：`python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2`
 
 ```
 ==================================================================
@@ -73,7 +73,7 @@ python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --
 
 ## 真实输出样例 2：【示例】同上，100 条 + 拟售价 48（JSON 版）
 
-命令：`python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48 --format json`
+命令：`python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48 --format json`
 
 ```json
 {

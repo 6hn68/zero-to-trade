@@ -8,19 +8,19 @@
 
 ```bash
 # 展会现场收了一张名片，当场逐条加（一次命令加一家）
-python scripts/trade_show.py --add "【示例】海湾轮胎贸易" --country "Saudi Arabia" --product "TBR 12.00R20" --interest 高 --email demo01@sample.example
+python3 scripts/trade_show.py --add "【示例】海湾轮胎贸易" --country "Saudi Arabia" --product "TBR 12.00R20" --interest 高 --email demo01@sample.example
 
 # 回来批量读：展商 CSV（3 家示例，高/中/低各一）
-python scripts/trade_show.py --csv examples/trade_show_example.csv
+python3 scripts/trade_show.py --csv examples/trade_show_example.csv
 
 # 也可以直接拿线索示例 CSV 跑（没有 interest 列的行全按「低」处理）
-python scripts/trade_show.py --csv examples/leads_example.csv
+python3 scripts/trade_show.py --csv examples/leads_example.csv
 
 # JSON 输出，方便贴进表格或交给 AI 复核；--out 存成文件
-python scripts/trade_show.py --csv examples/trade_show_example.csv --format json --out plan.json
+python3 scripts/trade_show.py --csv examples/trade_show_example.csv --format json --out plan.json
 
 # --csv 和 --add 可以混着用：先读 CSV，再补一家现场后补的名片
-python scripts/trade_show.py --csv examples/trade_show_example.csv --add "【示例】后补的" --country Nigeria --product "TBR 11.00R20" --interest 高 --email extra@sample.example
+python3 scripts/trade_show.py --csv examples/trade_show_example.csv --add "【示例】后补的" --country Nigeria --product "TBR 11.00R20" --interest 高 --email extra@sample.example
 ```
 
 `--help` 里有上面这些能直接复制的例子。联系方式邮箱/电话/WhatsApp 至少留一个，没留的排不进表（CSV 里这种行会被跳过并报出来，不是悄悄丢掉）。
@@ -57,11 +57,11 @@ python scripts/trade_show.py --csv examples/trade_show_example.csv --add "【示
 | 中 | T1（本周首触） | 轻、短，只问一个问题（今年还采不采购） |
 | 低 | T2（低频培育） | 更轻，只求确认信息，不求回复 |
 
-每家输出里都带两样东西：按这个模板写的首触草稿（主题行 + 英文正文），以及拿完整中英对照版的命令——`python scripts/outreach_gen.py <你的线索 CSV> --tier T0`（CSV 里 source 填 trade_show），完整版末尾还有发送前自查清单，先把 ✗ 项清掉再发。
+每家输出里都带两样东西：按这个模板写的首触草稿（主题行 + 英文正文），以及拿完整中英对照版的命令——`python3 scripts/outreach_gen.py <你的线索 CSV> --tier T0`（CSV 里 source 填 trade_show），完整版末尾还有发送前自查清单，先把 ✗ 项清掉再发。
 
 ## 真实输出样例：【示例】3 家展商（高/中/低各一）
 
-命令：`python scripts/trade_show.py --csv examples/trade_show_example.csv`
+命令：`python3 scripts/trade_show.py --csv examples/trade_show_example.csv`
 
 ```
 ============================================================================
@@ -86,7 +86,7 @@ python scripts/trade_show.py --csv examples/trade_show_example.csv --add "【示
       We met at the trade show and you asked about TBR 12.00R20. We make TBR 12.00R20 and ship to Saudi Arabia on a regular basis.
       
       What sizes and monthly volume are you running on TBR 12.00R20 at the moment?
-    完整中英对照版：python scripts/outreach_gen.py examples/trade_show_example.csv --tier T0（CSV 里 source 填 trade_show）
+    完整中英对照版：python3 scripts/outreach_gen.py examples/trade_show_example.csv --tier T0（CSV 里 source 填 trade_show）
 
 [2] 【示例】迪拜轮毂行（UAE）· 兴趣度 中 → T1（本周首触）· 联系：电话 +000 00 000 0000
     产品：PCR 195/65R15
@@ -103,7 +103,7 @@ python scripts/trade_show.py --csv examples/trade_show_example.csv --add "【示
       Hello,
       
       We met at the trade show and talked about PCR 195/65R15. One quick question: is PCR 195/65R15 still something you source from Asia this year?
-    完整中英对照版：python scripts/outreach_gen.py examples/trade_show_example.csv --tier T1（CSV 里 source 填 trade_show）
+    完整中英对照版：python3 scripts/outreach_gen.py examples/trade_show_example.csv --tier T1（CSV 里 source 填 trade_show）
 
 [3] 【示例】尼罗河商贸（Egypt）· 兴趣度 低 → T2（低频培育）· 联系：电话 +000 00 000 0000
     产品：PCR tubes
@@ -120,7 +120,7 @@ python scripts/trade_show.py --csv examples/trade_show_example.csv --add "【示
       Hello,
       
       We met at the trade show. I am updating my notes on Egypt importers of PCR tubes — is 【示例】尼罗河商贸 still sourcing PCR tubes from Asia this year? One word is enough.
-    完整中英对照版：python scripts/outreach_gen.py examples/trade_show_example.csv --tier T2（CSV 里 source 填 trade_show）
+    完整中英对照版：python3 scripts/outreach_gen.py examples/trade_show_example.csv --tier T2（CSV 里 source 填 trade_show）
 
   止损线：第 3 步（T+24h）追完仍无任何回应 → 停手，进长名单，季度扫一次；同一家 24 小时内别追两次。
   下一步：T+2h 那封发出去后，按 followup_plan.py 排 D0/D2/D5 的后续节奏。

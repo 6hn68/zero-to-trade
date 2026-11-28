@@ -27,7 +27,7 @@ Un tutorial te dice «haz una investigación de antecedentes» y se va. Este rep
 | «Haz una investigación de antecedentes» | El filtro L1 revisa tres cosas: si la empresa tiene web, cuántos años lleva registrada y si sus redes siguen activas. Si una falla, el lead se descarta. |
 | «La calidad importa más que la cantidad» | Ordena 10 leads en T0/T1/T2/T3. Cada nivel trae su próxima acción y su propio límite de tiempo. |
 | «Haz seguimiento» | Días 0, 2 y 5: tres toques en 6 días. Cambias el enfoque cada vez. El día 5 hay dos opciones: cierre claro o descarte claro. Dejarlo flotando no cuenta como estrategia. |
-| «La IA está cambiando el comercio exterior» | Hay 15 scripts en Python puro, solo con la biblioteca estándar y sin dependencias. `python scripts/lead_score.py examples/leads_example.csv` devuelve los niveles en 30 segundos. |
+| «La IA está cambiando el comercio exterior» | Hay 15 scripts en Python puro, solo con la biblioteca estándar y sin dependencias. `python3 scripts/lead_score.py examples/leads_example.csv` devuelve los niveles en 30 segundos. |
 
 ---
 
@@ -54,10 +54,10 @@ Cada etapa tiene su archivo en `docs/` y sigue la misma estructura de seis parte
 Hay 15 archivos de scripts: 14 de negocio y 1 de privacidad. Uno de negocio es el motor de cotización. No usan paquetes de terceros y funcionan con Python 3.10+.
 
 ```bash
-python scripts/lead_score.py examples/leads_example.csv
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/lead_score.py examples/leads_example.csv
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 Cabecera del CSV: `company,country,product,source,email,phone,years,contact,note`

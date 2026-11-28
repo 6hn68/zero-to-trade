@@ -23,12 +23,12 @@
 | ステップ | ひとことで | コマンド（コピペ用） |
 |---|---|---|
 | 1 リストを用意 | サンプルを自分用のファイルにコピー。実際のリードはこのコピーにだけ入れる | `cp examples/leads_example.csv my_leads.csv` |
-| 2 ティア分け | 10件のリードをT0〜T3に分類。今日はそのうち2件に連絡 | `python scripts/lead_score.py my_leads.csv` |
-| 3 T0を精査 | 書き始める前に、T0がペーパーカンパニーでないか確認。あなたが入力しなかった項目は「要確認」で返ってくる | `python scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
-| 4 初回コンタクトを書く | T0ティア向けのアウトリーチ下書き。英語は送信用、中国語はご自身の確認用 | `python scripts/outreach_gen.py my_leads.csv --tier T0` |
-| 5 フォローを計画 | D0/D2/D5のリズム：6日間で3回コンタクト、3回目も無反応なら終了 | `python scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
-| 6 返信が来たら見積 | 原価＋運賃＋利益率 → FOB/CIFの価格帯＋3段階の譲歩ラダー | `python scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
-| 7 音沙汰がなければ催促 | 見積から7日たっても返信がなければ進捗を尋ねる。毅然と、すがらずに | `python scripts/nudge.py --day D7 --scenario quoted` |
+| 2 ティア分け | 10件のリードをT0〜T3に分類。今日はそのうち2件に連絡 | `python3 scripts/lead_score.py my_leads.csv` |
+| 3 T0を精査 | 書き始める前に、T0がペーパーカンパニーでないか確認。あなたが入力しなかった項目は「要確認」で返ってくる | `python3 scripts/due_diligence.py --company "【示例】海湾轮胎贸易"` |
+| 4 初回コンタクトを書く | T0ティア向けのアウトリーチ下書き。英語は送信用、中国語はご自身の確認用 | `python3 scripts/outreach_gen.py my_leads.csv --tier T0` |
+| 5 フォローを計画 | D0/D2/D5のリズム：6日間で3回コンタクト、3回目も無反応なら終了 | `python3 scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv my_leads.csv` |
+| 6 返信が来たら見積 | 原価＋運賃＋利益率 → FOB/CIFの価格帯＋3段階の譲歩ラダー | `python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15` |
+| 7 音沙汰がなければ催促 | 見積から7日たっても返信がなければ進捗を尋ねる。毅然と、すがらずに | `python3 scripts/nudge.py --day D7 --scenario quoted` |
 
 ステップ4を終えれば、そのまま送れる初回コンタクトのメールが手元にあります。ステップ5を終えれば、この先6日間、毎日何をすればいいかが分かります。
 
@@ -51,7 +51,7 @@ Pythonがない？ Webサイト [6hn68.github.io/zero-to-trade](https://6hn68.gi
 | 「バックグラウンド調査をしよう」 | L1スクリーニング、3つのチェック：サイトは存在するか、会社の登記から何年たっているか、SNSアカウントは生きているか。1つでも引っかかれば、そのリードは見送り。 |
 | 「量より質が大事」 | 10件のリードをT0/T1/T2/T3に分類。ティアごとに次の一手と時間の配分が決まっている。 |
 | 「フォローアップしよう」 | 1日目、3日目、5日目、7日目。毎回違う切り口で、7日目は「押すか、手放すか」の判断で締める。 |
-| 「AIが貿易を変えている」 | 標準ライブラリだけで動く15本のPythonスクリプト（業務スクリプト14本、うち1本は見積エンジン、さらにプライバシーガード1本）。`python scripts/lead_score.py examples/leads_example.csv` を実行すれば、約30秒でティア分けがすべて終わる。 |
+| 「AIが貿易を変えている」 | 標準ライブラリだけで動く15本のPythonスクリプト（業務スクリプト14本、うち1本は見積エンジン、さらにプライバシーガード1本）。`python3 scripts/lead_score.py examples/leads_example.csv` を実行すれば、約30秒でティア分けがすべて終わる。 |
 
 情報は同じ。違うのは**粒度**です。差はそれだけ。ここに書かれていることはすべて、1つの問いに耐えなければなりません。今日の午後、何を開いて、何を入力するのか？
 
@@ -87,16 +87,16 @@ Pythonがない？ Webサイト [6hn68.github.io/zero-to-trade](https://6hn68.gi
 
 ```bash
 # 1. Tier your leads. CSV in, T0-T3 out, each tier with its next move.
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 
 # 2. Draft outreach copy for one tier, English and 中文 side by side.
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
 
 # 3. Build the follow-up plan. Three touches, real dates.
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
 
 # 4. Quote: cost + freight + margin -> FOB/CIF range + a 3-step concession ladder.
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 10件のサンプルリードで最初のコマンドを実行したときの実際の出力です。スクリプトの出力は中国語です。【示例】は「サンプル」を意味する目印にすぎず、最後の列はここでは訳してあります：
@@ -251,7 +251,7 @@ V20は次のバージョンを待つ必要はありません。10回の堅牢化
 - 自分のツールに組み込みたい？ どのスクリプトもきれいにimportできます。`score_lead()`、`render()`、`plan_followups()`、`build_quote()` は辞書やリストを返す純粋関数です。通信なし、ファイル書き込みなし。
 - CIはすべてのPRで `py_compile`、テストスイート（Python 3.10–3.13）、プライバシーゲートを実行するので、まずい変更がこっそり紛れ込むことはありません。
 
-> ここでの方針は**賢さより、検証できること。** 私の言葉をうのみにしないでください。`python scripts/lead_score.py examples/leads_example.csv` を実行して、出てきたものを読んでみてください。
+> ここでの方針は**賢さより、検証できること。** 私の言葉をうのみにしないでください。`python3 scripts/lead_score.py examples/leads_example.csv` を実行して、出てきたものを読んでみてください。
 
 ---
 

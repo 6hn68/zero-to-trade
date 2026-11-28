@@ -103,7 +103,7 @@ python3 --version
 py --version
 ```
 
-**关键：记住你成功的是哪一个，本文后面所有命令里的 `python` 都换成它。**（例如你只有 `py` 能用，那 `python scripts/lead_score.py ...` 就要写成 `py scripts/lead_score.py ...`。）
+**关键：记住你成功的是哪一个，本文后面所有命令里的 `python` 都换成它。**（例如你只有 `py` 能用，那 `python3 scripts/lead_score.py ...` 就要写成 `py scripts/lead_score.py ...`。）
 
 三条全都不出版本号 = Python 没装上或没勾 PATH，重装一遍，记得勾 `Add Python to PATH`。
 
@@ -158,7 +158,7 @@ ls
 
 ```bash
 # Windows
-python scripts/lead_score.py examples/leads_example.csv
+python3 scripts/lead_score.py examples/leads_example.csv
 ```
 
 ```bash
@@ -233,7 +233,7 @@ T3   【示例】利雅得零件店                 Saudi Arabia      10  信息
 
    ```bash
    # Windows
-   python scripts/lead_score.py my_leads.csv
+   python3 scripts/lead_score.py my_leads.csv
    ```
 
    ```bash
@@ -254,31 +254,31 @@ T3   【示例】利雅得零件店                 Saudi Arabia      10  信息
 
 ```bash
 # 2. 生成中英对照的建联文案（英文发、中文你审）
-python scripts/outreach_gen.py my_leads.csv --tier T0
+python3 scripts/outreach_gen.py my_leads.csv --tier T0
 
 # 3. 生成 7 天 3 次触达的跟进计划表
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv my_leads.csv
 
 # 4. (alpha) 报价引擎：成本 + 海运费 + 目标毛利 → FOB/CIF 区间 + 三档让步阶梯
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 
 # 5. (V12) 轮胎行业包：规格 + 市场 → GCC 认证要点 + 清关单证 + 市场注意事项
-python scripts/tire_pack.py --size 11.00R20 --market nigeria
+python3 scripts/tire_pack.py --size 11.00R20 --market nigeria
 
 # 6. (V14) 到岸成本：FOB + 运费 + 保险 → CIF，再加关税 + 目的港杂费 → DDP（先用 quote_engine 报 FOB/CIF，再用它算到岸全成本）
-python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2
+python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2
 
 # 7. (V15) 展会实战：现场收的名片按兴趣度排会后 24 小时跟进计划（2 小时感谢 + 12 小时报价线索 + 24 小时电话追一次）
-python scripts/trade_show.py --csv examples/trade_show_example.csv
+python3 scripts/trade_show.py --csv examples/trade_show_example.csv
 
 # 8. (V16) 催单话术：报价/发样/谈价之后对方不回，按天数 × 场景给 WhatsApp 短版 + 邮件长版（中英对照）
-python scripts/nudge.py --day D3 --scenario quoted
+python3 scripts/nudge.py --day D3 --scenario quoted
 
 # 9. (V18) 竞品锚价：海关数据竞品价区间 + 自家成本 → 三档锚价建议 + 报价复核清单（报价前先锚价）
-python scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
+python3 scripts/anchor_price.py --comp-low 38 --comp-high 46 --comp-median 42 --cost 28 --freight 6 --duty 10
 
 # 10. (V19) 七天快路径互动版：每天 --day N 看任务，干完 --done N 打卡，--progress 看进度（任务清单与 docs/fast-path.md 逐条对齐）
-python scripts/fast_path.py --day 1
+python3 scripts/fast_path.py --day 1
 ```
 
 - `--start` 换成你**实际发第一封的那天**，格式 `年-月-日`（上面 `2026-10-08` 只是示例日期）。
@@ -286,12 +286,12 @@ python scripts/fast_path.py --day 1
 - 想**把结果存成文件**而不是只看一眼（两条均已实测能写盘）：
   - `lead_score.py` 末尾加 `--format json --out result.json`
   - `followup_plan.py` 末尾加 `--format csv --out my_plan.csv`
-  - 任何脚本想把屏幕输出存下来，还有一个通用办法：命令末尾加 ` > 文件名.md`（例如 `python scripts/outreach_gen.py my_leads.csv --tier T0 > my_outreach.md`）。
+  - 任何脚本想把屏幕输出存下来，还有一个通用办法：命令末尾加 ` > 文件名.md`（例如 `python3 scripts/outreach_gen.py my_leads.csv --tier T0 > my_outreach.md`）。
 
 **每个脚本都支持 `--help`**，跑不通或想看全部选项，先试：
 
 ```bash
-python scripts/lead_score.py --help
+python3 scripts/lead_score.py --help
 ```
 
 ---
@@ -320,7 +320,7 @@ python scripts/lead_score.py --help
 
 ## 卡住了怎么办（按顺序试这三步）
 
-1. **先问脚本自己**：跑 `python scripts/<脚本名>.py --help`，选项和用法都写在里面。
+1. **先问脚本自己**：跑 `python3 scripts/<脚本名>.py --help`，选项和用法都写在里面。
 2. **再查对应文档**：命令跑通了但不知道下一步该干嘛 → 看下面的阅读顺序；不认识某个术语（TBR / FOB / 40HQ…）→ 查 [GLOSSARY.md](../GLOSSARY.md)；想看一整单从头到尾怎么串 → 看 [deal-walkthrough.md](deal-walkthrough.md)。
 3. **还是不行就提 Issue**：到 <https://github.com/6hn68/zero-to-trade/issues> 提一条，把「你的系统（Windows/macOS/Linux）+ 你跑的完整命令 + 完整的报错文字」三样贴上去就够。这种「我按文档做但卡在这步」的 issue，项目其实挺欢迎的——你卡住的这步，往往就是文档该改的地方（见 [CONTRIBUTING.md](../CONTRIBUTING.md)）。**别在 issue 里贴真实客户公司名和联系方式**，不然脱敏这事儿就白做了。
 

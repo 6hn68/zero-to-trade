@@ -14,10 +14,10 @@ CIF 口径与 scripts/quote_engine.py 完全一致，不许两套算法打架：
     总计 = 单条 × 条数
 
 用法:
-    python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2
-    python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48
-    python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --format json
-    python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --audience client --out landed_client.txt
+    python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2
+    python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48
+    python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --format json
+    python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --audience client --out landed_client.txt
 
 参数:
     --fob           FOB 单价（每条），必填，币种由 --currency 决定
@@ -301,15 +301,15 @@ def main():
         description="算到岸成本：FOB + 运费 + 保险 → CIF，再加关税 + 目的港杂费 → DDP",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="示例（【示例】价格全部虚构，亲手跑过，输出见 docs/landed-cost.md）:\n"
-               "  python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2\n"
+               "  python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2\n"
                "    → CIF 单条 35.06，DDP 单条 40.56（USD/条，内部视图）\n"
-               "  python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48\n"
+               "  python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48\n"
                "    → DDP 总计 4056.36，每条利润 7.44，利润率 15.49%\n"
-               f"  python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48 --vat-rate {EXAMPLE_VAT_RATE_PCT:g}\n"
+               f"  python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --qty 100 --sell-price 48 --vat-rate {EXAMPLE_VAT_RATE_PCT:g}\n"
                "    → 进口增值税每条 5.01，DDP 单条 45.58（含税价），每条利润 2.42，利润率 5.05%（【示例】13% 只是算例：它等于中国增值税标准税率，不是目的港进口增值税；报 DDP 前按清关代理核实的税率算）\n"
-               "  python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --audience client\n"
+               "  python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --audience client\n"
                "    → 同样两个总价，FOB/运费/保险费率/利润全砍掉，这版才能发客户\n"
-               "  python scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --format json\n"
+               "  python3 scripts/landed_cost.py --fob 30 --freight 5 --duty 10 --port-charges 2 --format json\n"
                "    → JSON 版，分项 breakdown 一次给全，方便贴进表格\n"
                "  发客户永远加 --audience client：内部视图的 FOB 底价和利润一旦寄出去就收不回来。")
     p.add_argument("--fob", type=float, required=True, help="FOB 单价(每条)")
@@ -335,7 +335,7 @@ def main():
     p.add_argument("--format", choices=["table", "json"], default="table")
     if len(sys.argv) == 1:
         p.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/landed_cost.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/landed_cost.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = p.parse_args()

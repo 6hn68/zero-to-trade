@@ -20,13 +20,13 @@
 "done": {"1": "打卡时间戳", ...}}。
 
 用法:
-    python scripts/fast_path.py --day 1
-    python scripts/fast_path.py --list
-    python scripts/fast_path.py --start 2026-11-09 --done 1
-    python scripts/fast_path.py --done 3 --state /tmp/fast_path_state.json
-    python scripts/fast_path.py --progress
-    python scripts/fast_path.py --progress --start 2026-11-02
-    python scripts/fast_path.py --day 3 --state /tmp/fast_path_state.json
+    python3 scripts/fast_path.py --day 1
+    python3 scripts/fast_path.py --list
+    python3 scripts/fast_path.py --start 2026-11-09 --done 1
+    python3 scripts/fast_path.py --done 3 --state /tmp/fast_path_state.json
+    python3 scripts/fast_path.py --progress
+    python3 scripts/fast_path.py --progress --start 2026-11-02
+    python3 scripts/fast_path.py --day 3 --state /tmp/fast_path_state.json
 
 参数:
     --day N       打印第 N 天的任务清单（任务名 + 要产出什么 + 用哪个脚本/哪篇文档）
@@ -89,7 +89,7 @@ DAYS = {
              "别瞎填错邮箱（邮箱格式不对会被倒扣 18 分）",
              "每家至少一种真实联系方式，补不到的留空",
              "docs/03-due-diligence.md"),
-            ("跑分级：python scripts/lead_score.py my_leads.csv（想看每条为什么得这个分，"
+            ("跑分级：python3 scripts/lead_score.py my_leads.csv（想看每条为什么得这个分，"
              "加 --format detail）",
              "分级表 + 底部「汇总: T0:x / T1:x / T2:x / T3:x」",
              "scripts/lead_score.py"),
@@ -101,7 +101,7 @@ DAYS = {
         "title": "首触（今天是硬底线，必须发出去）",
         "time": "≤2 小时",
         "tasks": [
-            ("生成文案：python scripts/outreach_gen.py my_leads.csv --tier T0 "
+            ("生成文案：python3 scripts/outreach_gen.py my_leads.csv --tier T0 "
              "--sender \"你的名字 | 你的公司\" --lang en --out drafts_day3.md；"
              "不加 --sender 时落款是占位符，必须替换；T0 是 0 条就换 --tier T1",
              "drafts_day3.md（至少 3 封草稿）",
@@ -121,7 +121,7 @@ DAYS = {
         "title": "探渠道 + 继续补线索（今天不发正式消息）",
         "time": "≤2 小时",
         "tasks": [
-            ("生成跟进计划：python scripts/followup_plan.py --tier T0 --start <首发日> "
+            ("生成跟进计划：python3 scripts/followup_plan.py --tier T0 --start <首发日> "
              "--csv my_leads.csv；--start 填你 Day 3 实际首发那天的日期，格式 YYYY-MM-DD；"
              "T0 的节奏是 D0 / D2 / D5，共 3 次，不是每天发一次",
              "跟进计划表（3 次触达的日期）",
@@ -146,7 +146,7 @@ DAYS = {
              "（配柜量参考 / 一个规格细节 / 一条行情）；不要原封不动把 Day 3 那封再发一遍",
              "D2 触达已发（换渠道 + 换说法 + 一条新信息）",
              "scripts/followup_plan.py"),
-            ("重跑分级：python scripts/lead_score.py my_leads.csv；新补进来的 5-10 条里，"
+            ("重跑分级：python3 scripts/lead_score.py my_leads.csv；新补进来的 5-10 条里，"
              "大概率有几家跳进了 T0/T1",
              "新的分级表（新冒出来的 T0/T1 已认出）",
              "scripts/lead_score.py"),
@@ -358,7 +358,7 @@ def format_progress(state, today=None):
         lines.append("第 1 天：%s" % progress["start"])
     else:
         lines.append("第 1 天：未设开始日期（逾期不算——先跑 --start YYYY-MM-DD 设第 1 天，"
-                     "比如 python scripts/fast_path.py --start 2026-11-09）")
+                     "比如 python3 scripts/fast_path.py --start 2026-11-09）")
     lines.append("已完成 %d 天 / 待完成 %d 天 / 逾期 %d 天"
                  % (progress["done_count"], progress["remaining_count"], progress["overdue_count"]))
     if progress["done_days"]:
@@ -382,13 +382,13 @@ def build_parser():
         prog="fast_path.py",
         description="7 天快路径互动版：看当天任务、打卡、看进度。内容与 docs/fast-path.md 逐条对齐。",
         epilog="真实例子（日期是【示例】，换成你自己的第 1 天）：\n"
-               "  python scripts/fast_path.py --day 1\n"
-               "  python scripts/fast_path.py --list\n"
-               "  python scripts/fast_path.py --start 2026-11-09 --done 1\n"
-               "  python scripts/fast_path.py --done 3 --state /tmp/fast_path_state.json\n"
-               "  python scripts/fast_path.py --progress\n"
-               "  python scripts/fast_path.py --progress --start 2026-11-02\n"
-               "  python scripts/fast_path.py --day 3 --state /tmp/fast_path_state.json\n"
+               "  python3 scripts/fast_path.py --day 1\n"
+               "  python3 scripts/fast_path.py --list\n"
+               "  python3 scripts/fast_path.py --start 2026-11-09 --done 1\n"
+               "  python3 scripts/fast_path.py --done 3 --state /tmp/fast_path_state.json\n"
+               "  python3 scripts/fast_path.py --progress\n"
+               "  python3 scripts/fast_path.py --progress --start 2026-11-02\n"
+               "  python3 scripts/fast_path.py --day 3 --state /tmp/fast_path_state.json\n"
                "打卡存在 --state 指定的 JSON 文件里，默认 fast_path_state.json（当前目录）。",
         formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--day", metavar="N", default=None,
@@ -413,7 +413,7 @@ def main(argv=None):
     if args.day is None and args.done is None and not args.progress \
             and not args.list and args.start is None:
         print("没给动作：加 --day N 看当天任务，或 --list 看总览，或 --progress 看进度。\n"
-              "先看一眼用法：python scripts/fast_path.py --help", file=sys.stderr)
+              "先看一眼用法：python3 scripts/fast_path.py --help", file=sys.stderr)
         return 2
 
     try:
@@ -431,7 +431,7 @@ def main(argv=None):
         save_state(args.state, state)
         if args.done is None and not args.progress and not args.list and args.day is None:
             print("第 1 天日期已设为 %s（已写入 %s）。" % (start, args.state))
-            print("接下来：python scripts/fast_path.py --day 1 --state %s" % args.state)
+            print("接下来：python3 scripts/fast_path.py --day 1 --state %s" % args.state)
             return 0
 
     if done_day is not None:

@@ -42,13 +42,13 @@
 只用标准库，Python 3.10+ 可直接跑。
 
 用法:
-    python scripts/followup_plan.py --tier T0 --start 2026-10-08
-    python scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv examples/leads_example.csv
-    python scripts/followup_plan.py --tier T0 --start 2026-10-08 --format csv --out plan.csv
-    python scripts/followup_plan.py --tier T0 --start 2026-10-08 --format json --out plan.json
-    python scripts/followup_plan.py --tier T2 --start 2026-10-08 --market gcc --avoid-weekend
-    python scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv examples/leads_example.csv --today
-    python scripts/followup_plan.py --tier T1 --start 2026-10-08 --today 2026-10-11 --sent D0
+    python3 scripts/followup_plan.py --tier T0 --start 2026-10-08
+    python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv examples/leads_example.csv
+    python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --format csv --out plan.csv
+    python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --format json --out plan.json
+    python3 scripts/followup_plan.py --tier T2 --start 2026-10-08 --market gcc --avoid-weekend
+    python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv examples/leads_example.csv --today
+    python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 --today 2026-10-11 --sent D0
 
 --today（今日清单，报价前的跟进才用）:
     每天早上跑一遍，只看今天该发谁：过期（日期过了、没标记已发）的置顶，
@@ -634,7 +634,7 @@ def print_today(tier, start, result, companies, scope, market="gcc",
     print("  --sent 标记已发”。发过了就加进 --sent（例：--sent D0），别当成没发")
     print("  又发一遍；7 天内同客户最多 3 次，换渠道也算。")
     print("  报价/发样/谈价之后的跟进走 nudge.py --list，别跟这张表双线并行。")
-    print("  复现：python scripts/followup_plan.py --tier %s --start %s --today %s%s"
+    print("  复现：python3 scripts/followup_plan.py --tier %s --start %s --today %s%s"
           % (tier, start, result["today"],
              " --sent %s" % ",".join(result["sent"]) if result["sent"] else ""))
     print("")
@@ -744,8 +744,8 @@ def print_no_plan(tier, csv_path=None, count=0):
     print("")
     print("下一步:")
     print("  1. 补齐邮箱 / WhatsApp / 采购记录（进口数据、官网、社媒）")
-    print("  2. 重跑 python scripts/lead_score.py %s 重新分级" % (csv_path or "你的.csv"))
-    print("  3. 升到 T1/T2 之后再回来排期：python scripts/followup_plan.py --tier T1 --start ...")
+    print("  2. 重跑 python3 scripts/lead_score.py %s 重新分级" % (csv_path or "你的.csv"))
+    print("  3. 升到 T1/T2 之后再回来排期：python3 scripts/followup_plan.py --tier T1 --start ...")
     print("")
     print("=" * 74)
     print("")
@@ -759,11 +759,11 @@ def main():
         description="按 T0/T1/T2/T3 排一张带日期的跟进节奏表（含止损线与防骚扰提醒）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="可直接复制的例子:\n"
-               "  python scripts/followup_plan.py --tier T0 --start 2026-10-08\n"
+               "  python3 scripts/followup_plan.py --tier T0 --start 2026-10-08\n"
                "每天早上只看今天该发谁（过期置顶、其次今天到期）:\n"
-               "  python scripts/followup_plan.py --tier T1 --start 2026-10-08 "
+               "  python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 "
                "--csv examples/leads_example.csv --today\n"
-               "  python scripts/followup_plan.py --tier T1 --start 2026-10-08 "
+               "  python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 "
                "--today 2026-10-11 --sent D0")
     p.add_argument("--tier", choices=["T0", "T1", "T2", "T3"], default="T0",
                    help="要规划的层级，默认 T0（T3 不排触达）")
@@ -795,7 +795,7 @@ def main():
     p.add_argument("--out", help="输出路径，仅对 --format csv / json 生效")
     if len(sys.argv) == 1:
         p.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/followup_plan.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/followup_plan.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = p.parse_args()
@@ -953,7 +953,7 @@ def main():
             "holiday_advisory": HOLIDAY_ADVISORY,
             "anti_spam": ANTI_SPAM,
             # 不含本机时间：同样的参数在任何机器上跑，输出完全一致
-            "reproduce": ("python scripts/followup_plan.py --tier %s --start %s "
+            "reproduce": ("python3 scripts/followup_plan.py --tier %s --start %s "
                           "--market %s%s" % (args.tier, args.start, args.market,
                                              " --avoid-weekend" if args.avoid_weekend
                                              else "")),

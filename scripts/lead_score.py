@@ -97,7 +97,7 @@ def write_trace(tool, input_summary, output_summary, duration_s, error=""):
 
 # ================================================================ 权重总表
 # 想改评分口径，只改这一块，改完务必跑一次：
-#   python scripts/lead_score.py examples/leads_example.csv
+#   python3 scripts/lead_score.py examples/leads_example.csv
 # 改完跑一次：分布要是变了，说明你动到了业务口径，提 PR 时顺手写句理由就行。
 
 # 联系方式 CONTACT_W（满分 40）：外贸第一问是「今天能不能联系上这个人」，
@@ -615,7 +615,7 @@ class _ZhArgumentParser(argparse.ArgumentParser):
         self.print_usage(sys.stderr)
         raise SystemExit(
             "\n参数没写对：%s\n"
-            "  不知道怎么填就跑：python scripts/%s --help（里面有能直接复制的例子）"
+            "  不知道怎么填就跑：python3 scripts/%s --help（里面有能直接复制的例子）"
             % (message, self.prog))
 
 
@@ -645,11 +645,11 @@ def build_parser() -> _ZhArgumentParser:
         description="客户线索 T0-T3 自动分级（只用标准库，不联网）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""可直接复制的例子:
-  python scripts/lead_score.py examples/leads_example.csv               # 今天该打谁
-  python scripts/lead_score.py examples/leads_example.csv --format detail # 分数怎么来的
-  python scripts/lead_score.py examples/leads_example.csv --format csv --out 待打清单.csv
-  python scripts/lead_score.py examples/leads_example.csv --format json --out scored.json
-  python scripts/lead_score.py my_leads.csv --country Saudi --product tyres
+  python3 scripts/lead_score.py examples/leads_example.csv               # 今天该打谁
+  python3 scripts/lead_score.py examples/leads_example.csv --format detail # 分数怎么来的
+  python3 scripts/lead_score.py examples/leads_example.csv --format csv --out 待打清单.csv
+  python3 scripts/lead_score.py examples/leads_example.csv --format json --out scored.json
+  python3 scripts/lead_score.py my_leads.csv --country Saudi --product tyres
 
 输入 CSV 至少要有一列叫 company，其余列（country/product/source/email/phone/
 contact/years/note）有就加分、没有也能跑。照 examples/leads_example.csv 抄表头最省事。
@@ -671,7 +671,7 @@ def main() -> None:
     parser = build_parser()
     if len(sys.argv) == 1:
         parser.print_usage(sys.stderr)
-        print("\n没给参数：不知道怎么填就跑 python scripts/lead_score.py --help，"
+        print("\n没给参数：不知道怎么填就跑 python3 scripts/lead_score.py --help，"
               "里面有能直接复制的例子。", file=sys.stderr)
         raise SystemExit(2)
     args = parser.parse_args()

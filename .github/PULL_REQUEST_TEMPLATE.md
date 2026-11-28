@@ -31,16 +31,16 @@
 先编译。四个文件名打全，Windows 的 cmd 和 PowerShell 不认 `*.py` 这种写法：
 
 ```bash
-python -m py_compile scripts/lead_score.py scripts/outreach_gen.py scripts/followup_plan.py scripts/quote_engine.py
+python3 -m py_compile scripts/lead_score.py scripts/outreach_gen.py scripts/followup_plan.py scripts/quote_engine.py
 ```
 
 再冒烟，四条都得有输出，不能只有一行报错：
 
 ```bash
-python scripts/lead_score.py examples/leads_example.csv
-python scripts/outreach_gen.py examples/leads_example.csv --tier T0
-python scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
-python scripts/quote_engine.py --cost 28 --freight 6 --margin 15
+python3 scripts/lead_score.py examples/leads_example.csv
+python3 scripts/outreach_gen.py examples/leads_example.csv --tier T0
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --csv examples/leads_example.csv
+python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 - [ ] 上面五条命令我跑过，没报错
