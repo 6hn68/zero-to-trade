@@ -43,9 +43,9 @@ tells you exactly where to set it.
 什么也不改。加了 `--ai` 但没设密钥时退出码 2，并告诉你去哪设。
 
 Model: `deepseek-flash`, called with stdlib `urllib` only (zero
-dependencies). Request timeout: 30 seconds (change with `--timeout`).
+dependencies). Request timeout: 120 seconds (change with `--timeout`); max_tokens 8000, because deepseek-flash spends tokens thinking before it replies.
 模型：`deepseek-flash`，只用标准库 `urllib` 直连（零依赖）。
-请求超时 30 秒（用 `--timeout` 改）。
+请求超时 120 秒（用 `--timeout` 改）；max_tokens 给 8000，因为 deepseek-flash 先花 token 思考再作答，给少了会空回复。
 
 ## Examples / 例子
 

@@ -71,7 +71,15 @@ from typing import Any, Callable, Dict, List, Optional
 MODEL = "deepseek-flash"
 API_URL = "https://api.deepseek.com/chat/completions"
 API_KEY_ENV = "ZERO_TO_TRADE_DEEPSEEK_API_KEY"
-DEFAULT_MODEL_TIMEOUT = 30  # seconds / 秒：模型请求超时
+DEFAULT_MODEL_TIMEOUT = 120  # seconds / 秒：模型请求超时（推理模型先想再答，30 秒常不够）
+# deepseek-flash thinks before it answers, and the thinking tokens come
+# out of max_tokens. Measured 2026-12-01: one short eval question used
+# 752-2351 reasoning tokens; with max_tokens=300 the whole budget went
+# to thinking and the visible reply was empty (finish_reason=length).
+# deepseek-flash 先想后答，思考 token 也算在 max_tokens 里。2026-12-01 实测：
+# 一道短题思考用了 752–2351 token；max_tokens=300 时预算全花在思考上，
+# 可见回复为空（finish_reason=length）。所以给足 8000。
+DEFAULT_MAX_TOKENS = 8000
 DEFAULT_TOOL_TIMEOUT = 60  # seconds / 秒：单个工具超时
 DEFAULT_MEMORY_NAME = "ai_memory.json"
 
@@ -146,23 +154,24 @@ def build_plan_prompt(goal, tools):
     return "\n".join(lines)
 
 
-def call_deepseek(prompt, api_key, model=MODEL, timeout=DEFAULT_MODEL_TIMEOUT):
-    # type: (str, str, str, int) -> str
-    """One chat-completions call, stdlib urllib only.
-    调一次 chat completions，只用标准库 urllib。
-
-    Raises AgentError with a plain message on timeout, HTTP error,
-    or a response that is not usable JSON.
-    超时、HTTP 报错、返回不是可用 JSON 时都抛 AgentError，带一句说得清的话。
+def call_deepseek_full(messages, api_key, model=MODEL,
+                       timeout=DEFAULT_MODEL_TIMEOUT,
+                       max_tokens=DEFAULT_MAX_TOKENS, temperature=0.2):
+    # type: (List[Dict[str, str]], str, str, int, int, float) -> Dict[str, Any]
+    """One chat-completions call that also returns metered usage and the
+    finish reason: {"content", "usage", "finish_reason"}. Same error
+    rules as call_deepseek. An empty reply cut off by max_tokens
+    (finish_reason "length", the budget spent on thinking) gets its own
+    message, so it is never mistaken for a model that had nothing to say.
+    调一次 chat completions，同时带回计量用量和结束原因。报错规则同
+    call_deepseek。回复为空且是被 max_tokens 截断的（预算花在思考上）
+    单独报一句，不会被当成「模型没话说」。
     """
     payload = {
         "model": model,
-        "messages": [
-            {"role": "system",
-             "content": "You are a trade assistant. Reply with JSON only."},
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": 0.2,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
     }
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
@@ -203,15 +212,44 @@ def call_deepseek(prompt, api_key, model=MODEL, timeout=DEFAULT_MODEL_TIMEOUT):
             % timeout)
     try:
         envelope = json.loads(raw)
-        content = envelope["choices"][0]["message"]["content"]
+        choice = envelope["choices"][0]
+        content = choice["message"]["content"]
     except (ValueError, KeyError, IndexError, TypeError):
         raise AgentError(
             "DeepSeek returned a response I cannot read "
             "(not valid chat-completions JSON). First 200 chars: %r"
             % raw[:200])
+    finish = choice.get("finish_reason") if isinstance(choice, dict) else None
+    usage = envelope.get("usage") if isinstance(envelope, dict) else None
     if not isinstance(content, str) or not content.strip():
+        if finish == "length":
+            raise AgentError(
+                "DeepSeek used the whole max_tokens budget (%s) before "
+                "writing a reply (it spends tokens thinking first). Raise "
+                "max_tokens and try again." % max_tokens)
         raise AgentError("DeepSeek returned an empty reply. Try again.")
-    return content
+    return {"content": content,
+            "usage": usage if isinstance(usage, dict) else None,
+            "finish_reason": finish}
+
+
+def call_deepseek(prompt, api_key, model=MODEL, timeout=DEFAULT_MODEL_TIMEOUT,
+                  max_tokens=DEFAULT_MAX_TOKENS):
+    # type: (str, str, str, int, int) -> str
+    """One chat-completions call, stdlib urllib only; returns the reply
+    text. Raises AgentError with a plain message on timeout, HTTP error,
+    an unusable response, or an empty reply.
+    调一次 chat completions，只用标准库 urllib，返回回复文本。超时、HTTP
+    报错、返回不可用、回复为空时都抛 AgentError，带一句说得清的话。
+    """
+    messages = [
+        {"role": "system",
+         "content": "You are a trade assistant. Reply with JSON only."},
+        {"role": "user", "content": prompt},
+    ]
+    return call_deepseek_full(messages, api_key, model=model,
+                              timeout=timeout,
+                              max_tokens=max_tokens)["content"]
 
 
 def _extract_json_object(text):

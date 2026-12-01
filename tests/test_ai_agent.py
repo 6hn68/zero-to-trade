@@ -258,7 +258,7 @@ class TestAgentRunWithFakeModel(unittest.TestCase):
     def test_model_timeout_is_a_clean_error_not_a_crash(self):
         def timeout_model(prompt):
             raise ai_agent.AgentError(
-                "DeepSeek request timed out after 30 seconds. Try again.")
+                "DeepSeek request timed out after 120 seconds. Try again.")
         code, _out, err = self._run(timeout_model)
         self.assertEqual(code, 1)
         self.assertIn("timed out", err)
@@ -494,19 +494,19 @@ class TestCallDeepseekUrlopen(unittest.TestCase):
     def test_wrapped_timeout_is_reported_as_timeout(self):
         # This is the timeout a real urlopen actually raises: the
         # socket TimeoutError wrapped in URLError. It must read as a
-        # timeout ("timed out after 30 seconds"), not as "cannot reach".
+        # timeout ("timed out after 120 seconds"), not as "cannot reach".
         # 真实超时的样子：socket 的 TimeoutError 被 urlopen 包进
         # URLError。必须报成"超时"，不能报成"连不上"。
         err = urllib.error.URLError(TimeoutError("timed out"))
         with self.assertRaises(ai_agent.AgentError) as ctx:
             self._call(side_effect=err)
-        self.assertIn("timed out after 30 seconds", str(ctx.exception))
+        self.assertIn("timed out after 120 seconds", str(ctx.exception))
         self.assertNotIn("cannot reach", str(ctx.exception))
 
     def test_bare_timeout_is_reported_as_timeout(self):
         with self.assertRaises(ai_agent.AgentError) as ctx:
             self._call(side_effect=TimeoutError("timed out"))
-        self.assertIn("timed out after 30 seconds", str(ctx.exception))
+        self.assertIn("timed out after 120 seconds", str(ctx.exception))
 
     def test_non_json_body_fails_loudly(self):
         with self.assertRaises(ai_agent.AgentError) as ctx:
@@ -594,6 +594,54 @@ class TestAgentRunFailureHandling(unittest.TestCase):
         # 失败工具自己的报错原样回到 stderr。
         self.assertIn("does_not_exist.csv", err)
         self.assertTrue(err.strip())
+
+
+class TestCallDeepseekFull(unittest.TestCase):
+    """Thinking models spend max_tokens on reasoning first (2026-12-01).
+    推理模型先把 max_tokens 花在思考上（2026-12-01 实测）。"""
+
+    def _envelope(self, content, finish, usage=None):
+        env = {"choices": [{"index": 0, "finish_reason": finish,
+                            "message": {"role": "assistant",
+                                        "content": content}}]}
+        if usage is not None:
+            env["usage"] = usage
+        return json.dumps(env)
+
+    def test_max_tokens_is_sent(self):
+        seen = {}
+
+        def fake_open(request, timeout=None):
+            seen["body"] = json.loads(request.data.decode("utf-8"))
+            return _FakeResponse(self._envelope("ok", "stop"))
+
+        with mock.patch.object(ai_agent.urllib.request, "urlopen",
+                               side_effect=fake_open):
+            ai_agent.call_deepseek("hi", "test-key")
+        self.assertEqual(seen["body"]["max_tokens"],
+                         ai_agent.DEFAULT_MAX_TOKENS)
+        self.assertGreaterEqual(ai_agent.DEFAULT_MAX_TOKENS, 4000)
+
+    def test_empty_reply_cut_by_length_says_so(self):
+        with mock.patch.object(
+                ai_agent.urllib.request, "urlopen",
+                return_value=_FakeResponse(self._envelope("", "length"))):
+            with self.assertRaises(ai_agent.AgentError) as ctx:
+                ai_agent.call_deepseek("hi", "test-key", max_tokens=300)
+        self.assertIn("max_tokens", str(ctx.exception))
+        self.assertIn("300", str(ctx.exception))
+
+    def test_full_returns_usage_and_finish(self):
+        usage = {"prompt_tokens": 3, "completion_tokens": 9}
+        with mock.patch.object(
+                ai_agent.urllib.request, "urlopen",
+                return_value=_FakeResponse(
+                    self._envelope("ok", "stop", usage))):
+            got = ai_agent.call_deepseek_full(
+                [{"role": "user", "content": "hi"}], "test-key")
+        self.assertEqual(got["content"], "ok")
+        self.assertEqual(got["usage"], usage)
+        self.assertEqual(got["finish_reason"], "stop")
 
 
 if __name__ == "__main__":
