@@ -641,6 +641,6 @@ The specs, quantities, terms and amounts on a PI ride all the way onto the bill 
 
 ## 8. Next stage
 
-The quotation is out, and the back-and-forth begins. Next is **order delivery**: turning the verbal agreement into a formal contract, and moving the money and the goods safely through the whole process — see [`07-order-delivery.md`](07-order-delivery_en.md) (PI, contracts, payment, documents, logistics).
+The quotation is out, and the back-and-forth begins. Next is **order delivery**: turning the verbal agreement into a formal contract, and moving the money and the goods safely through the whole process — see [`07-order-delivery_en.md`](07-order-delivery_en.md) (PI, contracts, payment, documents, logistics).
 
 Looking back: the requirement confirmation and terms confirmation before quoting are in [`05-negotiation_en.md`](05-negotiation_en.md); the full end-to-end script walkthrough for one deal is in [`deal-walkthrough.md`](deal-walkthrough.md).

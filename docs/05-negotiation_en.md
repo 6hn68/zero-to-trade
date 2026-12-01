@@ -31,10 +31,12 @@ Memorize one rule: quoting always comes after this step, never as the answer to 
 Do not open by asking about requirements. In the first round, confirm three things — they can sit naturally inside the greeting:
 - "Before we go further, could you tell me your role in the company — are you handling purchasing, or is there a colleague I should include?"
 - "Are you the importer of record, or do you buy through a trading company?"
+- "Besides you, who else needs to sign off on the final decision — is the final call yours, or does someone else have to approve it?"
 
-Why these two questions matter:
+Why these three questions matter:
 - Confirm whether the person you are talking to can make the decision; if not, find the person who can
 - Many markets have a two-layer structure (importer + second-tier wholesaler); only once you know it do you know who the quote goes to and who their downstream is
+- Find out who else must approve the final decision, so the quote reaches the person who can sign it instead of stalling with someone who cannot close
 
 **Step 2: Ask about specs (multiple choice, not open questions)**
 
@@ -145,7 +147,7 @@ Three verbal disciplines for the floor price (the script only guards the numbers
 - Never say "this is already our lowest price". What that sentence really says is "a little more pressure would work", and you have blocked your own way back.
 - When pushed into a corner, steer the topic to **configuration**, not price: "To go lower I'd have to change the scope — different ply rating, simpler packaging." You can negotiate a lower spec; you do not negotiate past the floor.
 
-> Wording-conflict note: the ladder table in [06-quote_en.md](06-quote_en.md) uses a different set of percentages (L1 −2% running down to L4 −8%). By the script wording above, −8% is already below the floor (quotation × 94%). Where the two disagree, go by the result of running the script yourself (`--margin`, `--contingency`, `--validity` can all be changed), and state in the handover notes which tier you are on.
+> Wording check: the ladder table in [06-quote_en.md](06-quote_en.md) matches the table above (L1 −2.5% / L2 −4.0% / L3 −5.0% / L4 no further price cut, floor −6%), and it also matches `MAX_CONCESSION_PCT = 6.0` in `scripts/quote_engine.py` — the three agree, there is no conflict. If you changed the script parameters (`--margin`, `--contingency`, `--validity`), go by the result of running the script yourself, and state in the handover notes which tier you are on.
 
 **Step 10: How to break three kinds of deadlock**
 
@@ -194,7 +196,7 @@ In one sentence: every sentence must serve the close. Twenty sentences about the
 
 The hard standards for "this stage is done well":
 
-- The other side's role in the purchasing decision is confirmed, as is who the Importer of Record is (whether through a trading company).
+- The other side's role in the purchasing decision is confirmed, as is who gives the final sign-off and who the Importer of Record is (whether through a trading company).
 - **The three-piece set is complete**: specs specific (size / pattern / ply / load index) + quantity split by size + destination port and trade terms clear.
 - The 40HQ loading plan works on both volume and weight, and the numbers have been checked against the forwarder.
 - The requirement confirmation sheet has been sent and confirmed / corrected by the other side, with **no early quotation and no cost structure revealed throughout**.
@@ -301,7 +303,7 @@ Note in Chinese (translated): the heart of this prompt is rules 1 and 3 — anyt
 
 ## 5. Checklist
 
-- [ ] First round has confirmed the other side's role in the purchasing decision, and whether anyone else needs to be copied in
+- [ ] First round has confirmed the other side's role in the purchasing decision, who gives the final sign-off, and whether anyone else needs to be copied in
 - [ ] It is clear who the Importer of Record is, and whether a trading company is involved
 - [ ] Specs are specific down to size, pattern, ply and load index — not "all sizes"
 - [ ] The 40HQ loading plan is confirmed workable on both volume and weight, with the numbers checked against the forwarder
@@ -350,7 +352,7 @@ Note in Chinese (translated): the heart of this prompt is rules 1 and 3 — anyt
 **Trap 6: Promising everything to close faster**
 - What it looks like: they want a 45-day lead time, no talk of 100% prepayment, free samples — all three agreed on the spot, and after signing you find it cannot be done.
 - Why: in a hurry for this order, conceding things that should not be conceded.
-- What to do instead: in the qualifying stage, do not commit to lead times or payment terms; only confirm requirements. Lead time, payment and compensation are matters for [06-quote_en.md](06-quote_en.md) and [07-order-delivery.md](07-order-delivery_en.md). A concession must only happen after something has been traded for it.
+- What to do instead: in the qualifying stage, do not commit to lead times or payment terms; only confirm requirements. Lead time, payment and compensation are matters for [06-quote_en.md](06-quote_en.md) and [07-order-delivery_en.md](07-order-delivery_en.md). A concession must only happen after something has been traded for it.
 
 **Trap 7: blurting out a number every time you are asked**
 - What it looks like: the customer asks "What is the MOQ", "Are samples free", "How long to deliver", and you answer every one seriously — then find your own statements do not line up: samples promised free, then freight said to be collect in the next email.

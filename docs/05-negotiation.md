@@ -29,10 +29,12 @@
 不要一上来问需求。第一轮先确认三件事，可以很自然地夹在问候里：
 - 「Before we go further, could you tell me your role in the company — are you handling purchasing, or is there a colleague I should include?」
 - 「Are you the importer of record, or do you buy through a trading company?」
+- 「Besides you, who else needs to sign off on the final decision — is the final call yours, or does someone else have to approve it?」
 
-这两问的价值：
+这三问的价值：
 - 确认你对话的人能不能拍板，不能就找到能拍板的人
 - 很多市场是两层结构（进口商 + 二级批发），问清你才知道报价要报给谁、他的下游是谁
+- 问清最终拍板人是谁，谈判才不会白谈——报价要送到能签字的人手里，只跟经手人谈，谈妥了也可能被一句「老板不同意」打回原形
 
 **第 2 步：问规格（用选择题，不用开放题）**
 
@@ -143,7 +145,7 @@ python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 - 永远不说「这已经是我们的最低价」。这句话的潜台词是「再压一点也能做」，而且你自己把后路堵死了。
 - 被逼到墙角时把话题转到**配置**而不是价格："To go lower I'd have to change the scope — different ply rating, simpler packaging." 降配可以谈，降价到底就不谈。
 
-> 口径冲突提示：[06-quote.md](06-quote.md) 的阶梯表是另一套百分比（L1 -2% 一路列到 L4 -8%）。按上面脚本口径，-8% 已经跌破底价（报价 ×94%）。两者不一致时，以你自己跑脚本的结果为准（`--margin`、`--contingency`、`--validity` 都能改），并在交接备注里写明你走的是哪一档。
+> 口径核对：[06-quote.md](06-quote.md) 的阶梯表与上面这张表一致（L1 −2.5% / L2 −4.0% / L3 −5.0% / L4 不再降价格，底线 −6%），也与 `scripts/quote_engine.py` 的 `MAX_CONCESSION_PCT = 6.0` 对得上——三方没有冲突。如果你改了脚本参数（`--margin`、`--contingency`、`--validity`），就以你自己跑脚本的结果为准，并在交接备注里写明你走的是哪一档。
 
 **第 10 步：三类僵局的破解动作**
 
@@ -192,7 +194,7 @@ python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 
 本环节「做好了」的硬标准：
 
-- 已确认对方在采购决策中的角色，以及谁是 Importer of Record（是否经贸易公司）。
+- 已确认对方在采购决策中的角色、最终拍板人是谁，以及谁是 Importer of Record（是否经贸易公司）。
 - **三件套齐**：规格具体（尺寸/花纹/层级/载重指数）+ 数量拆到型号 + 目的港与贸易条款明确。
 - 40HQ 装柜方案在体积与重量上说得通，数字已与货代核对。
 - 需求确认单已发出并获对方确认/修正，**全程未提前报价、未透露成本结构**。
@@ -299,7 +301,7 @@ RULES:
 
 ## 五、检查清单
 
-- [ ] 第一轮已确认对方在采购决策中的角色，以及是否需要加抄其他人
+- [ ] 第一轮已确认对方在采购决策中的角色、最终拍板人是谁，以及是否需要加抄其他人
 - [ ] 已明确谁是进口记录方（Importer of Record），是否经过贸易公司
 - [ ] 规格已具体到尺寸、花纹、层级、载重指数，不是「各种型号都要」
 - [ ] 已确认 40HQ 装柜方案在体积和重量上都说得通，数字已与货代核对

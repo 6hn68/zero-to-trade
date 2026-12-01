@@ -1,0 +1,29 @@
+# 本文件全部为虚构示例数据（仅用于教学演示）。公司名带「」前缀、邮箱统一用 IANA 保留域 sample.example、电话统一用占位符 +000 00 000 0000，均不对应任何真实企业 / 联系人 / 号码。请勿据此联系。
+# 用法：python3 scripts/learn_weights.py examples/learn_weights_example.csv
+# 列：跟 examples/leads_example.csv 同样的 9 列，再加一列 deal（1 = 成交、0 = 未成交）。
+# 分布是故意做出来的：转介绍、邮箱+电话、带 RFQ/量级/决策人信号、成立 10 年以上的，大多成交了；只靠搜索找来、只有一个联系方式、没什么采购信号的，大多没成——所以学出来的权重应该是转介绍往上、搜索往下。
+company,country,product,source,email,phone,years,contact,note,deal
+【示例】海湾轮胎贸易,Saudi Arabia,"TBR 12.00R20, PCR tubes",referral,demo01@sample.example,+000 00 000 0000 WA,18,purchasing manager,"Annual RFQ for truck tyres, looking for supplier, 40HQ container regular",1
+【示例】迪拜轮毂行,UAE,"PCR 195/65R15, alloy rims",referral,demo02@sample.example,+000 00 000 0000,15,buyer,"Request for quote, 20GP trial order, repeat buyer",1
+【示例】利雅得汽配,Saudi Arabia,"TBR 315/80R22.5",referral,demo03@sample.example,+000 00 000 0000,12,procurement,"RFQ for 40HQ container, tender, 3 years contract",1
+【示例】尼罗河商贸,Egypt,"PCR tubes, motorcycle tyres",trade_show,demo04@sample.example,+000 00 000 0000,9,buyer,"Met at trade show, enquiry for 20GP mixed container",1
+【示例】半岛汽车,Saudi Arabia,"PCR, alloy wheels",trade_show,demo05@sample.example,+000 00 000 0000,7,sourcing manager,"Asked for quotation, truck tyres, 10 tons monthly",1
+【示例】阿曼蓝海,Oman,"TBR 12.00R20",customs,demo06@sample.example,+000 00 000 0000,20,purchasing manager,"Tender invitation, 40HQ container regular, sourcing new supplier",1
+【示例】黎凡特供配,Lebanon,"PCR tubes",customs,demo07@sample.example,+000 00 000 0000,11,,"RFQ for tubes, 20GP container, importer record 6 shipments a year",1
+【示例】三角洲轮胎,Saudi Arabia,"TBR, PCR, OTR",referral,demo08@sample.example,,6,,"RFQ for truck tyres, strategic supplier tender",1
+【示例】红海汽配行,Egypt,"TBR 12.00R20",referral,demo09@sample.example,+000 00 000 0000 WA,25,purchasing manager,"Annual RFQ, 40HQ container, looking for supplier",1
+【示例】约旦河商贸,Jordan,"PCR tubes",trade_show,demo10@sample.example,+000 00 000 0000,4,buyer,"Enquiry for tyres, 20GP trial order",1
+【示例】波斯湾轮胎,UAE,"TBR 315/80R22.5",linkedin,demo11@sample.example,+000 00 000 0000,8,buyer,"Request for quote, truck tyres, container order",1
+【示例】安纳托利亚汽配,Turkey,"PCR tubes",customs,,+000 00 000 0000,14,,"Tender for tubes, 10 tons, importer record",1
+【示例】撒哈拉零件店,Nigeria,"spare parts",search,demo12@sample.example,,2,,"Asked about price, no quantity confirmed",0
+【示例】几内亚湾贸易,Ghana,"lubricants",search,,+000 00 000 0000,3,,"Sent catalogue, no reply",0
+【示例】东非商贸行,Kenya,"batteries",search,demo13@sample.example,,1,,"One email asking for price list, never replied",0
+【示例】大西洋汽配,UAE,"accessories",linkedin,demo14@sample.example,,2,,"LinkedIn message, interested but timing unclear",0
+【示例】乍得湖贸易,Chad,"brake pads",linkedin,,+000 00 000 0000,4,,"Asked for catalogue, no order",0
+【示例】尼罗河零件,Nigeria,"filters",search,demo15@sample.example,+000 00 000 0000,5,,"Sent quotation, no reply after two followups",0
+【示例】红海小店,Egypt,"spare parts",trade_show,demo16@sample.example,,3,,"Met at trade show, retail shop, no import record",0
+【示例】西非汽配行,Senegal,"lubricants",search,demo17@sample.example,+000 00 000 0000 WA,6,,"Asked 20GP price once, never confirmed quantity",0
+【示例】阿特拉斯商贸,Morocco,"accessories",customs,demo18@sample.example,,2,,"Customs record found, but no reply to quotation",0
+【示例】维多利亚贸易,Uganda,"batteries",search,,+000 00 000 0000,1,,"Cold call, no demand confirmed",0
+【示例】地中海汽配,Tunisia,"brake pads",linkedin,demo19@sample.example,+000 00 000 0000,3,,"LinkedIn message, asked for price list only",0
+【示例】波斯湾小店,UAE,"filters",referral,demo20@sample.example,,2,,"Referred by a friend, but never replied",0

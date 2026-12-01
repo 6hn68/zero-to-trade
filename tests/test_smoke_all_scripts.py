@@ -1,5 +1,5 @@
 """Smoke test: every script must run its smallest example and exit 0.
-冒烟测试：十五个脚本，每个至少能跑一次最小示例并成功退出。
+冒烟测试：十九个脚本，每个至少能跑一次最小示例并成功退出。
 
 Why this file exists / 为什么要有这个文件：
   Dedicated tests cover the tricky logic, but nothing used to check the
@@ -41,15 +41,21 @@ SCRIPTS = REPO_ROOT / "scripts"
 # The smallest working example per script, taken from each script's --help.
 # 每个脚本的最小可跑例子，取自各脚本自己的 --help。
 EXAMPLES = {
+    "ai_agent": ["--goal", "Score today's leads"],
+    "ai_guardrails": ["--json",
+                      '{"type": "quote", "price": 33.17, '
+                      '"floor_price": 31.18}'],
     "anchor_price": ["--comp-low", "30", "--comp-high", "40", "--cost", "28"],
     "check_private_data": [],
     "daily_video_list": [],
+    "dedupe_leads": ["examples/dedupe_example.csv"],
     "due_diligence": ["--company", "【示例】海湾轮胎贸易"],
     "fast_path": ["--day", "1"],  # --state is added per-run, see below
     "followup_plan": ["--tier", "T0", "--start", "2026-10-08"],
     "fulfillment_checklist": ["--demo"],  # --state is added per-run, see below
     "landed_cost": ["--fob", "28"],
     "lead_score": ["examples/leads_example.csv"],
+    "learn_weights": ["examples/learn_weights_example.csv"],
     "market_rules": ["--country", "Turkey"],
     "nudge": ["--day", "D3", "--scenario", "quoted"],
     "outreach_gen": ["examples/leads_example.csv", "--tier", "T0", "--lang", "en"],
@@ -146,6 +152,16 @@ class TestSmokeAllScripts(unittest.TestCase):
 
     def test_lead_score_minimal_example(self):
         proc = _run("lead_score", EXAMPLES["lead_score"])
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertTrue(proc.stdout.strip())
+
+    def test_learn_weights_minimal_example(self):
+        proc = _run("learn_weights", EXAMPLES["learn_weights"])
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("建议权重 JSON", proc.stdout)
+
+    def test_dedupe_leads_minimal_example(self):
+        proc = _run("dedupe_leads", EXAMPLES["dedupe_leads"])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertTrue(proc.stdout.strip())
 

@@ -72,6 +72,8 @@ private/
 examples/*
 !examples/leads_example.csv
 !examples/leads_example_lighting.csv
+!examples/learn_weights_example.csv
+!examples/dedupe_example.csv
 !examples/README.md
 
 # ---- 这一段是整个文件里最重要的，别删 ----

@@ -16,6 +16,10 @@
 - `fast_path.py`：七天快路径互动版：每天 `--day N` 看任务，干完 `--done N` 打卡。
 - `daily_video_list.py`：每日 5 条视频清单：上午 3 条 + 下午 2 条，每条带规格、市场、一句话卖点和 3 项拍摄检查项。用法：`python3 scripts/daily_video_list.py`
 - `fulfillment_checklist.py`：订单交付核对清单：PI → 定金 → 生产 → 验货 → 尾款 → 订舱 → 报关 → 提单 → 清关单据 → 售后复购十步，定金/放单/出运三道钱的关口硬拦。用法：`python3 scripts/fulfillment_checklist.py --demo`
+- `ai_agent.py`：AI 层：模型出计划、调脚本、记客户进展；默认关闭，`--ai` 才开，密钥走环境变量 `ZERO_TO_TRADE_DEEPSEEK_API_KEY`。用法：`python3 scripts/ai_agent.py --goal "Score today's leads"`
+- `ai_guardrails.py`：护栏：AI 的建议先过规则引擎复核，违反硬规则当场拦下并说明原因。用法：`python3 scripts/ai_guardrails.py --json '{"type": "quote", "price": 33.17, "floor_price": 31.18}'`
+- `learn_weights.py`：权重学习：拿历史成交数据学打分权重，只给建议、不改现有打分。用法：`python3 scripts/learn_weights.py examples/learn_weights_example.csv`
+- `dedupe_leads.py`：名单查重：同一家公司不同写法合并成一条，宁可漏合、不错合。用法：`python3 scripts/dedupe_leads.py examples/dedupe_example.csv`
 - `check_private_data.py`：提交前自查：扫真实客户数据，抓到就挡住。
 
 日志：`lead_score.py` / `outreach_gen.py` / `followup_plan.py` 每次运行都会在项目根目录 `logs/` 下追加一条记录（`lead_score.log` / `outreach_gen.log` / `followup_plan.log`），含运行时间、参数和结果摘要，屏幕输出不变。`logs/` 已加入 `.gitignore`，不进版本库，里面可能含客户名，只留在本地。

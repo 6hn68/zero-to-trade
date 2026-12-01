@@ -88,7 +88,7 @@ Check in this order. The first three decide "is it a real company and a real buy
 
 | # | Dimension | Where to check (public sources) | What counts as a red flag |
 |---|---|---|---|
-| 1 | **Identity and track record**: does the company really exist? Does the registered name match the name it uses? | Public search of the target country's official business registry (e.g. UK Companies House, the Hong Kong Companies Registry search portal, the target country's industry/commerce authority public portal); the About / Imprint / footer company information on the official site; search the company's full name | No registered entity can be found at all; the registered name does not match the name it uses, with no explanation; founded less than a year ago but claims "decades of history" |
+| 1 | **Identity and track record**: does the company really exist? Does the registered name match the name it uses? | Public search of the target country's official business registry (e.g. UK Companies House, the Hong Kong Companies Registry e-Services Portal (ICRIS), the target country's industry/commerce authority public portal); the About / Imprint / footer company information on the official site; search the company's full name | No registered entity can be found at all; the registered name does not match the name it uses, with no explanation; founded less than a year ago but claims "decades of history" |
 | 2 | **Size and scale**: how many people, how many locations, how big is the operation? | About / store map / product catalog on the official site; the employee-count range shown on the LinkedIn company page; trade fair exhibitor directories; industry association membership directories | The official site claims "200+ outlets" but LinkedIn shows single-digit headcount; the store map is all blank or placeholder; the size figures come from the official site alone, with nowhere to cross-check |
 | 3 | **Channel role**: importer / tier-1 wholesaler / tier-2 wholesaler / retailer / fleet buying for its own use? | The company's own description using distributor / wholesale / dealer / import and similar words; the number of brands in the product catalog (many brands = distributor, a single own brand = a peer); industry association membership directories | Calls itself a distributor but shows no evidence of any downstream channel; is itself a peer brand manufacturer (price-fishing risk — do not give a quotation sheet); the role does not match your price band (pitching fleet prices to an importer is a wasted conversation) |
 | 4 | **Import footprint**: is it really importing? Does the product category match yours? | UN Comtrade (comtradeplus.un.org); official statistics / customs public searches of each country; the public search functions of licensed commercial data platforms; public tender announcements on the target country's government procurement portals | Zero import records; the imported categories have nothing to do with your product; only a stray order or two over several years (a record exists but no scale); only exports, no imports |
@@ -566,7 +566,7 @@ Customer due diligence report: [Example] Gulf Tire Trading
 [Lead table note column (one quotable piece of evidence)]
   Est. 18 years; import record found on public customs data; product category matches; contact: purchasing manager; importer/distributor
 
-Criteria: L1 four questions / L2 six dimensions / L3 A-only, see docs/03-due-diligence.md.
+Criteria: L1 four questions / L2 six dimensions / L3 A-only, see docs/03-due-diligence_en.md.
 ```
 
 Grade B:
@@ -616,7 +616,7 @@ Customer due diligence report: [Example] Peninsula Motors
 [Lead table note column (one quotable piece of evidence)]
   Est. 4 years; contact: sourcing manager; importer/distributor
 
-Criteria: L1 four questions / L2 six dimensions / L3 A-only, see docs/03-due-diligence.md.
+Criteria: L1 four questions / L2 six dimensions / L3 A-only, see docs/03-due-diligence_en.md.
 ```
 
 Grade C:
@@ -673,7 +673,7 @@ Customer due diligence report: [Example] Levant Supply
   - Category match: need to confirm the imported category matches your product
   - Specific buyer: need to find a purchasing / owner-level contact
 
-Criteria: L1 four questions / L2 six dimensions / L3 A-only, see docs/03-due-diligence.md.
+Criteria: L1 four questions / L2 six dimensions / L3 A-only, see docs/03-due-diligence_en.md.
 ```
 
 ### Three things to look for when reading the report

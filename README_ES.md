@@ -2,11 +2,11 @@
 
 [中文](README.md) · [English](README_EN.md) · **Español** · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-**Un flujo de trabajo abierto para sacar adelante tu primera exportación si empiezas de cero: 7 etapas, 15 scripts de Python sin dependencias y una demo que abre en el navegador. De elegir el mercado a cobrar el pedido.**
+**Un flujo de trabajo abierto para sacar adelante tu primera exportación si empiezas de cero: 7 etapas, 19 scripts de Python sin dependencias y una demo que abre en el navegador. De elegir el mercado a cobrar el pedido.**
 
 > La idea cabe en una línea: **la IA hace el trabajo pesado; tú decides.**
 
-> **Mandaste 200 correos en frío (*cold emails*) y recibiste 0 respuestas. El correo funcionó; el proceso, no.** Este repo ordena el trabajo en 7 etapas y 15 scripts. En cada etapa te dice qué sitio abrir, qué escribir y qué resultado cuenta como «aprobado».
+> **Mandaste 200 correos en frío (*cold emails*) y recibiste 0 respuestas. El correo funcionó; el proceso, no.** Este repo ordena el trabajo en 7 etapas y 19 scripts. En cada etapa te dice qué sitio abrir, qué escribir y qué resultado cuenta como «aprobado».
 
 Licencia MIT · V20 · autoría anónima: zero-to-trade
 
@@ -27,7 +27,7 @@ Un tutorial te dice «haz una investigación de antecedentes» y se va. Este rep
 | «Haz una investigación de antecedentes» | El filtro L1 revisa tres cosas: si la empresa tiene web, cuántos años lleva registrada y si sus redes siguen activas. Si una falla, el lead se descarta. |
 | «La calidad importa más que la cantidad» | Ordena 10 leads en T0/T1/T2/T3. Cada nivel trae su próxima acción y su propio límite de tiempo. |
 | «Haz seguimiento» | Días 0, 2 y 5: tres toques en 6 días. Cambias el enfoque cada vez. El día 5 hay dos opciones: cierre claro o descarte claro. Dejarlo flotando no cuenta como estrategia. |
-| «La IA está cambiando el comercio exterior» | Hay 15 scripts en Python puro, solo con la biblioteca estándar y sin dependencias. `python3 scripts/lead_score.py examples/leads_example.csv` devuelve los niveles en 30 segundos. |
+| «La IA está cambiando el comercio exterior» | Hay 19 scripts en Python puro, solo con la biblioteca estándar y sin dependencias. `python3 scripts/lead_score.py examples/leads_example.csv` devuelve los niveles en 30 segundos. |
 
 ---
 
@@ -51,7 +51,7 @@ Cada etapa tiene su archivo en `docs/` y sigue la misma estructura de seis parte
 
 **¿No tienes Python?** Abre el sitio: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Tiene cuatro herramientas que funcionan en el navegador —clasificación de leads, primer contacto, plan de seguimiento y cotización— con la interfaz en 12 idiomas. Pega un CSV y mira la clasificación T0-T3. No instalas nada y tu lista no sale del navegador.
 
-Hay 15 archivos de scripts: 14 de negocio y 1 de privacidad. Uno de negocio es el motor de cotización. No usan paquetes de terceros y funcionan con Python 3.10+.
+Hay 19 archivos de scripts: 18 de negocio y 1 de privacidad. Uno de negocio es el motor de cotización. No usan paquetes de terceros y funcionan con Python 3.10+.
 
 ```bash
 python3 scripts/lead_score.py examples/leads_example.csv
@@ -61,6 +61,8 @@ python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15
 ```
 
 Cabecera del CSV: `company,country,product,source,email,phone,years,contact,note`
+
+Los 19 scripts aceptan `--help`. `lead_score.py` también tiene `--format json` y los filtros `--country` / `--product`, por si quieres conectarlo a tu hoja de cálculo.
 
 ---
 
@@ -105,11 +107,17 @@ zero-to-trade/
 │   ├── market_rules.py    # Reglas de mercado: mercados objetivo, barreras de Turquía/Brasil, exclusiones México/EE. UU./UE
 │   ├── daily_video_list.py  # Lista diaria de 5 vídeos (3 por la mañana, 2 por la tarde) con controles de medida, mercado, argumento de venta y rodaje
 │   ├── fulfillment_checklist.py  # Lista de verificación de cumplimiento de pedidos: PI → anticipo → producción → inspección → saldo → reserva → aduana → B/L → documentos → posventa, con controles duros de dinero en anticipo/liberación/envío
-│   └── check_private_data.py  # Guarda de privacidad: verifica datos reales de clientes antes del commit
+│   ├── ai_agent.py            # Capa de IA: el modelo planifica, llama a los scripts y recuerda a cada cliente (desactivada por defecto; --ai la activa)
+│   ├── ai_guardrails.py       # Barrera de seguridad: las sugerencias de la IA pasan por el motor de reglas; las violaciones de reglas duras se bloquean con un motivo
+│   ├── learn_weights.py       # Aprendizaje de pesos: aprende los pesos de puntuación de acuerdos pasados; solo sugiere
+│   ├── dedupe_leads.py        # Eliminación de duplicados: fusiona la misma empresa escrita de formas distintas en una sola
+│   ├── check_private_data.py  # Guarda de privacidad: verifica datos reales de clientes antes del commit
 ├── examples/
 │   ├── leads_example.csv  # Datos de ejemplo listos para ejecutar
+│   ├── learn_weights_example.csv  # Datos de ejemplo para aprender pesos (24 leads, 12 ganados / 12 perdidos)
+│   ├── dedupe_example.csv         # Datos de ejemplo para eliminar duplicados (20 filas, 4 grupos de la misma empresa escrita de formas distintas)
 │   └── trade_show_example.csv  # Expositores de ejemplo, uno por nivel de interés
-├── tests/                 # 680 pruebas con la biblioteca estándar
+├── tests/                 # 863 pruebas con la biblioteca estándar
 ├── prompts/
 │   └── AI_PROMPTS.md      # 40 prompts en inglés, por etapa y listos para pegar
 └── assets/                # Imágenes, capturas y diagramas
@@ -137,7 +145,7 @@ Los scripts ponen el estándar en código. Si clasificas por intuición, cada d�
 |---|---|---|
 | **V13** | ✅ Listo (2026-11-07) | Mensajes multilingües (`scripts/outreach_gen.py --lang es/pt/ar`: texto en español/portugués/árabe + original en inglés tras cada mensaje; plantillas en correspondencia uno a uno con las inglesas T0/T1/T2, un solo diccionario en el script) + nueva sección en `docs/04-outreach.md` (uso + 3 salidas reales pegadas tal cual) + `tests/` con 80 pruebas + 40 prompts sin cambios (28 básicos + 12 avanzados) + 7 scripts |
 | **V18** | ✅ Listo (2026-11-07) | Precio ancla de la competencia (`scripts/anchor_price.py`: rango de precios de la competencia (datos de aduanas) + tu coste → tres niveles CIF agresivo/medio/conservador, cada uno con margen, rentabilidad, equivalente FOB, recargo implícito y cuándo usarlo; lista de verificación de 5 puntos — coste, flete, tipo de cambio, condiciones de pago, vigencia — antes de cotizar, cualquier punto sin verificar se marca; aviso de precio por debajo del coste «por debajo del coste, no tomes el pedido, negocia volumen a cambio de precio primero»; sin mediana, se estima como (mínimo + máximo) / 2 y se marca como estimación; `--format json` / `--audience client`) + `docs/anchor-price.md` (uso + guía de anclaje + 2 salidas reales pegadas tal cual) + una línea en `docs/06-quote.md` (anclar antes de cotizar) + `tests/` con 187 pruebas + 40 prompts sin cambios (28 básicos + 12 avanzados) + 11 scripts |
-| **V20** | ✅ Actual (2026-11-14) | Fusión de incrementos locales + 10 rondas de endurecimiento: entradas CLI unificadas (errores en lenguaje claro, códigos de salida alineados) + pruebas reforzadas (modo de mensaje único, alias `--start-date`, registros de ejecución) + números de la documentación alineados + ejemplo fuera de neumáticos (8 leads de iluminación LED) + página de demostración sincronizada con V19 + errores claros para CSV defectuosos (columna ausente / archivo vacío / comillas sin cerrar ya no dan traceback) + prompts alineados (el comando de seguimiento P04-4 gana `--avoid-weekend`, la ventana P10-2 unificada en 48 horas) + registro de ejecución lanzado (`logs/trace-YYYY-MM-DD.jsonl`, una línea por ejecución de los tres scripts principales) + limpieza de código (funciones compartidas en un solo lugar, −151 líneas netas; dos fragmentos muertos eliminados) + `tests/` con 680 pruebas + 40 prompts sin cambios (28 básicos + 12 avanzados) + 15 scripts |
+| **V20** | ✅ Actual (2026-11-14) | Fusión de incrementos locales + 10 rondas de endurecimiento: entradas CLI unificadas (errores en lenguaje claro, códigos de salida alineados) + pruebas reforzadas (modo de mensaje único, alias `--start-date`, registros de ejecución) + números de la documentación alineados + ejemplo fuera de neumáticos (8 leads de iluminación LED) + página de demostración sincronizada con V19 + errores claros para CSV defectuosos (columna ausente / archivo vacío / comillas sin cerrar ya no dan traceback) + prompts alineados (el comando de seguimiento P04-4 gana `--avoid-weekend`, la ventana P10-2 unificada en 48 horas) + registro de ejecución lanzado (`logs/trace-YYYY-MM-DD.jsonl`, una línea por ejecución de los tres scripts principales) + limpieza de código (funciones compartidas en un solo lugar, −151 líneas netas; dos fragmentos muertos eliminados) + `tests/` con 863 pruebas + 40 prompts sin cambios (28 básicos + 12 avanzados) + 19 scripts |
 | **V19** | ✅ Listo (2026-11-07) | Ruta rápida interactiva de 7 días (`scripts/fast_path.py`: `--day N` muestra las tareas del día — nombre de la tarea + qué hay que producir + qué script o documento usar; `--done N` marca un día con marca de tiempo, guardado en el JSON de `--state`, repetir el registro avisa que ya está marcado y no se duplica; `--progress` resume hechos / pendientes / vencidos (vencido = fecha prevista anterior a hoy y sin marcar, fecha prevista = primer día de `--start` + (N-1) días; sin `--start` no se cuentan vencidos, y se dice claro; `--list` muestra los 7 días; tareas alineadas línea por línea con `docs/fast-path.md`, sin inventar otra lista; `--help` trae ejemplos reales, un día o fecha inválidos dan un error en lenguaje claro) + `docs/fast-path-interactive.md` (uso + formato del archivo de estado + regla de vencimiento + panorama de 7 días + 2 salidas reales pegadas tal cual) + una línea arriba en `docs/fast-path.md` (entrada interactiva) + una línea en `docs/00-getting-started.md` paso B5 (8 scripts restantes → 9) + `tests/` con 226 pruebas + 40 prompts sin cambios (28 básicos + 12 avanzados) + 12 scripts |
 | **V17** | ✅ Listo (2026-11-07) | READMEs completos en portugués y árabe (nuevos `README_PT.md` en portugués brasileño y `README_AR.md` en árabe con diseño RTL, ambos traducidos por completo y alineados con README_EN.md: mismas secciones, tablas, comandos, nombres de scripts, nombres de archivos, versión y números; todas las empresas, precios y contactos de ejemplo son ficticios, marcados con 【示例】 y dominio reservado sample.example) + `tests/` con 167 pruebas + 40 prompts sin cambios (28 básicos + 12 avanzados) + 10 scripts |
 | **V16** | ✅ Listo (2026-11-07) | Biblioteca de recordatorios (`scripts/nudge.py`: D3/D7/D14/D30 × cotizado/muestra enviada/precio en negociación, 12 mensajes en total, versión corta de WhatsApp + versión larga de correo, inglés primero con traducción al chino después de cada mensaje; tono en escalera — D3 recordatorio suave, D7 preguntar cómo va, D14 tres opciones para salir del paso (precio más bajo / otra medida / plazo de pago más largo), D30 último mensaje sin quemar puentes; el día 0 es el día en que se envió la cotización, la muestra o empezó la negociación del precio, un ancla distinta a la cadencia de primer contacto de followup_plan, un hilo sigue una sola línea; `--channel whatsapp/email/both` / `--format json` / `--out`) + `docs/nudge.md` (uso + cómo encaja con followup_plan + 2 salidas reales pegadas tal cual) + una línea en `docs/00-getting-started.md` (lista de scripts 6 → 7) + `tests/` con 152 pruebas + 40 prompts sin cambios (28 básicos + 12 avanzados) + 10 scripts |

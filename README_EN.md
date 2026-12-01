@@ -4,7 +4,7 @@
 
 ![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
-**Seven stages, from "which country do I even pick" to "the money arrived." Plus fifteen Python scripts that do the boring parts, and a website with four tools that run right in your browser. No experience assumed. That's the point.**
+**Seven stages, from "which country do I even pick" to "the money arrived." Plus nineteen Python scripts that do the boring parts, and a website with four tools that run right in your browser. No experience assumed. That's the point.**
 
 > You sent 200 cold emails and got zero replies. That's not your English. That's your order of operations.
 >
@@ -53,11 +53,11 @@ This repo does the opposite: **take one task and keep breaking it down until it'
 | "Do background research" | L1 screen, three checks: does the site exist, how long has the company been registered, are the social accounts alive. Fail any one and the lead is dead. |
 | "Quality matters more than quantity" | 10 leads get sorted into T0/T1/T2/T3, each tier with its own next move and its own time budget. |
 | "Follow up with them" | Day 0, day 2, day 5 — three touches, a different angle each time, and the day-5 note closes it; after that, stop. |
-| "AI is changing trade" | Fifteen stdlib-only Python scripts (fourteen business scripts, one of them a quoting engine, plus one privacy guard). `python3 scripts/lead_score.py examples/leads_example.csv` and you have the full tiering in about thirty seconds. |
+| "AI is changing trade" | Nineteen stdlib-only Python scripts (eighteen business scripts, one of them a quoting engine, plus one privacy guard). `python3 scripts/lead_score.py examples/leads_example.csv` and you have the full tiering in about thirty seconds. |
 
 Same information. Different **grain size**. That's the entire difference. Every claim in here has to survive one question: what do I open this afternoon, and what do I type?
 
-So no, this isn't motivation. It's a checklist and fifteen script files (fourteen business scripts + one privacy guard).
+So no, this isn't motivation. It's a checklist and nineteen script files (eighteen business scripts + one privacy guard).
 
 ---
 
@@ -85,7 +85,7 @@ Stage docs live in `docs/`, one file per stage, all following the same six-part 
 
 **Don't want to install Python?** Open the website: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Four browser tools — lead scoring, outreach, follow-up plan and quote — in 12 interface languages. Paste a CSV, get the T0-T3 tiering, then the first touch, the follow-up dates and the quote. Nothing to install, and nothing leaves your browser.
 
-Fifteen script files: fourteen business scripts, one of them the quoting engine, plus a privacy guard script (`check_private_data.py`, scans for real customer data before you commit). Standard library only. Python 3.10+.
+Nineteen script files: eighteen business scripts, one of them the quoting engine, plus a privacy guard script (`check_private_data.py`, scans for real customer data before you commit). Standard library only. Python 3.10+.
 
 ```bash
 # 1. Tier your leads. CSV in, T0-T3 out, each tier with its next move.
@@ -126,9 +126,19 @@ company,country,product,source,email,phone,years,contact,note
 
 Only `company` is required. Everything else can be blank, and blanks score at the floor. `source` moves the needle most: `referral` / `trade_show` / `customs` / `linkedin` / `search`.
 
-All fifteen scripts take `--help`. `lead_score.py` also has `--format json` and `--country` / `--product` filters, if you want to pipe it into a spreadsheet.
+All nineteen scripts take `--help`. `lead_score.py` also has `--format json` and `--country` / `--product` filters, if you want to pipe it into a spreadsheet.
 
 The scripts only decide what a machine can decide: is there an email, is there a website, does this clear the T0 bar. Whether a lead deserves your afternoon lives in the docs, and in your head.
+
+---
+
+## AI layer (optional, off by default)
+
+- `scripts/ai_agent.py`: an AI layer over the 15 original business scripts — the model plans, calls the scripts and remembers each client. Off by default: without `--ai` nothing goes online. With `--ai` it uses DeepSeek (`deepseek-flash`); the key comes only from the environment variable `ZERO_TO_TRADE_DEEPSEEK_API_KEY`, and no key lives in the repo. Usage and the tool table: [`docs/ai-agent.md`](docs/ai-agent.md).
+- `scripts/ai_guardrails.py`: guardrails. Every AI suggestion (quote, tier, follow-up date, accept or reject an order) passes the rules engine first; hard-rule violations (below the floor price, concession over −6%, writing to a T3 lead, scheduling production before the 30% deposit, excluded markets, and the rest) are blocked on the spot with a reason.
+- `scripts/learn_weights.py`: weight learning. Learns scoring weights from past deal data; suggests only, never changes the live weights.
+- `scripts/dedupe_leads.py`: lead dedup. Merges the same company written different ways into one record; prefers missing a merge to merging wrong.
+- Evaluation: `eval/eval_ai.py`, 12 fictional trade scenarios, reproducible with one command (`python3 eval/eval_ai.py --mock`). Mock baseline (2026-12-01): rules-only 12/12, AI+guardrails 12/12, guardrails blocked 10 errors in the mock replies. The live run against the real model has not happened yet — the DeepSeek account balance is empty (one call returns 402); after a top-up, run `python3 eval/eval_ai.py --live` for real scores. No live score is claimed here; see [`eval/EVAL_RESULTS.md`](eval/EVAL_RESULTS.md).
 
 ---
 
@@ -174,12 +184,18 @@ zero-to-trade/
 │   ├── market_rules.py    # Market rules: target markets, Turkey/Brazil barriers, Mexico/US/EU exclusions
 │   ├── daily_video_list.py  # Daily list of 5 videos (3 in the morning, 2 in the afternoon) with size, market, selling point and shot checks
 │   ├── fulfillment_checklist.py  # Order fulfillment checklist: PI → deposit → production → inspection → balance → booking → customs → B/L → clearance docs → after-sales, hard money gates on deposit/release/shipping
-│   └── check_private_data.py  # Privacy guard: scans for real customer data before commit
+│   ├── ai_agent.py            # AI layer: the model plans, calls scripts, remembers clients (off by default, --ai enables it)
+│   ├── ai_guardrails.py       # Guardrails: AI suggestions pass the rules engine; hard-rule violations blocked with a reason
+│   ├── learn_weights.py       # Weight learning: learns scoring weights from past deals; suggests only
+│   ├── dedupe_leads.py        # Lead dedup: merges the same company written different ways into one
+│   ├── check_private_data.py  # Privacy guard: scans for real customer data before commit
 ├── examples/
 │   ├── leads_example.csv  # Sample data, runnable as-is
 │   ├── leads_example_lighting.csv  # Non-tyre sample: 8 LED lighting leads
+│   ├── learn_weights_example.csv  # Weight-learning sample data (24 leads, 12 won / 12 lost)
+│   ├── dedupe_example.csv         # Dedup sample data (20 rows, 4 groups of the same company written differently)
 │   └── trade_show_example.csv  # Sample exhibitors, one per interest level
-├── tests/                 # 680 standard-library tests
+├── tests/                 # 863 standard-library tests
 ├── prompts/
 │   └── AI_PROMPTS.md      # 40 copy-paste prompts (28 core + 12 advanced), grouped by stage
 └── assets/                # Screenshots, diagrams
@@ -211,7 +227,7 @@ No pandas, no OpenAI SDK, on purpose. Environment setup is where beginners quit.
 |---|---|---|
 | **V13** | ✅ Landed (2026-11-07) | Multilingual outreach (`scripts/outreach_gen.py --lang es/pt/ar`: Spanish/Portuguese/Arabic copy + English original after every draft; templates mirror the English T0/T1/T2 one-to-one, single inline dict in the script) + `docs/04-outreach.md` new section (usage + 3 real outputs pasted verbatim) + `tests/` 80 stdlib tests + 40 prompts unchanged (28 core + 12 advanced) + 7 script files |
 | **V18** | ✅ Landed (2026-11-07) | Competitor anchor pricing (`scripts/anchor_price.py`: customs-data competitor price range + your own cost → aggressive/median/conservative CIF tiers, each with profit room, margin, FOB equivalent, implied markup and when to use it; a 5-item checklist — cost, freight, FX, payment terms, validity — before you quote, any unchecked item flagged; below-cost warning “below cost, don't take the order, negotiate volume for price first”; missing median estimated as (low + high) / 2 and marked as an estimate; `--format json` / `--audience client`) + `docs/anchor-price.md` (usage + anchor guide + 2 real outputs pasted verbatim) + one line in `docs/06-quote.md` (anchor before you quote) + `tests/` 187 stdlib tests + 40 prompts unchanged (28 core + 12 advanced) + 11 script files |
-| **V20** | ✅ Current (2026-11-14) | Local-increment merge + 10 hardening rounds: unified CLI entries (plain-language errors, aligned exit codes) + stronger tests (single-message mode, `--start-date` alias, run logs) + doc numbers aligned + non-tyre example (8 LED lighting leads) + demo page synced with V19 + friendly errors for bad CSVs (missing column / empty file / unclosed quote no longer traceback) + prompt alignment (P04-4 follow-up command gains `--avoid-weekend`, P10-2 window unified at 48 hours) + run tracing landed (`logs/trace-YYYY-MM-DD.jsonl`, one line per run of the three core scripts) + code cleanup (shared helpers kept in one place, net −151 lines; two dead helpers removed) + `tests/` 680 stdlib tests + 40 prompts unchanged (28 core + 12 advanced) + 15 script files |
+| **V20** | ✅ Current (2026-11-14) | Local-increment merge + 10 hardening rounds: unified CLI entries (plain-language errors, aligned exit codes) + stronger tests (single-message mode, `--start-date` alias, run logs) + doc numbers aligned + non-tyre example (8 LED lighting leads) + demo page synced with V19 + friendly errors for bad CSVs (missing column / empty file / unclosed quote no longer traceback) + prompt alignment (P04-4 follow-up command gains `--avoid-weekend`, P10-2 window unified at 48 hours) + run tracing landed (`logs/trace-YYYY-MM-DD.jsonl`, one line per run of the three core scripts) + code cleanup (shared helpers kept in one place, net −151 lines; two dead helpers removed) + `tests/` 863 stdlib tests + 40 prompts unchanged (28 core + 12 advanced) + 19 script files |
 | **V19** | ✅ Landed (2026-11-07) | Interactive 7-day fast path (`scripts/fast_path.py`: `--day N` shows the day's tasks — task name + what to produce + which script/doc to use; `--done N` checks a day off with a timestamp, written to the `--state` JSON file, a repeat check-in says already checked in and is not recorded twice; `--progress` totals done / remaining / overdue (overdue = planned date earlier than today and not checked off, planned date = `--start` day 1 + (N-1) days; no `--start` means no overdue count, stated plainly); `--list` shows all 7 days; tasks aligned line by line with `docs/fast-path.md`, no second list invented; `--help` carries real examples, a bad day or date gets a plain-language error) + `docs/fast-path-interactive.md` (usage + state-file format + overdue rule + 7-day overview + 2 real outputs pasted verbatim) + one line at the top of `docs/fast-path.md` (interactive entry) + one line in `docs/00-getting-started.md` step B5 (8 remaining scripts → 9) + `tests/` 226 stdlib tests + 40 prompts unchanged (28 core + 12 advanced) + 12 script files |
 | **V17** | ✅ Landed (2026-11-07) | Full Portuguese and Arabic READMEs (new `README_PT.md` in Brazilian Portuguese and `README_AR.md` in Arabic with RTL layout, both translated in full and aligned with README_EN.md: same sections, tables, commands, script names, file names, version and numbers; all sample companies/prices/contacts are fictional, marked 【示例】 with the sample.example reserved domain) + `tests/` 167 stdlib tests + 40 prompts unchanged (28 core + 12 advanced) + 10 script files |
 | **V16** | ✅ Landed (2026-11-07) | Nudge library (`scripts/nudge.py`: D3/D7/D14/D30 × quoted/sampled/negotiating, 12 drafts in total, short WhatsApp version + longer email version, English first with Chinese translation after every draft; tone ladder — D3 light reminder, D7 ask for progress, D14 three options to save face (lower price / different spec / longer payment terms), D30 final note that leaves the door open; Day 0 is the day the quote/sample/price talk went out, a different anchor from followup_plan's first-touch cadence, one thread follows one line only; `--channel whatsapp/email/both` / `--format json` / `--out`) + `docs/nudge.md` (usage + how it lines up with followup_plan + 2 real outputs pasted verbatim) + one line in `docs/00-getting-started.md` (script list 6 → 7) + `tests/` 152 stdlib tests + 40 prompts unchanged (28 core + 12 advanced) + 10 script files |
@@ -226,7 +242,7 @@ No pandas, no OpenAI SDK, on purpose. Environment setup is where beginners quit.
 | **Next version** | To be decided | Next direction to be decided (interactive 7-day fast path landed in V19) |
 | **Long term** | — | Industry packs (tyres, building materials, machinery, hardware); outreach copy in French/Russian (Spanish, Portuguese and Arabic landed in V13); public de-identified lead datasets; wiring the quoting engine to customs data for automatic competitor anchor pricing |
 
-V20 does not wait for the next version: the 10 hardening rounds are ready to use now (bad CSVs get plain-language errors instead of tracebacks, every run writes one trace line, shared helpers live in one place). No need to wait for the next version — the scripts are already in the repo, with 680 tests all green.
+V20 does not wait for the next version: the 10 hardening rounds are ready to use now (bad CSVs get plain-language errors instead of tracebacks, every run writes one trace line, shared helpers live in one place). No need to wait for the next version — the scripts are already in the repo, with 863 tests all green.
 
 ---
 
@@ -246,7 +262,7 @@ Code too, with one hard rule: **Python 3.10+, standard library only.** The reaso
 
 ## For developers: hackable, and it has no dependencies
 
-All fourteen business scripts (`lead_score` / `outreach_gen` / `followup_plan` / `quote_engine` / `due_diligence` / `tire_pack` / `landed_cost` / `trade_show` / `nudge` / `anchor_price` / `fast_path` / `market_rules` / `daily_video_list` / `fulfillment_checklist`, plus the privacy guard `check_private_data.py`) are standard library only. There is no `pip install`. Fork it, change it, drop it into your own stuff:
+All eighteen business scripts (`lead_score` / `outreach_gen` / `followup_plan` / `quote_engine` / `due_diligence` / `tire_pack` / `landed_cost` / `trade_show` / `nudge` / `anchor_price` / `fast_path` / `market_rules` / `daily_video_list` / `fulfillment_checklist` / `ai_agent` / `ai_guardrails` / `learn_weights` / `dedupe_leads`, plus the privacy guard `check_private_data.py`) are standard library only. There is no `pip install`. Fork it, change it, drop it into your own stuff:
 
 - Weights feel wrong? Four constants at the top of `lead_score.py` (`CONTACT_W / SOURCE_W / SIGNAL_W / MATURITY_W`). Still caps at 100.
 - Got your own customs data? Match the header (`company,country,product,source,email,phone,years,contact,note`) and feed it in.
