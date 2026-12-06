@@ -15,3 +15,7 @@ The seven stage docs, in deal order (English translations of the Chinese origina
 - [05 · Qualifying (Negotiation)](05-negotiation_en.md) — Get the three-piece set — specs, quantity, destination port — plus target price range, expected payment terms, and who they buy from now.
 - [06 · Quotation & Negotiation](06-quote_en.md) — Hand in a quotation, a concession ladder, and a few ready-made lines, so that not one concession is given away for nothing.
 - [07 · Order & Delivery](07-order-delivery_en.md) — Take the order safely to the finish line: sign the right contract, inspect the right goods, collect the right money, deliver the right documents.
+
+## 各国客户文化
+
+- [market-culture.md](market-culture.md) — 网站「各国客户文化」一段的逐条出处：海湾、尼日利亚、巴西、俄语区、印尼、土耳其，26 条公开来源。
