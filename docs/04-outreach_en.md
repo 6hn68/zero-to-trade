@@ -391,12 +391,16 @@ python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --avoid-weekend
 # Export into a table / CRM
 python3 scripts/followup_plan.py --tier T1 --start 2026-10-08 --csv my_leads.csv --format csv --out plan.csv
 python3 scripts/followup_plan.py --tier T2 --start 2026-10-08 --market gcc --avoid-weekend --format json --out plan.json
+
+# Gulf weekends per country: UAE Saturday + Sunday (Friday allowed, flagged as a half day); Saudi / Qatar Friday + Saturday
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --market uae --avoid-weekend
+python3 scripts/followup_plan.py --tier T0 --start 2026-10-08 --market saudi --avoid-weekend
 ```
 
 Three more built-in constraints in the script — better to follow them directly than to write them in the docs:
 - **Minimum gap**: at least `MIN_GAP_DAYS` natural days between two adjacent touches. Do not bombard them with one email a day.
 - **No mass-sending the same copy**: `ANTI_SPAM` states explicitly that "the same batch of leads must never receive the same copy in a mass send" — mass-sending identical copy gets judged as spam, and **once a domain is blacklisted it is not just this one customer who is affected, it is all your customers**.
-- **Time zones and holidays**: send at the other side's local 9–11 AM, not your 9 AM; for Gulf customers Friday is the main congregational prayer day and they basically do not read email, Saudi weekends are Friday + Saturday, the UAE has switched to Saturday + Sunday; Ramadan / Eid al-Fitr / Eid al-Adha, August European holidays, Christmas in December, Chinese New Year and National Day — replies drop sharply or stop entirely during those periods, so **do not schedule a "last" chase during them**. Check the actual calendar for the specific holidays of the year (the script does not go online; it only gives the reminder).
+- **Time zones and holidays**: send at the other side's local 9–11 AM, not your 9 AM; Gulf weekends differ by country: Saudi Arabia (`--market saudi`) and Qatar (`--market qatar`) are Friday + Saturday; the UAE (`--market uae`) has been Saturday + Sunday since 2022-01-01, with government working only Friday mornings; for Kuwait, Bahrain and Oman no reliable source was found, so they stay on the default `gcc` (Friday + Saturday) — go by the buyer's actual working days (sources: [market culture](market-culture.md)); Ramadan / Eid al-Fitr / Eid al-Adha, August European holidays, Christmas in December, Chinese New Year and National Day — replies drop sharply or stop entirely during those periods, so **do not schedule a "last" chase during them**. Check the actual calendar for the specific holidays of the year (the script does not go online; it only gives the reminder).
 
 Remember one thing: every follow-up must carry new information — never just "following up" or "Any update?". The value of a follow-up is in that one new thing. The script lists what each step "must carry" — fill it in as written.
 
@@ -549,7 +553,7 @@ Note in Chinese (translated): the most common accident when sending three channe
 - [ ] The follow-up plan is in the calendar, matching the script's 3-touch rhythm, with each follow-up pre-loaded with a "new information point" — not an empty chase
 - [ ] Before sending, confirmed: no typos in the email, no spam-trigger words, plain text, no attachment
 - [ ] Sending rhythm throttled (spread across time slots, increasing day by day) — not hundreds in one minute; hard bounces deleted from the list
-- [ ] Send times follow **the other side's local 9–11 AM**, not your 9 AM; for Gulf customers avoid Friday (main congregational prayer day); Saudi weekends are Friday + Saturday, UAE Saturday + Sunday (or use `--avoid-weekend` / `--market` and let the script defer them)
+- [ ] Send times follow **the other side's local 9–11 AM**, not your 9 AM; avoid Friday + Saturday for Saudi Arabia and Qatar, Saturday + Sunday for the UAE, and on a UAE Friday send only in their morning (or use `--market saudi/qatar/uae` with `--avoid-weekend` and let the script defer them)
 - [ ] This round does not fall in Ramadan, Eid al-Fitr, Eid al-Adha, August European holidays, Christmas in December, Chinese New Year or National Day — reply-dead periods; **do not make the "last" chase in such a period**
 - [ ] Every lead's response status is recorded, with channel + variant number + which touch, for the weekly review
 - [ ] Leads with three non-responses have gone through the Step 8 sequence (check deliverability → change person → change channel → change angle → downgrade) — not hammered further

@@ -28,8 +28,11 @@
     继续发只会拉低域名信誉，而且对方已经用行为告诉你答案了。
 
 时间与地区（不联网，只给提示，具体节假日请自行核对当年日历）:
-    · 海湾客户周五是主麻日（午间礼拜），当天基本不看邮件；沙特周末周五+周六，
-      阿联酋已改为周六+周日。默认按 gcc 规则标注，可用 --market generic 切换。
+    · 海湾周末按国家分（出处见 docs/market-culture.md）：
+      沙特 --market saudi、卡塔尔 --market qatar：周五+周六；
+      阿联酋 --market uae：周六+周日（2022-01-01 起），周五政府只上午班、可排但注明半天；
+      科威特、巴林、阿曼没找到可靠出处，仍按默认 gcc（周五+周六）标注，以对方实际工作日为准。
+      默认 --market gcc；欧洲/拉美/非洲等用 --market generic。
     · 斋月/开斋节/宰牲节/当地国庆、8 月欧洲假期、12 月圣诞、中国春节与国庆：
       回复率骤降或停摆，节奏放宽或整体推后，不要在那时做「最后一次」催单。
     · 发信时间按对方当地时间上午 9-11 点，不是你的上午 9 点。
@@ -194,6 +197,32 @@ MARKETS = {
         "weekend_note": "周五（主麻日）+ 周六",
         "tz_note": "UTC+3~+4，比北京时间晚 4-5 小时：对方上午 9 点 ≈ 北京 13-14 点",
     },
+    # Per-country Gulf markets (sources: docs/market-culture.md S2/S3/S4/S5/S8).
+    # 按国家分的海湾市场（出处见 docs/market-culture.md S2/S3/S4/S5/S8）。
+    # Kuwait / Bahrain / Oman: no reliable source found, so they stay on "gcc".
+    # 科威特 / 巴林 / 阿曼没找到可靠出处，保持用 "gcc"（周五+周六），不单列。
+    "uae": {
+        "label": "阿联酋（2022-01-01 起政府周六+周日休、周五只上午班；私企一般周一到周五，以对方为准）",
+        "weekend": (5, 6),
+        "weekend_note": "周六 + 周日",
+        "half_days": (4,),
+        "half_day_note": "逢周五：阿联酋政府只上半天（上午）、私企以对方为准，尽量对方上午发",
+        "tz_note": "UTC+4，比北京时间晚 4 小时：对方上午 9 点 ≈ 北京 13 点",
+        "holiday_advisory_first": "阿联酋周末是周六+周日；周五政府只上午班、午间有主麻礼拜，"
+                                  "周五要发就赶对方上午，触达优先排在周一至周四。",
+    },
+    "saudi": {
+        "label": "沙特（政府和金融机构周五+周六休；私企劳动法只规定每周休 1 天、默认周五）",
+        "weekend": (4, 5),
+        "weekend_note": "周五（主麻日）+ 周六",
+        "tz_note": "UTC+3，比北京时间晚 5 小时：对方上午 9 点 ≈ 北京 14 点",
+    },
+    "qatar": {
+        "label": "卡塔尔（公私部门周日到周四上班，周五+周六休）",
+        "weekend": (4, 5),
+        "weekend_note": "周五（主麻日）+ 周六",
+        "tz_note": "UTC+3，比北京时间晚 5 小时：对方上午 9 点 ≈ 北京 14 点",
+    },
     "generic": {
         "label": "通用（欧洲 / 拉美 / 非洲等，周末按周六周日）",
         "weekend": (5, 6),
@@ -211,6 +240,17 @@ HOLIDAY_ADVISORY = [
     "8 月欧洲休假、12 月中下旬圣诞、中国春节与国庆：同理，提前排完或整体推后。",
     "以上只作提示，本脚本不联网也不存节假日表，具体日期请自行核对当年日历。",
 ]
+
+
+def holiday_advisory(market="gcc"):
+    """Holiday hints for one market. Only markets that override the Friday
+    line (UAE) differ; every other market gets HOLIDAY_ADVISORY unchanged.
+    某个市场的节假日提示：只有改写了周五那条的市场（阿联酋）不同，其余原样。"""
+    mk = MARKETS.get(market, {})
+    first = mk.get("holiday_advisory_first")
+    if not first:
+        return list(HOLIDAY_ADVISORY)
+    return [first] + list(HOLIDAY_ADVISORY[1:])
 
 # 防骚扰：踩一次雷，赔掉的是你整个发信域名的信誉
 ANTI_SPAM = [
@@ -284,6 +324,9 @@ def build_plan(tier, start, company=None, market="gcc", avoid_weekend=False):
         elif date.weekday() in weekend:
             notes.append("逢%s，建议顺延（加 --avoid-weekend 自动排开）"
                          % mk["weekend_note"])
+        # 3) 半天工作日（阿联酋周五）：可以排，但注明半天
+        if date.weekday() in set(mk.get("half_days", ())):
+            notes.append(mk["half_day_note"])
 
         rows.append({
             "tier": tier,
@@ -710,7 +753,7 @@ def print_plan(tier, start, rows, companies, market="gcc", scope="(本级全部�
         print("本级公司清单: 未指定 --csv；加 --csv examples/leads_example.csv 可带上名单。")
     print("")
     print("节假日 / 季节提醒:")
-    for a in HOLIDAY_ADVISORY:
+    for a in holiday_advisory(market):
         print("  · %s" % a)
     print("")
     print("发之前先过这四关:")
@@ -950,7 +993,7 @@ def main():
             "stop_line": STOP_LINE,
             "companies": targets,
             "steps": all_rows,
-            "holiday_advisory": HOLIDAY_ADVISORY,
+            "holiday_advisory": holiday_advisory(args.market),
             "anti_spam": ANTI_SPAM,
             # 不含本机时间：同样的参数在任何机器上跑，输出完全一致
             "reproduce": ("python3 scripts/followup_plan.py --tier %s --start %s "
