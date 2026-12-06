@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   scripts:
-    name: 十五个脚本 / Python ${{ matrix.python-version }}
+    name: 十九个脚本 / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false  # 一个版本红了别掐掉其他版本，新人要看的是"到底哪个版本不行"
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: 十五个脚本能不能编译（别让新人第一步就崩）
+      - name: 十九个脚本能不能编译（别让新人第一步就崩）
         run: python -m py_compile scripts/*.py
 
       - name: 3.8 语法门禁：只拦语法层（match 这类）；PEP 585/604 由 tests/test_py38_compat.py 拦
@@ -55,7 +55,7 @@ jobs:
                        '3.8 的正确写法是 typing.Dict[str, int] / typing.Union / '
                        'typing.Optional（dict[str, int] 和 X | Y 在 3.8 上跑起来一样会炸）：\n  '
                        + '\n  '.join(bad))
-          print('  十五个脚本在 3.8 的语法下都能解析 ✓')
+          print('  十九个脚本在 3.8 的语法下都能解析 ✓')
           PY
 
       - name: 只许标准库：谁 import 了第三方包，这关就过不去
@@ -89,7 +89,7 @@ jobs:
           if bad:
               sys.exit('✗ 混进非标准库依赖了。"零安装"是这个项目的卖点，'
                        '加一个 requests 就全废了：\n  ' + '\n  '.join(bad))
-          print('  十五个脚本只 import 标准库和彼此 ✓')
+          print('  十九个脚本只 import 标准库和彼此 ✓')
           PY
 
       - name: 真客户数据自查脚本能不能跑（挡住 .gitignore 挡不住的那类漏网）
@@ -256,7 +256,7 @@ jobs:
           echo "=========================================================="
 
   tests:
-    name: 863 个测试 / Python ${{ matrix.python-version }}
+    name: 898 个测试 / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -272,7 +272,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: 全量测试（863 个，标准库 unittest）
+      - name: 全量测试（898 个，标准库 unittest）
         run: python -m unittest discover -s tests -v
 
   repo:
