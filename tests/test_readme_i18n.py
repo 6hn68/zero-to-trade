@@ -7,6 +7,7 @@ and prompt count, and that PT/AR carry the key chapters.
 """
 
 import os
+import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,11 +22,11 @@ FILES = {
 
 # (scripts, tests, prompts) wording each version must carry.
 EXPECTED_NUMBERS = {
-    "zh": ("19 \u4e2a\u811a\u672c\u6587\u4ef6", "884 \u4e2a\u6807\u51c6\u5e93\u6d4b\u8bd5", "\u63d0\u793a\u8bcd 40 \u6761"),
-    "en": ("19 script files", "884 stdlib tests", "40 prompts"),
-    "es": ("19 scripts", "884 pruebas", "40 prompts"),
-    "pt": ("19 arquivos de script", "884 testes", "40 prompts"),
-    "ar": ("19 \u0645\u0644\u0641\u0627\u062a", "884 \u0627\u062e\u062a\u0628\u0627\u0631", "40 \u0645\u0648\u062c\u0651\u0647"),
+    "zh": ("19 \u4e2a\u811a\u672c\u6587\u4ef6", "898 \u4e2a\u6807\u51c6\u5e93\u6d4b\u8bd5", "\u63d0\u793a\u8bcd 40 \u6761"),
+    "en": ("19 script files", "898 stdlib tests", "40 prompts"),
+    "es": ("19 scripts", "898 pruebas", "40 prompts"),
+    "pt": ("19 arquivos de script", "898 testes", "40 prompts"),
+    "ar": ("19 \u0645\u0644\u0641\u0627\u062a", "898 \u0627\u062e\u062a\u0628\u0627\u0631", "40 \u0645\u0648\u062c\u0651\u0647"),
 }
 
 CURRENT_MARKER = {
@@ -84,11 +85,11 @@ class TestReadmeI18n(unittest.TestCase):
                 "%s does not say 19 scripts" % lang,
             )
 
-    def test_test_count_884_in_all_five(self):
+    def test_test_count_898_in_all_five(self):
         for lang, name in FILES.items():
             self.assertIn(
                 EXPECTED_NUMBERS[lang][1], read(name),
-                "%s does not say 884 tests" % lang,
+                "%s does not say 898 tests" % lang,
             )
 
     def test_prompt_count_40_in_all_five(self):
@@ -149,3 +150,119 @@ class TestReadmeI18n(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- Route 02 (2026-12-06): AI section in the other 10 languages. ---
+
+AI_FILES = {
+    "es": "README_ES.md",
+    "pt": "README_PT.md",
+    "ar": "README_AR.md",
+    "de": "README_DE.md",
+    "fr": "README_FR.md",
+    "id": "README_ID.md",
+    "ja": "README_JA.md",
+    "ko": "README_KO.md",
+    "ru": "README_RU.md",
+    "tr": "README_TR.md",
+}
+
+AI_HEADINGS = {
+    "es": "## Capa de IA (opcional, desactivada por defecto)",
+    "pt": "## Camada de IA (opcional, desligada por padrão)",
+    "ar": "## طبقة الذكاء الاصطناعي (اختيارية، مغلقة افتراضيًا)",
+    "de": "## KI-Ebene (optional, standardmäßig deaktiviert)",
+    "fr": "## Couche IA (facultative, désactivée par défaut)",
+    "id": "## Lapisan AI (opsional, nonaktif secara default)",
+    "ja": "## AI 層（任意、既定では無効）",
+    "ko": "## AI 레이어 (선택 사항, 기본적으로 꺼짐)",
+    "ru": "## Слой ИИ (необязательно, по умолчанию выключен)",
+    "tr": "## AI katmanı (isteğe bağlı, varsayılan olarak kapalı)",
+}
+
+REPO_LAYOUT_HEADINGS = {
+    "es": "## Estructura del repositorio",
+    "pt": "## Estrutura do repositório",
+    "ar": "## بنية المستودع",
+    "de": "## Aufbau des Repos",
+    "fr": "## Organisation du dépôt",
+    "id": "## Struktur repositori",
+    "ja": "## リポジトリ構成",
+    "ko": "## 저장소 구조",
+    "ru": "## Структура репозитория",
+    "tr": "## Depo yapısı",
+}
+
+# Languages whose script has no CJK characters: their AI section must
+# carry no stray Chinese text (proper nouns such as DeepSeek stay Latin).
+NO_CJK_LANGS = ("es", "pt", "ar", "de", "fr", "id", "ru", "tr")
+
+_CJK = re.compile(r"[\u4e00-\u9fff]")
+
+
+def ai_section(lang):
+    text = read(AI_FILES[lang])
+    start = text.index(AI_HEADINGS[lang])
+    end = text.index("\n## ", start + 1)
+    return text[start:end]
+
+
+class TestReadmeAiI18n(unittest.TestCase):
+    def test_ai_heading_present_in_all_ten(self):
+        for lang, name in AI_FILES.items():
+            self.assertIn(AI_HEADINGS[lang], read(name),
+                          "%s has no AI heading" % lang)
+
+    def test_ai_section_before_repo_layout(self):
+        for lang, name in AI_FILES.items():
+            text = read(name)
+            self.assertLess(text.index(AI_HEADINGS[lang]),
+                            text.index(REPO_LAYOUT_HEADINGS[lang]),
+                            "%s AI section is not before repo layout" % lang)
+
+    def test_ai_section_names_scripts_and_model(self):
+        for lang in AI_FILES:
+            sec = ai_section(lang)
+            for token in ("scripts/ai_agent.py", "scripts/ai_guardrails.py",
+                          "scripts/learn_weights.py", "scripts/dedupe_leads.py",
+                          "deepseek-flash", "ZERO_TO_TRADE_DEEPSEEK_API_KEY",
+                          "--ai"):
+                self.assertIn(token, sec, "%s AI section lacks %s" % (lang, token))
+
+    def test_ai_section_links_docs_and_eval(self):
+        for lang in AI_FILES:
+            sec = ai_section(lang)
+            self.assertIn("docs/ai-agent.md", sec, "%s lacks ai-agent link" % lang)
+            self.assertIn("eval/EVAL_RESULTS.md", sec, "%s lacks eval link" % lang)
+        for target in ("docs/ai-agent.md", "eval/EVAL_RESULTS.md"):
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, target)),
+                            "link target missing: %s" % target)
+
+    def test_ai_section_live_scores_2026_12_01(self):
+        for lang in AI_FILES:
+            sec = ai_section(lang)
+            self.assertIn("2026-12-01", sec, "%s lacks live date" % lang)
+            self.assertIn("12/12", sec, "%s lacks rules 12/12" % lang)
+            self.assertIn("11/12", sec, "%s lacks AI 11/12" % lang)
+            self.assertIn("mock", sec.lower(), "%s lacks mock baseline" % lang)
+
+    def test_ai_section_stress_questions_noted_without_scores(self):
+        for lang in AI_FILES:
+            sec = ai_section(lang)
+            self.assertIn("2026-12-06", sec, "%s lacks stress-question note" % lang)
+
+    def test_ai_section_no_stray_chinese_in_non_cjk_langs(self):
+        for lang in NO_CJK_LANGS:
+            sec = ai_section(lang)
+            found = _CJK.findall(sec)
+            self.assertEqual([], found,
+                             "%s AI section has stray CJK: %s" % (lang, found))
+
+    def test_ja_script_count_19_everywhere(self):
+        text = read(AI_FILES["ja"])
+        self.assertNotIn("業務スクリプト14本", text, "JA still says 14 business scripts")
+        self.assertNotIn("スクリプトファイル15本", text, "JA still says 15 script files")
+        rows = [ln for ln in text.splitlines() if "**V20**" in ln]
+        self.assertTrue(rows, "JA has no V20 roadmap row")
+        self.assertTrue(any("スクリプトファイル19本" in ln for ln in rows),
+                        "JA V20 row does not say 19 script files")
