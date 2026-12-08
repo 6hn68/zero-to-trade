@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · **Português** · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **Sete etapas, de "que país eu escolho" até "o dinheiro chegou." Mais dezanove scripts Python que fazem o trabalho chato, e um site com quatro ferramentas que rodam direto no seu navegador. Não se presume nenhuma experiência. É esse o ponto.**
 
@@ -64,7 +64,7 @@ Os documentos das etapas ficam em `docs/`, um arquivo por etapa, todos seguindo 
 ---
 ## Início rápido em 30 segundos
 
-**Não quer instalar Python?** Abra o site: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). São quatro ferramentas no navegador — classificação de leads, primeiro contato, plano de follow-up e cotação — com a interface em 12 idiomas. Cole um CSV e veja a classificação T0-T3. Nada para instalar, e a sua lista não sai do navegador.
+**Não quer instalar Python?** Abra o site: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). São quatro ferramentas no navegador — classificação de leads, primeiro contato, plano de follow-up e cotação — com a interface em 12 idiomas. Cole um CSV e veja a classificação T0-T3. Nada para instalar, e a sua lista não sai do navegador.
 
 São 19 arquivos de script: dezoito scripts de negócio, um deles o motor de cotação, mais um script guarda de privacidade (`check_private_data.py`, verifica se há dados reais de clientes antes de você commitar). Só biblioteca padrão. Python 3.10+.
 
@@ -255,9 +255,9 @@ Todos os dezoito scripts de negócio (`lead_score` / `outreach_gen` / `followup_
 
 Dê uma estrela. No canto superior direito. É só isso que peço. É também como você acha isto de novo daqui a seis meses, quando tiver esquecido o nome e precisar do plano de acompanhamento às 23h.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[Ver o gráfico completo do Star History](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Ver o gráfico completo do Star History](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -314,7 +314,7 @@ Use, mude, venda com isto. Mantenha a linha de crédito. Uma ressalva: nada dist
 
 ## Perguntas e contribuições
 
-**Abra uma issue: https://github.com/6hn68/zero-to-trade/issues**
+**Abra uma issue: https://github.com/Lukus6/zero-to-trade/issues**
 
 Tem algo errado aqui? Diga — isso já conta como contribuição. Vende para um mercado que este repositório nunca ouviu falar? Esse é o PR que eu realmente quero. Acha que o método inteiro está errado? Discuta comigo numa issue; prefiro estar errado em voz alta.
 
