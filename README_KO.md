@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · **한국어** · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **"도대체 어느 나라부터 골라야 하지?"에서 "돈이 들어왔다"까지, 일곱 단계. 지루한 일을 대신하는 Python 스크립트 열아홉 개, 그리고 브라우저에서 바로 돌아가는 도구 네 개를 갖춘 웹사이트까지. 경험은 전혀 없어도 됩니다. 애초에 그걸 위해 만들었습니다.**
 
@@ -32,7 +32,7 @@
 
 4단계를 마치면 실제로 보낼 수 있는 첫 연락 메일이 손에 쥐어지고, 5단계를 마치면 앞으로 6일 동안 매일 무엇을 해야 할지 알게 됩니다.
 
-Python이 없으신가요? 웹사이트 [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/)를 여세요(로컬 복사본이라면 [`index.html`](index.html)을 더블클릭해도 됩니다). 리드 점수, 영업 메일, 후속 연락 계획, 견적까지 브라우저에서 돌아가는 도구 네 가지가 스크립트와 똑같은 규칙으로 작동하며, 인터페이스는 12개 언어를 지원합니다(오른쪽 위 메뉴). 샘플 리스트 불러오기 → 점수를 매겨 T0 찾기 → 첫 연락 메시지를 생성해 복사 → `[ ]` 자리표시자를 내 이름, 회사, WhatsApp으로 교체 → D0/D2/D5 후속 연락 계획 → 답이 오면 견적. 업로드되는 것은 없습니다. 리스트는 브라우저 밖으로 나가지 않습니다. 웹사이트의 첫 연락 문구는 영문과 중문 참고본으로 제공되며, 스페인어, 포르투갈어, 아랍어 문구가 필요하면 `outreach_gen.py --lang es/pt/ar`를 사용하세요.
+Python이 없으신가요? 웹사이트 [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/)를 여세요(로컬 복사본이라면 [`index.html`](index.html)을 더블클릭해도 됩니다). 리드 점수, 영업 메일, 후속 연락 계획, 견적까지 브라우저에서 돌아가는 도구 네 가지가 스크립트와 똑같은 규칙으로 작동하며, 인터페이스는 12개 언어를 지원합니다(오른쪽 위 메뉴). 샘플 리스트 불러오기 → 점수를 매겨 T0 찾기 → 첫 연락 메시지를 생성해 복사 → `[ ]` 자리표시자를 내 이름, 회사, WhatsApp으로 교체 → D0/D2/D5 후속 연락 계획 → 답이 오면 견적. 업로드되는 것은 없습니다. 리스트는 브라우저 밖으로 나가지 않습니다. 웹사이트의 첫 연락 문구는 영문과 중문 참고본으로 제공되며, 스페인어, 포르투갈어, 아랍어 문구가 필요하면 `outreach_gen.py --lang es/pt/ar`를 사용하세요.
 
 ---
 
@@ -81,7 +81,7 @@ Python이 없으신가요? 웹사이트 [6hn68.github.io/zero-to-trade](https://
 
 ## 30초 빠른 시작
 
-**Python을 설치하기 싫으신가요?** 웹사이트를 여세요: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). 리드 점수, 영업 메일, 후속 연락 계획, 견적까지 브라우저 도구 네 가지를 12개 인터페이스 언어로 쓸 수 있습니다. CSV를 붙여 넣으면 T0-T3 등급이 나오고, 이어서 첫 연락, 후속 연락 날짜, 견적까지 나옵니다. 설치할 것도 없고, 브라우저 밖으로 나가는 것도 없습니다.
+**Python을 설치하기 싫으신가요?** 웹사이트를 여세요: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). 리드 점수, 영업 메일, 후속 연락 계획, 견적까지 브라우저 도구 네 가지를 12개 인터페이스 언어로 쓸 수 있습니다. CSV를 붙여 넣으면 T0-T3 등급이 나오고, 이어서 첫 연락, 후속 연락 날짜, 견적까지 나옵니다. 설치할 것도 없고, 브라우저 밖으로 나가는 것도 없습니다.
 
 스크립트 파일 열아홉 개: 업무 스크립트 열여덟 개(그중 하나가 견적 엔진)와 개인정보 보호 스크립트 하나(`check_private_data.py`, 커밋 전에 실제 고객 데이터가 있는지 검사합니다). 표준 라이브러리만 사용합니다. Python 3.10+.
 
@@ -275,9 +275,9 @@ V20은 다음 버전을 기다리지 않습니다. 10차례의 안정화 작업�
 
 Star를 눌러 주세요. 오른쪽 위 모서리입니다. 부탁은 그게 전부입니다. 여섯 달 뒤 이름은 잊었는데 밤 11시에 후속 연락 계획이 필요할 때, 이곳을 다시 찾는 방법이기도 합니다.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[Star History 전체 차트 보기](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Star History 전체 차트 보기](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -311,7 +311,7 @@ README는 12개 언어로 제공되며, 웹사이트 인터페이스도 마찬�
 
 ## 질문과 기여
 
-**이슈 열기: https://github.com/6hn68/zero-to-trade/issues**
+**이슈 열기: https://github.com/Lukus6/zero-to-trade/issues**
 
 틀린 게 있나요? 말씀해 주세요. 그것도 기여입니다. 이 저장소가 들어 본 적도 없는 시장에 팔고 계신가요? 제가 정말 받고 싶은 PR입니다. 방법론 전체가 틀렸다고 생각하시나요? 이슈에서 저와 논쟁해 주세요. 조용히 맞는 것보다 대놓고 틀리는 편이 낫습니다.
 
