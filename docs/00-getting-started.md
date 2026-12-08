@@ -53,7 +53,7 @@
 
 ### 方法 A：下载压缩包（最简单，推荐小白）
 
-1. 浏览器打开 <https://github.com/6hn68/zero-to-trade>。
+1. 浏览器打开 <https://github.com/Lukus6/zero-to-trade>。
 2. 点右上角绿色按钮 **Code** → 选 **Download ZIP**。
 3. 解压到任意文件夹，比如桌面。你会看到一个 **`zero-to-trade-main`** 文件夹（GitHub 默认分支叫 `main`，所以解压出来带 `-main` 后缀）。**A 路双击的 `index.html` 就在这个文件夹里，B 路的全部命令也都要在这个文件夹里执行。**
 
@@ -62,7 +62,7 @@
 装了 Git 之后在命令行跑：
 
 ```bash
-git clone https://github.com/6hn68/zero-to-trade.git
+git clone https://github.com/Lukus6/zero-to-trade.git
 cd zero-to-trade
 ```
 
@@ -322,7 +322,7 @@ python3 scripts/lead_score.py --help
 
 1. **先问脚本自己**：跑 `python3 scripts/<脚本名>.py --help`，选项和用法都写在里面。
 2. **再查对应文档**：命令跑通了但不知道下一步该干嘛 → 看下面的阅读顺序；不认识某个术语（TBR / FOB / 40HQ…）→ 查 [GLOSSARY.md](../GLOSSARY.md)；想看一整单从头到尾怎么串 → 看 [deal-walkthrough.md](deal-walkthrough.md)。
-3. **还是不行就提 Issue**：到 <https://github.com/6hn68/zero-to-trade/issues> 提一条，把「你的系统（Windows/macOS/Linux）+ 你跑的完整命令 + 完整的报错文字」三样贴上去就够。这种「我按文档做但卡在这步」的 issue，项目其实挺欢迎的——你卡住的这步，往往就是文档该改的地方（见 [CONTRIBUTING.md](../CONTRIBUTING.md)）。**别在 issue 里贴真实客户公司名和联系方式**，不然脱敏这事儿就白做了。
+3. **还是不行就提 Issue**：到 <https://github.com/Lukus6/zero-to-trade/issues> 提一条，把「你的系统（Windows/macOS/Linux）+ 你跑的完整命令 + 完整的报错文字」三样贴上去就够。这种「我按文档做但卡在这步」的 issue，项目其实挺欢迎的——你卡住的这步，往往就是文档该改的地方（见 [CONTRIBUTING.md](../CONTRIBUTING.md)）。**别在 issue 里贴真实客户公司名和联系方式**，不然脱敏这事儿就白做了。
 
 ---
 
