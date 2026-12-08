@@ -49,7 +49,7 @@ Cada etapa tiene su archivo en `docs/` y sigue la misma estructura de seis parte
 
 ## Inicio rápido en 30 segundos
 
-**¿No tienes Python?** Abre el sitio: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Tiene cuatro herramientas que funcionan en el navegador —clasificación de leads, primer contacto, plan de seguimiento y cotización— con la interfaz en 12 idiomas. Pega un CSV y mira la clasificación T0-T3. No instalas nada y tu lista no sale del navegador.
+**¿No tienes Python?** Abre el sitio: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). Tiene cuatro herramientas que funcionan en el navegador —clasificación de leads, primer contacto, plan de seguimiento y cotización— con la interfaz en 12 idiomas. Pega un CSV y mira la clasificación T0-T3. No instalas nada y tu lista no sale del navegador.
 
 Hay 19 archivos de scripts: 18 de negocio y 1 de privacidad. Uno de negocio es el motor de cotización. No usan paquetes de terceros y funcionan con Python 3.10+.
 
@@ -194,7 +194,7 @@ Los PR son bienvenidos. Para el código hay una regla que no se negocia: **Pytho
 
 zero-to-trade es un proyecto **de código abierto con mantenimiento activo**; los commits recientes están en el historial del repo. Si te evitó un paso en falso, dale una estrella en la esquina superior derecha. No te consigue un cliente, pero evita que vuelvas a buscar el repo desde cero.
 
-[Ver la curva completa de Star History](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Ver la curva completa de Star History](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -206,7 +206,7 @@ zero-to-trade es un proyecto **de código abierto con mantenimiento activo**; lo
 
 ## Preguntas y contribuciones
 
-**Abre un issue: https://github.com/6hn68/zero-to-trade/issues**
+**Abre un issue: https://github.com/Lukus6/zero-to-trade/issues**
 
 ¿Viste un error? Repórtalo. ¿Conoces un mercado que el repo no cubre? Manda un PR. ¿Quieres discutir el método? También sirve un issue. Y si prefieres escribir en privado, usa el formulario al final del sitio: el mensaje llega al autor.
 
