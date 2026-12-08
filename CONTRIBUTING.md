@@ -38,13 +38,13 @@ git push -u origin fix/typo-in-step-03
 
 三条会让你白跑一趟的事：
 
-- **别从你上一条分支开新分支。** 永远回 `main` 再开。合进来之前同步一次上游：先 `git remote add upstream https://github.com/6hn68/zero-to-trade.git`（加一次就够），之后每次 `git pull upstream main`。
+- **别从你上一条分支开新分支。** 永远回 `main` 再开。合进来之前同步一次上游：先 `git remote add upstream https://github.com/Lukus6/zero-to-trade.git`（加一次就够），之后每次 `git pull upstream main`。
 - **一个 PR 只干一件事。** 改错别字顺手重构了脚本，我得把重构挑出来，来回五趟，谁都不想。
 - **没 fork 就 push 会被 GitHub 挡回来。** 那是权限，不是 bug。
 
 ### 路径 C：连 PR 都不想提
 
-提 issue 也算贡献。发现文档里有裸数字、有错、有你照着做不下去的步骤，就到 [Issues](https://github.com/6hn68/zero-to-trade/issues) 说一句，模板在 [bug_report.yml](.github/ISSUE_TEMPLATE/bug_report.yml)；觉得某个环节缺材料，用 [content_gap.yml](.github/ISSUE_TEMPLATE/content_gap.yml)。
+提 issue 也算贡献。发现文档里有裸数字、有错、有你照着做不下去的步骤，就到 [Issues](https://github.com/Lukus6/zero-to-trade/issues) 说一句，模板在 [bug_report.yml](.github/ISSUE_TEMPLATE/bug_report.yml)；觉得某个环节缺材料，用 [content_gap.yml](.github/ISSUE_TEMPLATE/content_gap.yml)。
 
 ---
 
@@ -238,7 +238,7 @@ python3 scripts/quote_engine.py --cost 28 --freight 6 --margin 15 --format json
 
 ## 联系方式
 
-**一律走 [GitHub Issues](https://github.com/6hn68/zero-to-trade/issues)。** 不公开私人邮箱、微信、WhatsApp，也不在上面问隐私数据——你的东西也会被别人看到。
+**一律走 [GitHub Issues](https://github.com/Lukus6/zero-to-trade/issues)。** 不公开私人邮箱、微信、WhatsApp，也不在上面问隐私数据——你的东西也会被别人看到。
 
 公开讨论有个好处：同一个问题第二次出现时，你可以甩个链接过去，而不是重新打一遍字。
 
