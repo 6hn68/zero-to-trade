@@ -4,17 +4,17 @@
 
 两个前提：
 
-- 用户名 `6hn68`、仓库名 `zero-to-trade`，下面命令里的这两个词别改。
+- 用户名 `Lukus6`、仓库名 `zero-to-trade`，下面命令里的这两个词别改。
 - 只有**第 2 步（token）**真正有风险，看清楚再做。别的步骤搞错了都能重来。
 
 ---
 
 ## 0. 用户名已锁定（P0 · ✅ 已解除阻塞）
 
-GitHub 用户名 = **`6hn68`**，仓库名 = **`zero-to-trade`**。代码里所有 issue 链接、Pages 链接、CI badge 已全部指向 `github.com/6hn68/zero-to-trade`，无需再替换。
+GitHub 用户名 = **`Lukus6`**，仓库名 = **`zero-to-trade`**。代码里所有 issue 链接、Pages 链接、CI badge 已全部指向 `github.com/Lukus6/zero-to-trade`，无需再替换。
 
 - 涉及文件：`README.md`、`README_EN.md`、`README_ES.md`、`CONTRIBUTING.md`、`docs/00-getting-started.md`，以及 `README.md` 顶部的 CI badge URL
-- 已修好的死链：`CONTRIBUTING.md` 与 `docs/00-getting-started.md` 里的占位符用户名已全部换成 `6hn68`，无需再改。
+- 已修好的死链：`CONTRIBUTING.md` 与 `docs/00-getting-started.md` 里的占位符用户名已全部换成 `Lukus6`，无需再改。
 
 > 仓库名保持 `zero-to-trade`，短、好搜、品类词直给。
 > CI badge 在第一次 push 后、workflow 跑过一次才会显示状态（之前是灰色 "no status"，属正常）。
@@ -29,7 +29,7 @@ GitHub 用户名 = **`6hn68`**，仓库名 = **`zero-to-trade`**。代码里所�
 
 **本地连远程并推**（要 token，见第 2 步）：
 ```bash
-git remote add origin https://github.com/6hn68/zero-to-trade.git
+git remote add origin https://github.com/Lukus6/zero-to-trade.git
 git branch -M main
 git push -u origin main
 ```
@@ -81,17 +81,17 @@ GitHub 早就**不接受账号密码推 HTTPS** 了。`git push` 弹出要密码
 
 ```bash
 git push -u origin main
-# Username: 6hn68
+# Username: Lukus6
 # Password: <粘 token，屏幕上不回显，粘完直接回车>
 ```
 
 **B. 直接拼进 URL（省事，但会留在 history 里）**
 
 ```bash
-git remote set-url origin https://6hn68:<TOKEN>@github.com/6hn68/zero-to-trade.git
+git remote set-url origin https://Lukus6:<TOKEN>@github.com/Lukus6/zero-to-trade.git
 git push -u origin main
 # 推完立刻换回干净的地址
-git remote set-url origin https://github.com/6hn68/zero-to-trade.git
+git remote set-url origin https://github.com/Lukus6/zero-to-trade.git
 ```
 
 **C. 用 GitHub CLI（装了 `gh` 的话最舒服）**
@@ -121,11 +121,11 @@ Settings → Developer settings → Personal access tokens → 找到那个 toke
 公开仓库 = 全世界可见，包括搜索引擎。**发外链之前做这一遍。**
 
 ```bash
-git ls-files | xargs grep -nIE "(@[a-zA-Z0-9.-]+\.[a-z]{2,})|([0-9]{7,11})" 2>/dev/null | grep -viE "6hn68|github\.com|example"
+git ls-files | xargs grep -nIE "(@[a-zA-Z0-9.-]+\.[a-z]{2,})|([0-9]{7,11})" 2>/dev/null | grep -viE "Lukus6|github\.com|example"
 ```
 
 - 前半段抓**邮箱**，后半段抓 **7–11 位连续数字**（手机号 / 座机）。
-- 后面的 `grep -v` 是排掉本来就该公开的（`6hn68`、`github.com`）和占位域名（凡是含 `example` 的都跳过）。
+- 后面的 `grep -v` 是排掉本来就该公开的（`Lukus6`、`github.com`）和占位域名（凡是含 `example` 的都跳过）。
 - 当前仓库跑这条命令，只应该剩下一两处 `你的名字@你的公司域名.com` 这类教学占位符。**有别的输出就一条条看，别批量替换。**
 
 再单独查一遍真实公司域名：
@@ -147,7 +147,7 @@ git ls-files | xargs grep -noE "\b[a-zA-Z0-9-]+\.(com|cn|net|de|ru|br|ae|sa)\b" 
 
 入口：仓库页顶部 → **Settings**（不是头像那个 Settings，是仓库里的）→ 左侧 **Pages** → **Build and deployment** → Source 选 **Deploy from a branch** → Branch 选 `main`、目录选 `/ (root)` → **Save**。
 
-几分钟后打开 `https://6hn68.github.io/zero-to-trade/` 就是浏览器版分级 Demo（`index.html` 已写好）。
+几分钟后打开 `https://Lukus6.github.io/zero-to-trade/` 就是浏览器版分级 Demo（`index.html` 已写好）。
 
 - 一直 404：等 5–10 分钟再刷，Pages 第一次构建会慢。
 - 还是 404：回 Settings → Pages 看顶部有没有显示 "Your site is live at ..."，没有就是没保存成功。
@@ -234,7 +234,7 @@ gh search repos --topic export --limit 20
 若确实有合适的 awesome 列表，PR 加一行：
 
 ```markdown
-- [zero-to-trade](https://github.com/6hn68/zero-to-trade) - 开源外贸工作流：7 环节 + 4 个零依赖可跑脚本（线索分级/建联文案/跟进计划/报价引擎），给零基础新手，匿名不卖课。
+- [zero-to-trade](https://github.com/Lukus6/zero-to-trade) - 开源外贸工作流：7 环节 + 4 个零依赖可跑脚本（线索分级/建联文案/跟进计划/报价引擎），给零基础新手，匿名不卖课。
 ```
 
 PR 标题建议：`add zero-to-trade: open-source foreign trade workflow for beginners`
@@ -252,7 +252,7 @@ PR 标题建议：`add zero-to-trade: open-source foreign trade workflow for beg
 **UTM** 统一按 `STAR-GROWTH.md` 4.6 那张表来，Show HN 用的是：
 
 ```
-https://github.com/6hn68/zero-to-trade?utm_source=hn&utm_medium=news&utm_campaign=launch
+https://github.com/Lukus6/zero-to-trade?utm_source=hn&utm_medium=news&utm_campaign=launch
 ```
 
 GitHub 自己不解析 UTM，光加参数没用，得自己记一张表（`STAR-GROWTH.md` 第五节）。
