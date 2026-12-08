@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · **Bahasa Indonesia**
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **Tujuh tahap, dari "negara mana yang harus saya pilih" sampai "uangnya sudah masuk." Ditambah sembilan belas skrip Python yang mengerjakan bagian membosankan, dan sebuah situs web dengan empat alat yang langsung berjalan di browser Anda. Tanpa perlu pengalaman. Justru itu intinya.**
 
@@ -32,7 +32,7 @@ Tidak perlu membaca dokumentasi dulu. Tujuh langkah, masing-masing satu baris da
 
 Setelah langkah 4, Anda memegang email sentuhan pertama yang benar-benar bisa dikirim; setelah langkah 5, Anda tahu apa yang harus dilakukan setiap hari selama 6 hari ke depan.
 
-Tidak punya Python? Buka situs webnya, [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/) (atau klik dua kali [`index.html`](index.html) di salinan lokal). Ada empat alat yang berjalan di browser — penilaian prospek, penjangkauan, rencana tindak lanjut, dan penawaran — dengan aturan yang sama seperti skripnya, dan antarmukanya tersedia dalam 12 bahasa (menu kanan atas). Muat daftar contoh → nilai dan temukan T0 Anda → buat pesan sentuhan pertama lalu salin → ganti placeholder `[ ]` dengan nama, perusahaan, dan WhatsApp Anda sendiri → rencanakan tindak lanjut D0/D2/D5 → beri penawaran saat mereka membalas. Tidak ada yang diunggah: daftar Anda tidak pernah keluar dari browser. Teks sentuhan pertama di situs web tersedia dalam bahasa Inggris dengan acuan bahasa Mandarin; untuk teks bahasa Spanyol, Portugis, atau Arab, gunakan `outreach_gen.py --lang es/pt/ar`.
+Tidak punya Python? Buka situs webnya, [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/) (atau klik dua kali [`index.html`](index.html) di salinan lokal). Ada empat alat yang berjalan di browser — penilaian prospek, penjangkauan, rencana tindak lanjut, dan penawaran — dengan aturan yang sama seperti skripnya, dan antarmukanya tersedia dalam 12 bahasa (menu kanan atas). Muat daftar contoh → nilai dan temukan T0 Anda → buat pesan sentuhan pertama lalu salin → ganti placeholder `[ ]` dengan nama, perusahaan, dan WhatsApp Anda sendiri → rencanakan tindak lanjut D0/D2/D5 → beri penawaran saat mereka membalas. Tidak ada yang diunggah: daftar Anda tidak pernah keluar dari browser. Teks sentuhan pertama di situs web tersedia dalam bahasa Inggris dengan acuan bahasa Mandarin; untuk teks bahasa Spanyol, Portugis, atau Arab, gunakan `outreach_gen.py --lang es/pt/ar`.
 
 ---
 
@@ -81,7 +81,7 @@ Dokumen tahap ada di `docs/`, satu file per tahap, semuanya mengikuti struktur e
 
 ## Mulai cepat 30 detik
 
-**Tidak mau memasang Python?** Buka situs webnya: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Empat alat browser — penilaian prospek, penjangkauan, rencana tindak lanjut, dan penawaran — dalam 12 bahasa antarmuka. Tempel CSV, dapatkan pengelompokan T0-T3, lalu sentuhan pertama, tanggal tindak lanjut, dan penawaran. Tidak ada yang perlu dipasang, dan tidak ada yang keluar dari browser Anda.
+**Tidak mau memasang Python?** Buka situs webnya: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). Empat alat browser — penilaian prospek, penjangkauan, rencana tindak lanjut, dan penawaran — dalam 12 bahasa antarmuka. Tempel CSV, dapatkan pengelompokan T0-T3, lalu sentuhan pertama, tanggal tindak lanjut, dan penawaran. Tidak ada yang perlu dipasang, dan tidak ada yang keluar dari browser Anda.
 
 Sembilan belas file skrip: delapan belas skrip bisnis, salah satunya mesin penawaran, ditambah skrip penjaga privasi (`check_private_data.py`, memindai data pelanggan asli sebelum Anda commit). Hanya pustaka standar. Python 3.10+.
 
@@ -275,9 +275,9 @@ Kedelapan belas skrip bisnis (`lead_score` / `outreach_gen` / `followup_plan` / 
 
 Beri bintang. Pojok kanan atas. Hanya itu permintaannya. Itu juga cara Anda menemukannya lagi enam bulan dari sekarang, saat Anda sudah lupa namanya dan butuh rencana tindak lanjut pukul 11 malam.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[Lihat grafik Star History lengkap](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Lihat grafik Star History lengkap](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -311,7 +311,7 @@ Pakai, ubah, gunakan untuk berjualan. Pertahankan baris kreditnya. Satu catatan:
 
 ## Pertanyaan & kontribusi
 
-**Buka issue: https://github.com/6hn68/zero-to-trade/issues**
+**Buka issue: https://github.com/Lukus6/zero-to-trade/issues**
 
 Ada yang salah di sini? Katakan saja, itu sudah termasuk kontribusi. Berjualan ke pasar yang belum pernah disentuh repo ini? Itulah PR yang benar-benar saya tunggu. Menurut Anda seluruh metodenya keliru? Debat saya di issue, saya lebih suka salah secara terbuka.
 
