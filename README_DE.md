@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · **Deutsch** · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **Sieben Etappen, von „Welches Land nehme ich überhaupt?“ bis „Das Geld ist da.“ Dazu neunzehn Python-Skripte, die die lästigen Teile erledigen, und eine Website mit vier Tools, die direkt in Ihrem Browser laufen. Erfahrung wird nicht vorausgesetzt. Genau darum geht es.**
 
@@ -32,7 +32,7 @@ Sie müssen vorher keine Doku lesen. Sieben Schritte, je eine Zeile, je ein Befe
 
 Nach Schritt 4 halten Sie eine Erstkontakt-E-Mail in der Hand, die Sie wirklich verschicken können; nach Schritt 5 wissen Sie, was Sie an jedem der nächsten 6 Tage tun.
 
-Kein Python? Öffnen Sie die Website [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/) (oder doppelklicken Sie in einer lokalen Kopie auf [`index.html`](index.html)). Dort laufen vier Tools im Browser – Lead-Bewertung, Erstansprache, Nachfassplan und Angebot – mit denselben Regeln wie die Skripte, und die Oberfläche gibt es in 12 Sprachen (Menü oben rechts). Beispielliste laden → bewerten und Ihre T0 finden → Erstkontakt erzeugen und kopieren → die Platzhalter `[ ]` durch Ihren Namen, Ihre Firma und Ihr WhatsApp ersetzen → das Nachfassen nach D0/D2/D5 planen → anbieten, sobald eine Antwort kommt. Nichts wird hochgeladen: Ihre Liste verlässt nie den Browser. Der Erstkontakt-Text auf der Website ist Englisch mit chinesischer Referenz; für Texte auf Spanisch, Portugiesisch oder Arabisch nutzen Sie `outreach_gen.py --lang es/pt/ar`.
+Kein Python? Öffnen Sie die Website [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/) (oder doppelklicken Sie in einer lokalen Kopie auf [`index.html`](index.html)). Dort laufen vier Tools im Browser – Lead-Bewertung, Erstansprache, Nachfassplan und Angebot – mit denselben Regeln wie die Skripte, und die Oberfläche gibt es in 12 Sprachen (Menü oben rechts). Beispielliste laden → bewerten und Ihre T0 finden → Erstkontakt erzeugen und kopieren → die Platzhalter `[ ]` durch Ihren Namen, Ihre Firma und Ihr WhatsApp ersetzen → das Nachfassen nach D0/D2/D5 planen → anbieten, sobald eine Antwort kommt. Nichts wird hochgeladen: Ihre Liste verlässt nie den Browser. Der Erstkontakt-Text auf der Website ist Englisch mit chinesischer Referenz; für Texte auf Spanisch, Portugiesisch oder Arabisch nutzen Sie `outreach_gen.py --lang es/pt/ar`.
 
 ---
 
@@ -81,7 +81,7 @@ Die Etappen-Dokumente liegen in `docs/`, eine Datei pro Etappe, alle nach dersel
 
 ## Schnellstart in 30 Sekunden
 
-**Sie wollen Python nicht installieren?** Öffnen Sie die Website: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Vier Browser-Tools – Lead-Bewertung, Erstansprache, Nachfassplan und Angebot – in 12 Oberflächensprachen. CSV einfügen, die T0-T3-Einstufung erhalten, dann den Erstkontakt, die Nachfasstermine und das Angebot. Nichts zu installieren, und nichts verlässt Ihren Browser.
+**Sie wollen Python nicht installieren?** Öffnen Sie die Website: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). Vier Browser-Tools – Lead-Bewertung, Erstansprache, Nachfassplan und Angebot – in 12 Oberflächensprachen. CSV einfügen, die T0-T3-Einstufung erhalten, dann den Erstkontakt, die Nachfasstermine und das Angebot. Nichts zu installieren, und nichts verlässt Ihren Browser.
 
 Neunzehn Skriptdateien: achtzehn Business-Skripte, eines davon die Angebots-Engine, plus ein Datenschutz-Skript (`check_private_data.py`, sucht vor dem Commit nach echten Kundendaten). Nur Standardbibliothek. Python 3.10+.
 
@@ -275,9 +275,9 @@ Alle achtzehn Business-Skripte (`lead_score` / `outreach_gen` / `followup_plan` 
 
 Geben Sie einen Stern. Oben rechts. Mehr verlange ich nicht. So finden Sie das Repo auch in sechs Monaten wieder, wenn Sie den Namen vergessen haben und um 23 Uhr den Nachfassplan brauchen.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[Das vollständige Star-History-Diagramm ansehen](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Das vollständige Star-History-Diagramm ansehen](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -311,7 +311,7 @@ Nutzen Sie es, ändern Sie es, verkaufen Sie damit. Behalten Sie den Hinweis auf
 
 ## Fragen & Beiträge
 
-**Eröffnen Sie ein Issue: https://github.com/6hn68/zero-to-trade/issues**
+**Eröffnen Sie ein Issue: https://github.com/Lukus6/zero-to-trade/issues**
 
 Ist hier etwas falsch? Sagen Sie es, das zählt als Beitrag. Sie verkaufen in einen Markt, von dem dieses Repo noch nie gehört hat? Das ist ein PR, den ich wirklich haben will. Sie halten die ganze Methode für falsch? Streiten Sie mit mir in einem Issue – ich liege lieber laut daneben.
 
