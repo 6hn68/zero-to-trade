@@ -2,7 +2,7 @@
 
 **中文** · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **从零做外贸的开源工作流：7 步流程 + 19 个 Python 脚本 + 4 个网页工具，帮新手把找客户、背调、建联、跟单跑成可重复的动作。**
 
@@ -16,7 +16,7 @@
 > python3 scripts/followup_plan.py --tier T0 --start 2026-11-24 --csv examples/leads_example.csv   # T0 跟进计划：D0/D2/D5，3 次停手
 > ```
 >
-> **在线演示（不用装 Python）**：[https://6hn68.github.io/zero-to-trade/](https://6hn68.github.io/zero-to-trade/) ——浏览器打开就能用 4 个工具：线索分级、建联文案、跟进计划、报价，界面支持 12 种语言（右上角切换），名单不上传。
+> **在线演示（不用装 Python）**：[https://Lukus6.github.io/zero-to-trade/](https://Lukus6.github.io/zero-to-trade/) ——浏览器打开就能用 4 个工具：线索分级、建联文案、跟进计划、报价，界面支持 12 种语言（右上角切换），名单不上传。
 >
 > **版本状态**：V20（19 个脚本、898 项测试全绿），仓库和网站都是这一版；网站有 4 个浏览器工具，界面 12 种语言；CI 在 Python 3.10–3.13 上跑。终端演示 GIF 见下图（真实命令输出），录制脚本见 [`tape.vhs`](tape.vhs)。
 
@@ -42,7 +42,7 @@
 
 跑完第 4 步，你手里就有一封能发的首触邮件；跑完第 5 步，你知道接下来 6 天每天该干什么。第 2 步的实际输出（一个字没改）见下面「第 1 条命令真的会打印这些」。
 
-不想装 Python？打开[网站](https://6hn68.github.io/zero-to-trade/)（或在本地双击 [`index.html`](index.html)），浏览器里同样走一遍：点「载入轮胎示例」→ 点「打分」→ 找到 T0 → 生成首触文案并复制 → 把 `[ ]` 换成你自己的信息 → 排 D0/D2/D5 跟进 → 对方回了再报价。网页版首触文案是英文正文 + 中文对照；要西语、葡语、阿语文案，用命令行 `outreach_gen.py --lang es/pt/ar`。
+不想装 Python？打开[网站](https://Lukus6.github.io/zero-to-trade/)（或在本地双击 [`index.html`](index.html)），浏览器里同样走一遍：点「载入轮胎示例」→ 点「打分」→ 找到 T0 → 生成首触文案并复制 → 把 `[ ]` 换成你自己的信息 → 排 D0/D2/D5 跟进 → 对方回了再报价。网页版首触文案是英文正文 + 中文对照；要西语、葡语、阿语文案，用命令行 `outreach_gen.py --lang es/pt/ar`。
 
 - **要花多久**：不装任何东西，2 分钟能在浏览器里看到第一版分级结果；想跑脚本就装一次 Python（约 20 分钟，大半时间在等下载），之后每条命令 30 秒。7 步全走完、发出第一次真实触达，按 [`docs/fast-path.md`](docs/fast-path.md) 是 7 天、每天 1–2 小时。
 - **你能得到什么**：7 个环节的清单（每步只回答"打开哪个网站、填什么、看到什么算过关"）+ 19 个脚本文件（18 个能直接跑的业务脚本 + 1 个脱敏自查脚本）+ 40 条可粘贴的 AI 提示词。
@@ -111,7 +111,7 @@
 
 ## 30 秒上手
 
-**不想装 Python 就别装。** 打开[网站](https://6hn68.github.io/zero-to-trade/)，4 个工具（线索分级、建联文案、跟进计划、报价）直接在浏览器里跑，规则和脚本一致；粘贴 CSV 就能看到 T0–T3 分级，不装东西，名单不离开你的浏览器。界面支持 12 种语言。
+**不想装 Python 就别装。** 打开[网站](https://Lukus6.github.io/zero-to-trade/)，4 个工具（线索分级、建联文案、跟进计划、报价）直接在浏览器里跑，规则和脚本一致；粘贴 CSV 就能看到 T0–T3 分级，不装东西，名单不离开你的浏览器。界面支持 12 种语言。
 
 愿意装的话，18 个业务脚本全是标准库写的，零第三方依赖，Python 3.10+ 就能跑；再加 1 个脱敏自查脚本 `check_private_data.py`（提交前扫一遍有没有真实客户数据）。报价引擎在 V10 已落地（FOB/CIF 区间 + 三档让步阶梯）；背调 Agent 在 V11 已落地（L1/L2/L3 三级 + A/B/C 评级 + 红旗清单）；轮胎行业包在 V12 已落地（规格 + 市场 → GCC 要点 + 清关单证 + 注意事项）；多语言建联在 V13 已落地（`--lang es/pt/ar`，西/葡/阿正文 + 英文原文对照）；到岸成本估算在 V14 已落地（FOB + 运费 + 保险 → CIF，再加关税 + 目的港杂费 → DDP）；展会实战工具在 V15 已落地（现场收的名片按兴趣度排会后 24 小时跟进计划）；催单话术库在 V16 已落地（D3/D7/D14/D30 × 已报价未回/已发样未回/已谈价未定，WhatsApp 短版 + 邮件长版，中英对照）。
 
@@ -369,9 +369,9 @@ V20 不等下一版：10 轮打磨已经能直接用（坏 CSV 给人话报错�
 
 我不群发、不私信、不要邮箱，也不会因为你点了 star 就给你发任何东西。
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[查看完整 Star History 趋势图](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[查看完整 Star History 趋势图](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -407,7 +407,7 @@ README 有 12 种语言，网站界面也是这 12 种。各译本以英文版�
 
 ## 联系与提问
 
-**请走 [GitHub Issues](https://github.com/6hn68/zero-to-trade/issues)。**
+**请走 [GitHub Issues](https://github.com/Lukus6/zero-to-trade/issues)。**
 
 内容有错、想补你所在市场的细节、想提 PR、想跟我吵方法论，都是开 issue。
 
@@ -448,4 +448,4 @@ Ten sample leads come back tiered T0:2 / T1:5 / T2:1 / T3:2, each with its own n
 
 **Contributing:** the biggest gap here is country-specific field detail. If you actually sell into a market this repo knows nothing about, that's the highest-value contribution you can make. Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-MIT licensed. Questions, corrections, and contributions: [open an issue](https://github.com/6hn68/zero-to-trade/issues).
+MIT licensed. Questions, corrections, and contributions: [open an issue](https://github.com/Lukus6/zero-to-trade/issues).
