@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English** · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **Seven stages, from "which country do I even pick" to "the money arrived." Plus nineteen Python scripts that do the boring parts, and a website with four tools that run right in your browser. No experience assumed. That's the point.**
 
@@ -34,7 +34,7 @@ After step 4 you hold a first-touch email you can actually send; after step 5 yo
 
 Step 3 with only a company name returns C and tells you to gather evidence before outreach — correct behaviour: with no evidence it will not invent a good rating. For a real vet, fill in the facts you found (website, years, source, customs record); the A-grade example in `python3 scripts/due_diligence.py --help` rates this same company A. Step 4 still drafts the outreach because step 2 already tiered it T0 on the CSV's source, email and years evidence.
 
-No Python? Open the website, [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/) (or double-click [`index.html`](index.html) in a local copy). It has four tools that run in the browser — lead scoring, outreach, follow-up plan and quote — with the same rules as the scripts, and the interface comes in 12 languages (top-right menu). Load the sample list → score it and find your T0s → generate the first-touch message and copy it → replace the `[ ]` placeholders with your own name, company and WhatsApp → plan the D0/D2/D5 follow-ups → quote when they reply. Nothing is uploaded: your list never leaves the browser. The first-touch copy on the website comes in English with a Chinese reference; for Spanish, Portuguese or Arabic copy, use `outreach_gen.py --lang es/pt/ar`.
+No Python? Open the website, [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/) (or double-click [`index.html`](index.html) in a local copy). It has four tools that run in the browser — lead scoring, outreach, follow-up plan and quote — with the same rules as the scripts, and the interface comes in 12 languages (top-right menu). Load the sample list → score it and find your T0s → generate the first-touch message and copy it → replace the `[ ]` placeholders with your own name, company and WhatsApp → plan the D0/D2/D5 follow-ups → quote when they reply. Nothing is uploaded: your list never leaves the browser. The first-touch copy on the website comes in English with a Chinese reference; for Spanish, Portuguese or Arabic copy, use `outreach_gen.py --lang es/pt/ar`.
 
 ---
 
@@ -83,7 +83,7 @@ Stage docs live in `docs/`, one file per stage, all following the same six-part 
 
 ## 30-second quickstart
 
-**Don't want to install Python?** Open the website: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Four browser tools — lead scoring, outreach, follow-up plan and quote — in 12 interface languages. Paste a CSV, get the T0-T3 tiering, then the first touch, the follow-up dates and the quote. Nothing to install, and nothing leaves your browser.
+**Don't want to install Python?** Open the website: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). Four browser tools — lead scoring, outreach, follow-up plan and quote — in 12 interface languages. Paste a CSV, get the T0-T3 tiering, then the first touch, the follow-up dates and the quote. Nothing to install, and nothing leaves your browser.
 
 Nineteen script files: eighteen business scripts, one of them the quoting engine, plus a privacy guard script (`check_private_data.py`, scans for real customer data before you commit). Standard library only. Python 3.10+.
 
@@ -277,9 +277,9 @@ All eighteen business scripts (`lead_score` / `outreach_gen` / `followup_plan` /
 
 Star it. Top-right corner. That's the whole ask. It's also how you find this again in six months, when you've forgotten the name and need the follow-up plan at 11pm.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[View the full Star History chart](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[View the full Star History chart](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -313,7 +313,7 @@ Use it, change it, sell with it. Keep the credit line. One caveat: none of this 
 
 ## Questions & contributions
 
-**Open an issue: https://github.com/6hn68/zero-to-trade/issues**
+**Open an issue: https://github.com/Lukus6/zero-to-trade/issues**
 
 Something in here wrong? Say so, that counts as a contribution. Selling into a market this repo has never heard of? That's a PR I actually want. Think the whole method is off? Argue with me in an issue, I'd rather be wrong out loud.
 
