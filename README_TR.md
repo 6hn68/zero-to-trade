@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · **Türkçe** · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **"Hangi ülkeyi seçeceğim ki?" sorusundan "para hesaba geçti" anına kadar yedi aşama. Üstüne sıkıcı kısımları sizin yerinize yapan on dokuz Python scripti ve doğrudan tarayıcınızda çalışan dört araçlı bir web sitesi. Hiçbir deneyim varsayılmıyor. Bütün mesele de bu.**
 
@@ -32,7 +32,7 @@ Satın alınacak kurs yok. Ücretli paket yok. E-posta duvarı yok. MIT lisansl�
 
 4. adımdan sonra elinizde gerçekten gönderebileceğiniz bir ilk temas e-postası olur; 5. adımdan sonra önümüzdeki 6 gün boyunca her gün ne yapacağınızı bilirsiniz.
 
-Python yok mu? Web sitesini açın: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/) (ya da yerel kopyada [`index.html`](index.html) dosyasına çift tıklayın). Sitede tarayıcıda çalışan dört araç var — potansiyel müşteri puanlama, ilk temas, takip planı ve teklif — scriptlerle aynı kurallarla; arayüz de 12 dilde (sağ üstteki menü). Örnek listeyi yükleyin → puanlayıp T0'larınızı bulun → ilk temas mesajını oluşturup kopyalayın → `[ ]` yer tutucularını kendi adınız, şirketiniz ve WhatsApp numaranızla değiştirin → D0/D2/D5 takiplerini planlayın → yanıt gelince teklif verin. Hiçbir şey yüklenmez: listeniz tarayıcıdan asla çıkmaz. Sitedeki ilk temas metni İngilizce ve Çince referansıyla gelir; İspanyolca, Portekizce veya Arapça metin için `outreach_gen.py --lang es/pt/ar` kullanın.
+Python yok mu? Web sitesini açın: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/) (ya da yerel kopyada [`index.html`](index.html) dosyasına çift tıklayın). Sitede tarayıcıda çalışan dört araç var — potansiyel müşteri puanlama, ilk temas, takip planı ve teklif — scriptlerle aynı kurallarla; arayüz de 12 dilde (sağ üstteki menü). Örnek listeyi yükleyin → puanlayıp T0'larınızı bulun → ilk temas mesajını oluşturup kopyalayın → `[ ]` yer tutucularını kendi adınız, şirketiniz ve WhatsApp numaranızla değiştirin → D0/D2/D5 takiplerini planlayın → yanıt gelince teklif verin. Hiçbir şey yüklenmez: listeniz tarayıcıdan asla çıkmaz. Sitedeki ilk temas metni İngilizce ve Çince referansıyla gelir; İspanyolca, Portekizce veya Arapça metin için `outreach_gen.py --lang es/pt/ar` kullanın.
 
 ---
 
@@ -81,7 +81,7 @@ Aşama dokümanları `docs/` klasöründedir; her aşamaya bir dosya ve hepsi ay
 
 ## 30 saniyede başlangıç
 
-**Python kurmak istemiyor musunuz?** Web sitesini açın: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Dört tarayıcı aracı — potansiyel müşteri puanlama, ilk temas, takip planı ve teklif — 12 arayüz dilinde. Bir CSV yapıştırın, T0-T3 seviyelendirmesini alın, ardından ilk temas metnini, takip tarihlerini ve teklifi. Kurulacak bir şey yok ve tarayıcınızdan hiçbir şey çıkmıyor.
+**Python kurmak istemiyor musunuz?** Web sitesini açın: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). Dört tarayıcı aracı — potansiyel müşteri puanlama, ilk temas, takip planı ve teklif — 12 arayüz dilinde. Bir CSV yapıştırın, T0-T3 seviyelendirmesini alın, ardından ilk temas metnini, takip tarihlerini ve teklifi. Kurulacak bir şey yok ve tarayıcınızdan hiçbir şey çıkmıyor.
 
 On dokuz script dosyası: biri teklif motoru olan on sekiz iş scripti ve bir gizlilik koruyucu script (`check_private_data.py`, commit etmeden önce gerçek müşteri verisini tarar). Yalnızca standart kütüphane. Python 3.10+.
 
@@ -275,9 +275,9 @@ On sekiz iş scriptinin tamamı (`lead_score` / `outreach_gen` / `followup_plan`
 
 Yıldız verin. Sağ üst köşede. Tüm istediğimiz bu. Altı ay sonra adını unuttuğunuzda ve gece 11'de takip planına ihtiyaç duyduğunuzda bu depoyu yeniden bulmanın yolu da bu.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[Star History grafiğinin tamamını görüntüleyin](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Star History grafiğinin tamamını görüntüleyin](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -312,7 +312,7 @@ Kullanın, değiştirin, onunla satış yapın. Atıf satırını koruyun. Tek b
 
 ## Sorular ve katkılar
 
-**Bir issue açın: https://github.com/6hn68/zero-to-trade/issues**
+**Bir issue açın: https://github.com/Lukus6/zero-to-trade/issues**
 
 Burada yanlış bir şey mi var? Söyleyin; bu da bir katkı sayılır. Bu deponun adını bile duymadığı bir pazara mı satış yapıyorsunuz? İşte gerçekten görmek istediğim PR bu. Yöntemin tamamının hatalı olduğunu mu düşünüyorsunuz? Bir issue'da benimle tartışın; yanılıyorsam bunu yüksek sesle duymayı tercih ederim.
 
