@@ -225,7 +225,7 @@ Happy to take feedback, especially from people selling into markets the docs don
 统一格式，两篇文档里都按这个来：
 
 ```
-https://github.com/6hn68/zero-to-trade?utm_source=<SOURCE>&utm_medium=<MEDIUM>&utm_campaign=launch
+https://github.com/Lukus6/zero-to-trade?utm_source=<SOURCE>&utm_medium=<MEDIUM>&utm_campaign=launch
 ```
 
 | 渠道 | utm_source | utm_medium |
@@ -254,7 +254,7 @@ GitHub 自己不解析 UTM，光加参数没用——必须自己记一张表（
 | 花了多久 | 分钟数，回头算"这渠道值不值"用 |
 | 备注 | 有没有人评论、有没有人开 issue |
 
-- 想省事就每天拉一次数：`gh api repos/6hn68/zero-to-trade | grep stargazers_count`
+- 想省事就每天拉一次数：`gh api repos/Lukus6/zero-to-trade | grep stargazers_count`
 - 单渠道连发 4 次、带 UTM 点击有几十次但 star 是 0，就说明"人来了但不想点"，问题在仓库页不在渠道。
 - 别为了填表而填表。这张表唯一的作用，是 30 天后回答"哪个渠道该停"。
 
