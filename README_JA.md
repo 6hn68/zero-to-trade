@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · **日本語** · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **「そもそもどの国を選べばいいのか」から「入金が確認できた」まで、7つのステージ。面倒な作業を片づける19本のPythonスクリプトと、ブラウザでそのまま動く4つのツールを備えたWebサイト付き。経験は一切前提にしていません。そこがポイントです。**
 
@@ -32,7 +32,7 @@
 
 ステップ4を終えれば、そのまま送れる初回コンタクトのメールが手元にあります。ステップ5を終えれば、この先6日間、毎日何をすればいいかが分かります。
 
-Pythonがない？ Webサイト [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/) を開いてください（ローカルにコピーした場合は [`index.html`](index.html) をダブルクリック）。ブラウザで動く4つのツール（リードスコアリング、アウトリーチ、フォローアッププラン、見積）があり、ルールはスクリプトと同じ。画面は12言語に対応しています（右上のメニュー）。サンプルリストを読み込む → スコア化してT0を見つける → 初回コンタクトのメッセージを生成してコピー → `[ ]` のプレースホルダーをご自身の名前、会社、WhatsAppに置き換える → D0/D2/D5のフォローを計画 → 返信が来たら見積。アップロードは一切なし。リストがブラウザの外に出ることはありません。Webサイトの初回コンタクト文面は英語に中国語の参考訳付きです。スペイン語、ポルトガル語、アラビア語の文面が必要なら `outreach_gen.py --lang es/pt/ar` をお使いください。
+Pythonがない？ Webサイト [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/) を開いてください（ローカルにコピーした場合は [`index.html`](index.html) をダブルクリック）。ブラウザで動く4つのツール（リードスコアリング、アウトリーチ、フォローアッププラン、見積）があり、ルールはスクリプトと同じ。画面は12言語に対応しています（右上のメニュー）。サンプルリストを読み込む → スコア化してT0を見つける → 初回コンタクトのメッセージを生成してコピー → `[ ]` のプレースホルダーをご自身の名前、会社、WhatsAppに置き換える → D0/D2/D5のフォローを計画 → 返信が来たら見積。アップロードは一切なし。リストがブラウザの外に出ることはありません。Webサイトの初回コンタクト文面は英語に中国語の参考訳付きです。スペイン語、ポルトガル語、アラビア語の文面が必要なら `outreach_gen.py --lang es/pt/ar` をお使いください。
 
 ---
 
@@ -81,7 +81,7 @@ Pythonがない？ Webサイト [6hn68.github.io/zero-to-trade](https://6hn68.gi
 
 ## 30秒クイックスタート
 
-**Pythonをインストールしたくない？** Webサイトを開いてください：[6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/)。ブラウザで動く4つのツール（リードスコアリング、アウトリーチ、フォローアッププラン、見積）を、12の表示言語で。CSVを貼り付ければT0〜T3のティア分けが出て、続けて初回コンタクト、フォローの日程、見積まで。インストール不要で、ブラウザの外には何も出ません。
+**Pythonをインストールしたくない？** Webサイトを開いてください：[Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/)。ブラウザで動く4つのツール（リードスコアリング、アウトリーチ、フォローアッププラン、見積）を、12の表示言語で。CSVを貼り付ければT0〜T3のティア分けが出て、続けて初回コンタクト、フォローの日程、見積まで。インストール不要で、ブラウザの外には何も出ません。
 
 スクリプトファイルは19本：業務スクリプト18本（うち1本は見積エンジン）と、プライバシーガードのスクリプト（`check_private_data.py`。コミット前に実在の顧客データがないかスキャンします）。標準ライブラリのみ。Python 3.10以上。
 
@@ -275,9 +275,9 @@ V20は次のバージョンを待つ必要はありません。10回の堅牢化
 
 Starをお願いします。右上です。お願いはそれだけ。6か月後、名前を忘れてしまい、夜11時にフォローアッププランが必要になったとき、ここを見つけ直す手がかりにもなります。
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[Star Historyのグラフ全体を見る](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Star Historyのグラフ全体を見る](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -311,7 +311,7 @@ READMEは12言語で提供しており、Webサイトの画面も同じく12言�
 
 ## 質問と貢献
 
-**issueを立ててください：https://github.com/6hn68/zero-to-trade/issues**
+**issueを立ててください：https://github.com/Lukus6/zero-to-trade/issues**
 
 間違っているところがありますか？ 遠慮なく指摘してください。それも立派な貢献です。このリポジトリがまだ知らない市場で売っていますか？ それこそ私が本当に欲しいPRです。そもそも手法全体がずれていると思いますか？ issueで議論しましょう。黙って正しいふりをするより、堂々と間違うほうがいいと思っています。
 
