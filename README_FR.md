@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · **Français** · [العربية](README_AR.md) · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **Sept étapes, de « mais quel pays je choisis ? » à « l'argent est arrivé ». Plus dix-neuf scripts Python qui s'occupent des parties ennuyeuses, et un site web avec quatre outils qui tournent directement dans votre navigateur. Aucune expérience requise. C'est tout l'intérêt.**
 
@@ -32,7 +32,7 @@ Inutile de lire la documentation d'abord. Sept étapes, une ligne chacune, une c
 
 Après l'étape 4, vous avez en main un e-mail de premier contact réellement envoyable ; après l'étape 5, vous savez quoi faire chaque jour pendant les 6 jours suivants.
 
-Pas de Python ? Ouvrez le site, [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/) (ou double-cliquez sur [`index.html`](index.html) dans une copie locale). Il propose quatre outils qui tournent dans le navigateur — scoring des prospects, prospection, plan de relance et devis — avec les mêmes règles que les scripts, et l'interface existe en 12 langues (menu en haut à droite). Chargez la liste d'exemple → notez-la et repérez vos T0 → générez le message de premier contact et copiez-le → remplacez les champs `[ ]` par votre nom, votre entreprise et votre WhatsApp → planifiez les relances D0/D2/D5 → chiffrez quand ils répondent. Rien n'est envoyé nulle part : votre liste ne quitte jamais le navigateur. Sur le site, le texte de premier contact est en anglais avec une référence en chinois ; pour un texte en espagnol, en portugais ou en arabe, utilisez `outreach_gen.py --lang es/pt/ar`.
+Pas de Python ? Ouvrez le site, [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/) (ou double-cliquez sur [`index.html`](index.html) dans une copie locale). Il propose quatre outils qui tournent dans le navigateur — scoring des prospects, prospection, plan de relance et devis — avec les mêmes règles que les scripts, et l'interface existe en 12 langues (menu en haut à droite). Chargez la liste d'exemple → notez-la et repérez vos T0 → générez le message de premier contact et copiez-le → remplacez les champs `[ ]` par votre nom, votre entreprise et votre WhatsApp → planifiez les relances D0/D2/D5 → chiffrez quand ils répondent. Rien n'est envoyé nulle part : votre liste ne quitte jamais le navigateur. Sur le site, le texte de premier contact est en anglais avec une référence en chinois ; pour un texte en espagnol, en portugais ou en arabe, utilisez `outreach_gen.py --lang es/pt/ar`.
 
 ---
 
@@ -81,7 +81,7 @@ Les documents d'étape se trouvent dans `docs/`, un fichier par étape, tous con
 
 ## Démarrage en 30 secondes
 
-**Vous ne voulez pas installer Python ?** Ouvrez le site : [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). Quatre outils dans le navigateur — scoring des prospects, prospection, plan de relance et devis — avec une interface en 12 langues. Collez un CSV, obtenez le classement T0-T3, puis le premier contact, les dates de relance et le devis. Rien à installer, et rien ne quitte votre navigateur.
+**Vous ne voulez pas installer Python ?** Ouvrez le site : [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). Quatre outils dans le navigateur — scoring des prospects, prospection, plan de relance et devis — avec une interface en 12 langues. Collez un CSV, obtenez le classement T0-T3, puis le premier contact, les dates de relance et le devis. Rien à installer, et rien ne quitte votre navigateur.
 
 Dix-neuf fichiers de scripts : dix-huit scripts métier, dont le moteur de devis, plus un script garde-fou de confidentialité (`check_private_data.py`, qui recherche de vraies données clients avant chaque commit). Bibliothèque standard uniquement. Python 3.10+.
 
@@ -275,9 +275,9 @@ Les dix-huit scripts métier (`lead_score` / `outreach_gen` / `followup_plan` / 
 
 Mettez une étoile. En haut à droite. C'est tout ce que je demande. C'est aussi comme ça que vous le retrouverez dans six mois, quand vous aurez oublié le nom et qu'il vous faudra le plan de relance à 23 h.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[Voir le graphique complet de l'historique des étoiles](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[Voir le graphique complet de l'historique des étoiles](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -311,7 +311,7 @@ Utilisez-le, modifiez-le, vendez avec. Gardez la mention de crédit. Une réserv
 
 ## Questions et contributions
 
-**Ouvrez une issue : https://github.com/6hn68/zero-to-trade/issues**
+**Ouvrez une issue : https://github.com/Lukus6/zero-to-trade/issues**
 
 Quelque chose est faux ici ? Dites-le, ça compte comme une contribution. Vous vendez sur un marché dont ce dépôt n'a jamais entendu parler ? C'est exactement le genre de PR que j'attends. Vous pensez que toute la méthode est à côté de la plaque ? Venez en débattre dans une issue, je préfère avoir tort à voix haute.
 
