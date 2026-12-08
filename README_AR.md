@@ -4,7 +4,7 @@
 
 [中文](README.md) · [English](README_EN.md) · [Español](README_ES.md) · [Português](README_PT.md) · [Français](README_FR.md) · **العربية** · [Русский](README_RU.md) · [Deutsch](README_DE.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Bahasa Indonesia](README_ID.md)
 
-![CI](https://github.com/6hn68/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
+![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-306998)
 
 **سبع مراحل، من "أيّ بلد أختار؟" إلى "وصل المال". إضافةً إلى تسعة عشر سكربت بايثون تقوم بالعمل المملّ، وموقعٍ فيه أربع أدوات تعمل مباشرةً في متصفّحك. لا يُفترض أيّ خبرة سابقة. هذه هي الفكرة.**
 
@@ -66,7 +66,7 @@
 ---
 ## البدء السريع في 30 ثانية
 
-**لا تريد تثبيت بايثون؟** افتح الموقع: [6hn68.github.io/zero-to-trade](https://6hn68.github.io/zero-to-trade/). فيه أربع أدوات تعمل في المتصفّح — تصنيف العملاء المحتملين، ورسالة التواصل الأولى، وخطّة المتابعة، والتسعير — بواجهة متاحة بـ12 لغة. الصق ملف CSV واحصل على تصنيف T0-T3. لا شيء لتثبيته، ولا تغادر قائمتك متصفّحك.
+**لا تريد تثبيت بايثون؟** افتح الموقع: [Lukus6.github.io/zero-to-trade](https://Lukus6.github.io/zero-to-trade/). فيه أربع أدوات تعمل في المتصفّح — تصنيف العملاء المحتملين، ورسالة التواصل الأولى، وخطّة المتابعة، والتسعير — بواجهة متاحة بـ12 لغة. الصق ملف CSV واحصل على تصنيف T0-T3. لا شيء لتثبيته، ولا تغادر قائمتك متصفّحك.
 
 هناك 19 ملفات سكربت: ثمانية عشر سكربت أعمال، أحدها محرّك التسعير، إضافةً إلى سكربت حارس الخصوصية (`check_private_data.py`، يفحص بيانات العملاء الحقيقية قبل أن تنشر). بالمكتبة القياسية فقط. بايثون 3.10+.
 
@@ -257,9 +257,9 @@ zero-to-trade/
 
 امنحه نجمة. في الزاوية العلوية اليمنى. هذا هو الطلب كلّه. وهكذا أيضًا تجده مجدّدًا بعد ستّة أشهر، حين تنسى الاسم وتحتاج إلى خطّة المتابعة في الحادية عشرة ليلًا.
 
-![Stars](https://img.shields.io/github/stars/6hn68/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/6hn68/zero-to-trade)
+![Stars](https://img.shields.io/github/stars/Lukus6/zero-to-trade?style=social) ![Last Commit](https://img.shields.io/github/last-commit/Lukus6/zero-to-trade)
 
-[اعرض مخطّط Star History الكامل](https://www.star-history.com/#6hn68/zero-to-trade&Date)
+[اعرض مخطّط Star History الكامل](https://www.star-history.com/#Lukus6/zero-to-trade&Date)
 
 ---
 
@@ -316,7 +316,7 @@ zero-to-trade/
 
 ## الأسئلة والمساهمات
 
-**افتح issue: https://github.com/6hn68/zero-to-trade/issues**
+**افتح issue: https://github.com/Lukus6/zero-to-trade/issues**
 
 هل وجدت شيئًا خاطئًا هنا؟ قل ذلك — فهذا بحدّ ذاته مساهمة. هل تبيع في سوق لم يسمع به هذا المستودع من قبل؟ فهذه هي المساهمة التي أريدها فعلًا. هل تظنّ أنّ المنهج كلّه خاطئ؟ جادلني في issue؛ فأنا أفضّل أن أكون مخطئًا بصوت عالٍ.
 
