@@ -1,0 +1,11 @@
+{
+  "company": "Example Radial Works (fictional)",
+  "categories": ["TBR", "OTR"],
+  "sizes": ["295/80R22.5", "11R22.5", "275/80R22.5", "385/65R22.5", "17.5R25"],
+  "certs": ["ECE", "INMETRO", "INEN", "DOT", "GCC"],
+  "markets": ["Brazil", "Peru", "Chile", "Ecuador", "Colombia", "Morocco", "Honduras"],
+  "moq_containers": 1,
+  "capacity_containers_month": 4,
+  "price_band": "mid",
+  "keywords": ["mining", "intercity bus", "homologation", "haul roads"]
+}

@@ -1,0 +1,16 @@
+{
+  "_note": "Graded by hand: 2 = would contact first, 1 = worth a try, 0 = wrong fit. Buyers not listed are 0.",
+  "data/profile.example.json": {
+    "Kilima Truck Parts": 2, "Djibouti Transit Supply": 2, "Lusaka Highway Tyres": 2,
+    "Apapa Wheels Ltd": 2, "Dar Tyre Centre": 2, "Basra Gate Trading": 2,
+    "Ikeja Haulage": 1, "Pwani Fleet Services": 1, "Tema Tyre Hub": 1,
+    "Gulf Road Supply LLC": 1, "Douala Pneu Afrique": 1, "Maputo Corridor Tyres": 1,
+    "Cortes Truck Tires": 1, "Bogota Rutas": 1, "Andes Llantas SAC": 1,
+    "Alex Delta Tyres": 1, "Freetown Mining Logistics": 1
+  },
+  "data/profile_latam.example.json": {
+    "Santos Pneus Comercio": 2, "Andes Llantas SAC": 2, "Costa Pacifico Llantas": 2,
+    "Bogota Rutas": 2, "Cortes Truck Tires": 2, "Casablanca Poids Lourds": 2,
+    "Mineros del Sur": 1, "Gulf Road Supply LLC": 1, "Desert Line Transport": 1
+  }
+}

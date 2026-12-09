@@ -1,0 +1,11 @@
+{
+  "company": "Example Tyre Export Co (fictional)",
+  "categories": ["TBR"],
+  "sizes": ["315/80R22.5", "12R22.5", "11R22.5", "295/80R22.5"],
+  "certs": ["GCC", "SONCAP", "DOT"],
+  "markets": ["Kenya", "Tanzania", "Nigeria", "UAE", "Saudi Arabia", "Iraq", "Zambia", "Djibouti"],
+  "moq_containers": 1,
+  "capacity_containers_month": 5,
+  "price_band": "budget",
+  "keywords": ["long haul", "fleet", "mixed containers", "trailer"]
+}

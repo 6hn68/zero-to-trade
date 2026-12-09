@@ -1,0 +1,818 @@
+[
+ {
+  "name": "Kilima Truck Parts",
+  "country": "Kenya",
+  "type": "importer",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5",
+   "12R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 4,
+  "price_band": "budget",
+  "description": "Importer of truck and bus radial tyres for long haul fleets on the Mombasa Nairobi corridor. Buys mixed containers 315/80R22.5 and 12R22.5.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@kilimatruckparts.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   },
+   {
+    "type": "email",
+    "value": "owner.private@mail.example",
+    "source": "",
+    "personal": true
+   }
+  ]
+ },
+ {
+  "name": "Pwani Fleet Services",
+  "country": "Kenya",
+  "type": "fleet",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 1,
+  "price_band": "mid",
+  "description": "Transport company running 140 trucks, buys tyres direct for own fleet, steer and drive axle positions.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@pwanifleetservices.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Dar Tyre Centre",
+  "country": "Tanzania",
+  "type": "distributor",
+  "categories": [
+   "TBR",
+   "PCR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "11R22.5",
+   "195/65R15"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 3,
+  "price_band": "budget",
+  "description": "Distributor with three branches, truck radial and passenger tyres, price sensitive, mixed sizes per container.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@dartyrecentre.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Lakeside Motors",
+  "country": "Uganda",
+  "type": "retailer",
+  "categories": [
+   "PCR"
+  ],
+  "sizes": [
+   "195/65R15",
+   "205/55R16"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 1,
+  "price_band": "mid",
+  "description": "Car tyre shop and fitting centre in Kampala, passenger tyres only.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@lakesidemotors.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Apapa Wheels Ltd",
+  "country": "Nigeria",
+  "type": "importer",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "1200R20"
+  ],
+  "certs_required": [
+   "SONCAP"
+  ],
+  "typical_order_containers": 5,
+  "price_band": "budget",
+  "description": "Large importer of truck tyres 12R22.5 and 12.00R20 bias replacement radial for tipper and trailer, SONCAP certificate required.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@apapawheelsltd.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Ikeja Haulage",
+  "country": "Nigeria",
+  "type": "fleet",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "12R22.5"
+  ],
+  "certs_required": [
+   "SONCAP"
+  ],
+  "typical_order_containers": 2,
+  "price_band": "budget",
+  "description": "Haulage fleet, tanker and trailer trucks, needs SONCAP documents for every shipment.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@ikejahaulage.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Tema Tyre Hub",
+  "country": "Ghana",
+  "type": "wholesaler",
+  "categories": [
+   "TBR",
+   "LTR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "315/80R22.5",
+   "7.50R16"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 3,
+  "price_band": "mid",
+  "description": "Wholesaler supplying truck radial and light truck tyres to dealers across Ghana and Burkina Faso.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@tematyrehub.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Gulf Road Supply LLC",
+  "country": "UAE",
+  "type": "distributor",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5",
+   "385/65R22.5",
+   "295/80R22.5"
+  ],
+  "certs_required": [
+   "GCC"
+  ],
+  "typical_order_containers": 6,
+  "price_band": "mid",
+  "description": "Jebel Ali based distributor, re-exports truck tyres to Oman, Iraq and East Africa. GCC certification mandatory.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@gulfroadsupplyllc.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Al Noor Tyres Trading",
+  "country": "Saudi Arabia",
+  "type": "importer",
+  "categories": [
+   "TBR",
+   "PCR"
+  ],
+  "sizes": [
+   "315/80R22.5",
+   "12R22.5"
+  ],
+  "certs_required": [
+   "GCC",
+   "SASO"
+  ],
+  "typical_order_containers": 4,
+  "price_band": "mid",
+  "description": "Importer in Dammam, truck and passenger radial, SASO and GCC marks required, desert heat compound preferred.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@alnoortyrestrading.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Desert Line Transport",
+  "country": "Saudi Arabia",
+  "type": "fleet",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5"
+  ],
+  "certs_required": [
+   "GCC"
+  ],
+  "typical_order_containers": 2,
+  "price_band": "premium",
+  "description": "Fleet of 300 tractors, buys premium long haul tyres, tracks cost per kilometre.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@desertlinetranspor.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Basra Gate Trading",
+  "country": "Iraq",
+  "type": "importer",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "315/80R22.5",
+   "1200R20"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 3,
+  "price_band": "budget",
+  "description": "Importer via Umm Qasr, truck tyres for construction and fuel transport, cash buyer, mixed loads.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@basragatetrading.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Muscat Tyre House",
+  "country": "Oman",
+  "type": "retailer",
+  "categories": [
+   "PCR",
+   "LTR"
+  ],
+  "sizes": [
+   "265/65R17",
+   "7.50R16"
+  ],
+  "certs_required": [
+   "GCC"
+  ],
+  "typical_order_containers": 1,
+  "price_band": "mid",
+  "description": "Retail chain for SUV and light truck tyres.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@muscattyrehouse.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Andes Llantas SAC",
+  "country": "Peru",
+  "type": "importer",
+  "categories": [
+   "TBR",
+   "OTR"
+  ],
+  "sizes": [
+   "295/80R22.5",
+   "12R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 3,
+  "price_band": "mid",
+  "description": "Importer in Callao, truck radial for mining haul roads and OTR tyres for loaders.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@andesllantassac.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Mineros del Sur",
+  "country": "Chile",
+  "type": "fleet",
+  "categories": [
+   "OTR"
+  ],
+  "sizes": [
+   "17.5R25",
+   "23.5R25"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 1,
+  "price_band": "premium",
+  "description": "Mining contractor buying OTR loader tyres, needs tonne-km rated product.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@minerosdelsur.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Costa Pacifico Llantas",
+  "country": "Ecuador",
+  "type": "distributor",
+  "categories": [
+   "TBR",
+   "PCR"
+  ],
+  "sizes": [
+   "295/80R22.5",
+   "11R22.5",
+   "205/55R16"
+  ],
+  "certs_required": [
+   "INEN"
+  ],
+  "typical_order_containers": 2,
+  "price_band": "budget",
+  "description": "Distributor through Guayaquil, truck and car tyres, INEN certification on import.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@costapacificollant.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Bogota Rutas",
+  "country": "Colombia",
+  "type": "wholesaler",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "295/80R22.5",
+   "11R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 2,
+  "price_band": "mid",
+  "description": "Wholesaler of truck radial tyres for intercity bus and freight, ships through Buenaventura.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@bogotarutas.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Santos Pneus Comercio",
+  "country": "Brazil",
+  "type": "importer",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "295/80R22.5",
+   "275/80R22.5"
+  ],
+  "certs_required": [
+   "INMETRO"
+  ],
+  "typical_order_containers": 4,
+  "price_band": "mid",
+  "description": "Importer in Santos, truck tyres, INMETRO required, anti-dumping duty applies to Chinese TBR.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@santospneuscomerci.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Cortes Truck Tires",
+  "country": "Honduras",
+  "type": "distributor",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "11R22.5",
+   "295/75R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 2,
+  "price_band": "budget",
+  "description": "Distributor at Puerto Cortes serving Central America, DOT marked truck tyres.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@cortestrucktires.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Kingston Auto Supply",
+  "country": "Jamaica",
+  "type": "retailer",
+  "categories": [
+   "PCR"
+  ],
+  "sizes": [
+   "195/65R15"
+  ],
+  "certs_required": [
+   "DOT"
+  ],
+  "typical_order_containers": 1,
+  "price_band": "budget",
+  "description": "Car parts and passenger tyre retailer.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@kingstonautosupply.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Freetown Mining Logistics",
+  "country": "Sierra Leone",
+  "type": "fleet",
+  "categories": [
+   "TBR",
+   "OTR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "1200R24"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 1,
+  "price_band": "mid",
+  "description": "Logistics for iron ore mine, dump trucks on 12.00R24 and haulage on 12R22.5.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@freetownmininglogi.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Douala Pneu Afrique",
+  "country": "Cameroon",
+  "type": "importer",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "315/80R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 3,
+  "price_band": "budget",
+  "description": "Importer serving Cameroon, Chad and Central African Republic transit trucks.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@doualapneuafrique.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Maputo Corridor Tyres",
+  "country": "Mozambique",
+  "type": "distributor",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5",
+   "12R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 2,
+  "price_band": "mid",
+  "description": "Distributor on the Beira and Maputo corridors, cross border trucks to Zimbabwe and Zambia.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@maputocorridortyre.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Durban Retread Co",
+  "country": "South Africa",
+  "type": "retreader",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 1,
+  "price_band": "premium",
+  "description": "Retreading plant, buys premium casings only, strict casing warranty.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@durbanretreadco.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Lusaka Highway Tyres",
+  "country": "Zambia",
+  "type": "importer",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "315/80R22.5",
+   "11R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 3,
+  "price_band": "budget",
+  "description": "Importer bringing truck tyres via Dar es Salaam port for copperbelt haulage.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@lusakahighwaytyres.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Casablanca Poids Lourds",
+  "country": "Morocco",
+  "type": "distributor",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5",
+   "385/65R22.5"
+  ],
+  "certs_required": [
+   "ECE"
+  ],
+  "typical_order_containers": 3,
+  "price_band": "mid",
+  "description": "Distributor of heavy truck tyres with E-mark homologation.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@casablancapoidslou.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Alex Delta Tyres",
+  "country": "Egypt",
+  "type": "importer",
+  "categories": [
+   "TBR",
+   "PCR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "195/65R15"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 2,
+  "price_band": "budget",
+  "description": "Importer through Alexandria, truck and car tyres, letter of credit buyer.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@alexdeltatyres.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Djibouti Transit Supply",
+  "country": "Djibouti",
+  "type": "wholesaler",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "12R22.5",
+   "315/80R22.5"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 4,
+  "price_band": "budget",
+  "description": "Wholesaler feeding Ethiopia bound trucks on the Djibouti Addis corridor.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@djiboutitransitsup.example",
+    "source": "company website contact page"
+   }
+  ]
+ },
+ {
+  "name": "Karachi Heavy Wheels",
+  "country": "Pakistan",
+  "type": "importer",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "1200R20",
+   "11.00R20"
+  ],
+  "certs_required": [
+   "PSQCA"
+  ],
+  "typical_order_containers": 3,
+  "price_band": "budget",
+  "description": "Importer of tube type truck tyres 12.00R20 and 11.00R20.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@karachiheavywheels.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Amman Fleet Parts",
+  "country": "Jordan",
+  "type": "distributor",
+  "categories": [
+   "TBR"
+  ],
+  "sizes": [
+   "315/80R22.5",
+   "13R22.5"
+  ],
+  "certs_required": [
+   "JS"
+  ],
+  "typical_order_containers": 2,
+  "price_band": "mid",
+  "description": "Distributor via Aqaba, truck tyres for Iraq transit trucks.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@ammanfleetparts.example",
+    "source": "company website contact page"
+   },
+   {
+    "type": "phone",
+    "value": "+000 0000 0000",
+    "source": "trade fair exhibitor list"
+   }
+  ]
+ },
+ {
+  "name": "Accra Light Trucks",
+  "country": "Ghana",
+  "type": "retailer",
+  "categories": [
+   "LTR",
+   "PCR"
+  ],
+  "sizes": [
+   "7.50R16",
+   "195/65R15"
+  ],
+  "certs_required": [],
+  "typical_order_containers": 1,
+  "price_band": "budget",
+  "description": "Light truck and minibus tyre retailer.",
+  "contacts": [
+   {
+    "type": "email",
+    "value": "sales@accralighttrucks.example",
+    "source": "company website contact page"
+   }
+  ]
+ }
+]

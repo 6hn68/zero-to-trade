@@ -1,0 +1,20 @@
+{"text": "Dear Sir, kindly quote 2x40HQ 315/80R22.5 and 12R22.5 CIF Mombasa. Payment 30% deposit balance against BL copy. Need shipment within 30 days.", "expected": {"sizes": ["315/80R22.5", "12R22.5"], "quantity": ["2x40HQ"], "port": "Mombasa", "incoterm": "CIF", "payment": "T/T deposit", "lead_time": "within 30 days"}}
+{"text": "hello friend send me price 12r22.5 one container to Lagos", "expected": {"sizes": ["12R22.5"], "quantity": ["1x container"], "port": "Lagos"}}
+{"text": "Pls your best price for truck tyres. thanks", "expected": {}}
+{"text": "We are looking for 295/80R22.5 for our bus fleet, 500 pcs, FOB China or CNF Guayaquil, LC at sight.", "expected": {"sizes": ["295/80R22.5"], "quantity": ["500 pcs"], "port": "Guayaquil", "incoterm": "FOB", "payment": "L/C"}}
+{"text": "Need price list all sizes TBR, we import 4 containers monthly to Dar es Salaam", "expected": {"quantity": ["4x container"], "port": "Dar es Salaam"}}
+{"text": "Good day. Quote 11R22.5 and 295/75R22.5 DOT, 1x40HQ, CIF Puerto Cortes. TT.", "expected": {"sizes": ["11R22.5", "295/75R22.5"], "quantity": ["1x40HQ"], "port": "Puerto Cortes", "incoterm": "CIF", "payment": "T/T"}}
+{"text": "salam, 315/80 r22.5 GCC approved, 3 x 40 HC to Jebel Ali, delivery before March", "expected": {"sizes": ["315/80R22.5"], "quantity": ["3x40HQ"], "port": "Jebel Ali", "lead_time": "delivery before march"}}
+{"text": "Can you supply 12.00R20 tube type? 2 containers Umm Qasr, cash against documents", "expected": {"sizes": ["12.00R20"], "quantity": ["2x container"], "port": "Umm Qasr", "payment": "CAD"}}
+{"text": "Interested in your 385/65R22.5 trailer tyre. What is MOQ and price EXW?", "expected": {"sizes": ["385/65R22.5"], "incoterm": "EXW"}}
+{"text": "Hi we want 200 tyres 315/80R22.5 drive pattern, port Djibouti, payment by bank transfer", "expected": {"sizes": ["315/80R22.5"], "quantity": ["200 pcs"], "port": "Djibouti", "payment": "T/T"}}
+{"text": "Send catalogue and prices, we are distributor in Zambia", "expected": {}}
+{"text": "1x20GP 7.50R16 light truck, CFR Tema, 50% advance", "expected": {"sizes": ["7.50R16"], "quantity": ["1x20GP"], "port": "Tema", "incoterm": "CFR", "payment": "T/T deposit"}}
+{"text": "Request quotation: 13R22.5 x 120 pcs and 315/80R22.5 x 300 pcs, CIF Aqaba, shipment in 6 weeks", "expected": {"sizes": ["13R22.5", "315/80R22.5"], "port": "Aqaba", "incoterm": "CIF", "lead_time": "in 6 weeks", "quantity": ["120 pcs", "300 pcs"]}}
+{"text": "we need 40 feet container mixed sizes 12R22.5 11R22.5, D/P accepted?", "expected": {"sizes": ["12R22.5", "11R22.5"], "quantity": ["1x40GP"], "payment": "D/P"}}
+{"text": "Price for 17.5R25 loader tyres, 40 pcs, CIF Callao", "expected": {"sizes": ["17.5R25"], "quantity": ["40 pcs"], "port": "Callao", "incoterm": "CIF"}}
+{"text": "Is 275/80R22.5 INMETRO certified? We buy 2 containers per month for Santos", "expected": {"sizes": ["275/80R22.5"], "quantity": ["2x container"], "port": "Santos"}}
+{"text": "Quote FOB for 295/80R22.5, 1 x 40HQ, payment western union", "expected": {"sizes": ["295/80R22.5"], "quantity": ["1x40HQ"], "incoterm": "FOB", "payment": "Western Union"}}
+{"text": "Dear, I want buy tyre for my trucks 22.5 size, how much?", "expected": {}}
+{"text": "Need urgent 12R22.5 18PR, 5x40HQ, CIF Douala, LC 90 days, ship within 20 days", "expected": {"sizes": ["12R22.5"], "quantity": ["5x40HQ"], "port": "Douala", "incoterm": "CIF", "payment": "L/C", "lead_time": "within 20 days"}}
+{"text": "Hello, quotation 315/80R22.5 & 385/65R22.5 to Casablanca, E-mark needed, 2 containers, payment TT 30/70", "expected": {"sizes": ["315/80R22.5", "385/65R22.5"], "quantity": ["2x container"], "port": "Casablanca", "payment": "T/T"}}

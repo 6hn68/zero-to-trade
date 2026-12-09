@@ -1,0 +1,47 @@
+$ python -m tradekit match data/profile.example.json data/buyers.example.json --top 3
+ 1. 1.000  Kilima Truck Parts (Kenya)
+      target market (Kenya); sizes 2/2 match; orders 4 ctr, meets MOQ; budget price band; importer
+      email: sales@kilimatruckparts.example  [company website contact page]
+      phone: +000 0000 0000  [trade fair exhibitor list]
+ 2. 1.000  Djibouti Transit Supply (Djibouti)
+      target market (Djibouti); sizes 2/2 match; orders 4 ctr, meets MOQ; budget price band; wholesaler
+      email: sales@djiboutitransitsup.example  [company website contact page]
+ 3. 1.000  Lusaka Highway Tyres (Zambia)
+      target market (Zambia); sizes 3/3 match; orders 3 ctr, meets MOQ; budget price band; importer
+      email: sales@lusakahighwaytyres.example  [company website contact page]
+      phone: +000 0000 0000  [trade fair exhibitor list]
+
+11 filtered out: Lakeside Motors (category mismatch), Al Noor Tyres Trading (needs SASO), Muscat Tyre House (category mismatch), Mineros del Sur (category mismatch), Costa Pacifico Llantas (needs INEN) ...
+
+$ echo "hi, price for 12R22.5 one container to Lagos" | python -m tradekit inquiry
+score 70/100
+  sizes      12R22.5
+  quantity   1x container
+  port       Lagos
+missing: incoterm, payment, lead_time
+
+Hi there,
+
+Thanks for the inquiry. To get you an exact price I need a few details:
+1. Do you want the price FOB China or CIF/CFR to your port?
+2. What payment terms do you normally use (for example 30% T/T deposit, balance against B/L copy)?
+3. When do you need the goods shipped?
+
+Once I have these I can send the quotation the same day.
+
+$ python -m tradekit quote --exw 118 --qty 240 --inland 350 --port-fees 420 --freight 4200 --insurance 0.003
+  EXW      118.00
+  FOB      121.21
+  CFR      138.71
+  CIF      139.17
+  (insurance 0.46/pc)
+
+$ python -m tradekit quote --offer 135 --term CIF --cost 104 --qty 240 --inland 350 --port-fees 420 --freight 4200 --insurance 0.003
+offer 135.0 CIF: logistics 21.15/pc, profit 9.85/pc = 2363.08 total (7.3%)
+
+$ python -m tradekit load 315/80R22.5 40HQ --kg 68 --history data/load_history.example.json
+315/80R22.5 in 40HQ: 239 pcs (geometry 176 x 1.358 from 2 past loads, same size)
+  weight 16,252 kg of 26,500 kg payload, limited by volume
+
+$ python -m tradekit pi data/order.example.json -o pi.html
+wrote pi.html

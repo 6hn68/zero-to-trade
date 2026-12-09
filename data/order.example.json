@@ -1,0 +1,16 @@
+{
+  "pi_no": "PI-2026-0001",
+  "seller": {"name": "Example Tyre Export Co", "country": "China", "email": "sales@exporter.example"},
+  "buyer": {"name": "Kilima Truck Parts", "country": "Kenya", "email": "sales@kilimatruckparts.example"},
+  "incoterm": "CIF",
+  "port": "Mombasa",
+  "currency": "USD",
+  "items": [
+    {"description": "315/80R22.5 156/150L 20PR", "pattern": "drive", "qty": 120, "unit_price": 139.17},
+    {"description": "12R22.5 152/149L 18PR", "pattern": "all position", "qty": 116, "unit_price": 128.40}
+  ],
+  "payment": "30% T/T deposit, balance against copy of B/L",
+  "deposit_pct": 30,
+  "shipment": "within 30 days after deposit",
+  "valid_days": 15
+}
