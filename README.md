@@ -1,5 +1,7 @@
 # zero-to-trade
 
+[English](README.md) | [简体中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [العربية](README_ar.md) | [Русский](README_ru.md) | [Deutsch](README_de.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Türkçe](README_tr.md) | [Bahasa Indonesia](README_id.md)
+
 Small command line tools for the boring parts of exporting truck tyres:
 who to contact, what a buyer actually asked for, what to quote, how many
 tyres go in the box, and the proforma invoice at the end.
