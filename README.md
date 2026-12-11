@@ -1,10 +1,13 @@
 # zero-to-trade
 
+[![CI](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml/badge.svg)](https://github.com/Lukus6/zero-to-trade/actions/workflows/ci.yml)
+
 [English](README.md) | [简体中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [العربية](README_ar.md) | [Русский](README_ru.md) | [Deutsch](README_de.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Türkçe](README_tr.md) | [Bahasa Indonesia](README_id.md)
 
 Small command line tools for the boring parts of exporting truck tyres:
 who to contact, what a buyer actually asked for, what to quote, how many
-tyres go in the box, and the proforma invoice at the end.
+tyres go in the box, the HS code to declare, and the proforma invoice at
+the end.
 
 Python 3.10+, standard library only, no network. Clone it and run.
 
@@ -96,6 +99,22 @@ the container payload.
 
 Metric sizes are computed from the size string. Inch sizes like `12R22.5`
 and `12.00R20` come from a small table in `tradekit/sizes.py`; add yours.
+
+## hs: which HS code to declare
+
+    $ python -m tradekit hs "new truck tyre 315/80R22.5"
+      401120  new pneumatic tyres, of a kind used on buses or lorries  [high]
+          keywords: truck
+      suggestion only, not a customs ruling; confirm the 8-10 digit code with your broker
+
+The table is the 6-digit HS (2022) subheadings for 4011-4013, checked
+against the UN classification pages. It knows new, retreaded and used
+tyres, inner tubes and flaps, split by vehicle: car 401110, truck/bus
+401120, aircraft 401130, motorcycle 401140, bicycle 401150, agricultural
+401170, construction/mining 401180. `hs --list` prints the whole table.
+National tariffs add their own 7th-10th digits and the boundary cases
+(light truck tyres, solid tyres) genuinely need a broker, so the tool
+says "check" instead of guessing when only one keyword matches.
 
 ## pi: proforma invoice
 

@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 
-from . import buyers, inquiry, load, pi, quote
+from . import buyers, hs, inquiry, load, pi, quote
 
 
 def _json(path):
@@ -78,6 +78,26 @@ def cmd_load(a):
         print(f"  weight {r['weight_kg']:,} kg of {r['payload_kg']:,} kg payload, limited by {r['limited_by']}")
 
 
+def cmd_hs(a):
+    if a.list:
+        for code, desc in hs.list_all():
+            print(f"  {code}  {desc}")
+        return
+    rows = hs.suggest(a.description)
+    if a.json:
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+        return
+    if not rows:
+        print("no suggestion: say what kind of tyre or tube it is "
+              "(new/retreaded/used, truck/car/tractor...)")
+        return
+    for r in rows:
+        print(f"  {r['code']}  {r['description']}  [{r['confidence']}]")
+        print(f"      {r['why']}")
+    print("  suggestion only, not a customs ruling; "
+          "confirm the 8-10 digit code with your broker")
+
+
 def cmd_pi(a):
     html = pi.render(_json(a.order))
     if a.out:
@@ -129,6 +149,12 @@ def main(argv=None):
     i.add_argument("order")
     i.add_argument("-o", "--out")
     i.set_defaults(fn=cmd_pi)
+
+    h = sub.add_parser("hs", help="suggest an HS code for a tyre or tube")
+    h.add_argument("description", nargs="?")
+    h.add_argument("--list", action="store_true", help="print the whole table")
+    h.add_argument("--json", action="store_true")
+    h.set_defaults(fn=cmd_hs)
 
     a = p.parse_args(argv)
     if a.cmd == "quote" and a.offer is None and a.exw is None:

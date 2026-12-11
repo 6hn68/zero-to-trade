@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 - 2026-12-11
+
+Sixth command: `hs`. Suggests a 6-digit HS code for a tyre or tube from
+a plain description (4011 new tyres by vehicle, 4012 retreaded/used,
+4013 inner tubes), 13 tests, `hs --list` prints the table. CI workflow
+added (tests on Python 3.10-3.13, CLI smoke test, offline eval,
+standard-library-only check, privacy check) with a badge in the README.
+
 ## 0.1.0 - 2026-12-09
 
 Rewritten from scratch as `tradekit`, five commands: `match`, `inquiry`,
