@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI smoke test
+        run: |
+          python -m tradekit --help
+          python -m tradekit match data/profile.example.json data/buyers.example.json --top 2
+
+      - name: Offline eval
+        run: python eval/run_eval.py
+
+      - name: Standard library only
+        run: |
+          python - <<'EOF'
+          import ast, pathlib, sys
+          allowed = set(sys.stdlib_module_names) | {"tradekit"}
+          bad = []
+          for path in sorted(pathlib.Path("tradekit").rglob("*.py")):
+              tree = ast.parse(path.read_text(encoding="utf-8"))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Import):
+                      names = [a.name for a in node.names]
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0:
+                      names = [node.module]
+                  else:
+                      continue
+                  for name in names:
+                      if name.split(".")[0] not in allowed:
+                          bad.append(f"{path}: {name}")
+          if bad:
+              print("non-stdlib imports:", *bad, sep="\n  ")
+              sys.exit(1)
+          print("tradekit imports only the standard library")
+          EOF
+
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: No real emails or phone numbers
+        run: |
+          python - <<'EOF'
+          import pathlib, re, sys
+          email = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)")
+          cn_mobile = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
+          ok_domain = re.compile(r"(^|\.)(example(\.(com|net|org))?|test|invalid|localhost|users\.noreply\.github\.com)$", re.I)
+          hits = []
+          for path in sorted(pathlib.Path(".").rglob("*")):
+              if not path.is_file() or ".git" in path.parts:
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for n, line in enumerate(text.splitlines(), 1):
+                  for m in email.finditer(line):
+                      if not ok_domain.search(m.group(1)):
+                          hits.append(f"{path}:{n}: email {m.group(0)}")
+                  if cn_mobile.search(line):
+                      hits.append(f"{path}:{n}: phone-like number")
+                  if "mail" + "to:" in line.lower():
+                      hits.append(f"{path}:{n}: mailto link")
+          if hits:
+              print(*hits, sep="\n")
+              sys.exit(1)
+          print("no real emails, phone numbers or mailto links")
+          EOF
