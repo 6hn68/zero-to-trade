@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 
-from . import buyers, hs, inquiry, load, pi, quote
+from . import buyers, hs, inquiry, load, mcp, pi, quote, sizes
 
 
 def _json(path):
@@ -98,6 +98,25 @@ def cmd_hs(a):
           "confirm the 8-10 digit code with your broker")
 
 
+def cmd_size(a):
+    r = sizes.info(a.size)
+    if a.json:
+        print(json.dumps(r, indent=2, ensure_ascii=False))
+        return
+    print(f"{r['size']}: width {r['width_mm']} mm, "
+          f"diameter {r['diameter_mm']} mm, rim {r['rim_in']} in")
+    print("nearest on the same rim (width diff / diameter diff, mm):")
+    for n in r["nearest"]:
+        print(f"  {n['size']:<14} {n['width_diff_mm']:+} / "
+              f"{n['diameter_diff_mm']:+}  [{n['source']}]")
+    print("nearest by dimensions only; load index and rim width "
+          "still have to match")
+
+
+def cmd_mcp(a):
+    mcp.serve()
+
+
 def cmd_pi(a):
     html = pi.render(_json(a.order))
     if a.out:
@@ -156,10 +175,33 @@ def main(argv=None):
     h.add_argument("--json", action="store_true")
     h.set_defaults(fn=cmd_hs)
 
+    z = sub.add_parser("size", help="tyre size dimensions and nearest sizes")
+    z.add_argument("size")
+    z.add_argument("--json", action="store_true")
+    z.set_defaults(fn=cmd_size)
+
+    s2 = sub.add_parser("mcp", help="serve the tools over MCP (stdio)")
+    s2.set_defaults(fn=cmd_mcp)
+
     a = p.parse_args(argv)
     if a.cmd == "quote" and a.offer is None and a.exw is None:
         p.error("quote needs --exw or --offer")
-    a.fn(a)
+    try:
+        a.fn(a)
+    except FileNotFoundError as e:
+        print(f"error: no such file: {e.filename}", file=sys.stderr)
+        return 2
+    except json.JSONDecodeError as e:
+        print(f"error: not valid JSON ({e.msg}, line {e.lineno})",
+              file=sys.stderr)
+        return 2
+    except KeyError as e:
+        print(f"error: missing field: {e.args[0]}", file=sys.stderr)
+        return 2
+    except (ValueError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

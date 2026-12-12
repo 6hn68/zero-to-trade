@@ -82,6 +82,32 @@
 
 生成一个独立的 HTML 文件，任何浏览器都能打开，也能直接打印成干净的 PDF。每行金额和定金都按数量和单价重新算，不照抄输入里的数。
 
+## hs：报关填哪个 HS 编码
+
+    $ python -m tradekit hs "new truck tyre 315/80R22.5"
+      401120  new pneumatic tyres, of a kind used on buses or lorries  [high]
+
+按一句话描述给 6 位 HS 编码建议（4011 新胎按车型分、4012 翻新/旧胎、
+4013 内胎），对照联合国统计司分类页核过。只是建议，不是海关裁定，
+8-10 位国家码要跟报关行确认。`hs --list` 打印全表。
+
+## size：这个尺寸多大，和它接近的有哪些
+
+    $ python -m tradekit size 315/80R22.5
+
+买家询盘里英制和公制混着写（12R22.5 和 315/80R22.5 接近但不是同一
+条胎）。`size` 打印宽度、外径和同轮辋上最接近的尺寸及差值。只是尺寸
+接近，载重指数和轮辋宽度还得对上，不能直接当替代。
+
+## mcp：让 AI Agent 直接调用
+
+    $ python -m tradekit mcp
+
+把六个工具按 MCP 协议（stdio 上的 JSON-RPC）对外提供：
+`check_inquiry`、`suggest_hs_code`、`quote_ladder`、`plan_load`、
+`match_buyers`、`size_info`。买家匹配的数据直接以 JSON 传入、不读
+文件路径，服务端读不到磁盘上的文件。
+
 ## 效果怎么样
 
 `python eval/run_eval.py` 一秒内重跑下面所有结果。

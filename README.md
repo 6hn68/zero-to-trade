@@ -6,8 +6,9 @@
 
 Small command line tools for the boring parts of exporting truck tyres:
 who to contact, what a buyer actually asked for, what to quote, how many
-tyres go in the box, the HS code to declare, and the proforma invoice at
-the end.
+tyres go in the box, the HS code to declare, what a size measures, and
+the proforma invoice at the end. The same tools are also served over
+MCP, so an AI agent can call them directly.
 
 Python 3.10+, standard library only, no network. Clone it and run.
 
@@ -124,6 +125,30 @@ says "check" instead of guessing when only one keyword matches.
 One self-contained HTML file, opens in any browser, prints cleanly to
 PDF. Line totals and the deposit are computed from quantity and unit
 price, never copied from the input.
+
+## size: what a size measures, and what is close to it
+
+    $ python -m tradekit size 315/80R22.5
+    315/80R22.5: width 315 mm, diameter 1075.5 mm, rim 22.5 in
+    nearest on the same rim (width diff / diameter diff, mm):
+      12R22.5        -15 / +9.5  [table]
+      ...
+
+Buyers mix inch and metric names for near-identical tyres (12R22.5 and
+315/80R22.5 above). `size` prints the dimensions and the nearest sizes
+on the same rim so the two spellings can be compared. Nearest by
+dimensions only: load index and rim width still have to match, so it is
+not a substitution ruling.
+
+## mcp: let an agent call the tools
+
+    $ python -m tradekit mcp
+
+Serves six tools over the Model Context Protocol (JSON-RPC on stdio):
+`check_inquiry`, `suggest_hs_code`, `quote_ladder`, `plan_load`,
+`match_buyers`, `size_info`. Point any MCP client at that command.
+Buyer matching takes the profile and buyer list inline as JSON, not
+file paths, so the server cannot be used to read files off disk.
 
 ## How well does it work
 

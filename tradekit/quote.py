@@ -14,6 +14,11 @@ def ladder(exw_unit, qty, inland_total=0.0, port_total=0.0,
            freight_total=0.0, insurance_rate=0.0, insured_pct=1.1):
     if qty <= 0:
         raise ValueError("qty must be positive")
+    for name, v in (("exw_unit", exw_unit), ("inland_total", inland_total),
+                    ("port_total", port_total),
+                    ("freight_total", freight_total)):
+        if v < 0:
+            raise ValueError(f"{name} must not be negative")
     if not 0 <= insurance_rate < 0.1:
         raise ValueError("insurance_rate looks wrong (expected e.g. 0.003)")
     fob = exw_unit + (inland_total + port_total) / qty
@@ -33,6 +38,10 @@ def counter(offer_unit, term, unit_cost, qty, inland_total=0.0,
             insured_pct=1.1):
     """Profit per unit and in total if we accept `offer_unit` at `term`."""
     term = term.upper()
+    if qty <= 0:
+        raise ValueError("qty must be positive")
+    if offer_unit < 0 or unit_cost < 0:
+        raise ValueError("offer and cost must not be negative")
     if term not in TERMS:
         raise ValueError(f"term must be one of {', '.join(TERMS)}")
     per_unit = 0.0

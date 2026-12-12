@@ -67,3 +67,68 @@ def find_sizes(text):
         if n not in found:
             found.append(n)
     return found
+
+
+def _rim(size):
+    s = normalize(size)
+    m = METRIC.fullmatch(s) or INCH.fullmatch(s)
+    return float(m.group(m.lastindex))
+
+
+# Metric truck sizes in common catalogues. Dimensions are computed
+# from the size string, so they are nominal, not one brand's mould.
+COMMON_METRIC = [
+    "215/75R17.5", "235/75R17.5", "245/70R17.5", "245/70R19.5",
+    "265/70R19.5", "275/70R22.5", "275/80R22.5", "295/75R22.5",
+    "295/80R22.5", "305/70R22.5", "315/60R22.5", "315/70R22.5",
+    "315/80R22.5", "365/80R20", "385/55R22.5", "385/65R22.5",
+    "425/65R22.5", "445/65R22.5",
+]
+
+
+def _candidates(rim):
+    """Sizes on one rim to compare against: the inch table (catalogue
+    dimensions) plus common metric sizes (computed dimensions)."""
+    for s, (w, od) in INCH_SIZES.items():
+        if _rim(s) == rim:
+            yield s, w, od, "table"
+    for s in COMMON_METRIC:
+        if _rim(s) == rim:
+            w, od = dimensions(s)
+            yield s, w, od, "computed"
+
+
+def info(size, nearest=5):
+    """Dimensions of one size, plus the nearest sizes on the same rim
+    by section width and overall diameter.
+
+    Nearest by dimensions only. Two sizes can measure close and still
+    differ in load index, rim width and approved fitment, so this is a
+    starting point for a conversation, not a substitution ruling.
+    """
+    s = normalize(size)
+    width, od = dimensions(s)
+    rows = []
+    for cand, cw, cod, source in _candidates(_rim(s)):
+        if cand == s:
+            continue
+        rows.append({
+            "size": cand,
+            "width_mm": cw,
+            "diameter_mm": cod,
+            "width_diff_mm": cw - width,
+            "diameter_diff_mm": round(cod - od, 1),
+            "source": source,
+            "_dist": abs(cw - width) / width + abs(cod - od) / od,
+        })
+    rows.sort(key=lambda r: (r["_dist"], r["size"]))
+    for r in rows:
+        del r["_dist"]
+    return {
+        "size": s,
+        "system": "metric" if METRIC.fullmatch(s) else "inch",
+        "rim_in": _rim(s),
+        "width_mm": width,
+        "diameter_mm": od,
+        "nearest": rows[:nearest],
+    }

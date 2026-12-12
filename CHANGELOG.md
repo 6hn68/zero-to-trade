@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 - 2026-12-12
+
+MCP server (`python -m tradekit mcp`): the tools served over the Model
+Context Protocol on stdio, standard library only, buyer data passed
+inline instead of file paths. New `size` command: dimensions of a tyre
+size and the nearest sizes on the same rim by width and diameter.
+Bad input (missing file, invalid JSON, negative prices, non-positive
+quantities) now exits 2 with a one-line error instead of a traceback.
+20 new tests, 68 total. Package version now matches the changelog
+(it still said 0.1.0).
+
 ## 0.2.0 - 2026-12-11
 
 Sixth command: `hs`. Suggests a 6-digit HS code for a tyre or tube from

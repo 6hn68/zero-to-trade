@@ -65,6 +65,8 @@ def plan(size, container, unit_kg=None, history=None):
         if factor:
             result.update(pcs=int(model * factor), calibrated=True,
                           factor=round(factor, 3), history_n=n, basis=basis)
+    if unit_kg is not None and unit_kg <= 0:
+        raise ValueError("unit_kg must be positive")
     if unit_kg:
         payload = CONTAINERS[container][3]
         by_weight = int(payload // unit_kg)
